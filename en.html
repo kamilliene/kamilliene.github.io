@@ -1,0 +1,635 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kamila Yussupova — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#f4f4f5; --surface-2:#ebebed; --line:#e4e4e7;
+  --ink:#121212; --ink-2:#5c5c66; --ink-3:#9a9aa3;
+  --accent:#ff4d2e; --good:#1a9e4b; --good-soft:#e8f7ee;
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.logo b{color:var(--accent)}
+.nav{display:flex;gap:24px}
+.nav a{text-decoration:none;font-size:15px;font-weight:600;color:var(--ink-2)}
+.nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:12px;background:var(--ink);color:#fff;border:none;
+  font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+/* ---------- выбор языка ---------- */
+.lang-sw{font-size:14px;font-weight:700;color:var(--ink-2);text-decoration:none;padding:8px 10px;border-radius:10px}
+.lang-sw:hover{background:var(--surface);color:var(--ink)}
+.langm{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(18,18,18,.5);backdrop-filter:blur(6px)}
+.langm[hidden]{display:none}
+.langm-box{width:min(440px,100%);background:#fff;border-radius:24px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:pop .22s ease-out}
+.langm-box h2{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.langm-box h2 small{display:block;font-size:14px;font-weight:500;color:var(--ink-3);letter-spacing:0;margin-top:6px}
+.langm-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.langm-btns button{display:flex;justify-content:space-between;align-items:center;border:none;cursor:pointer;border-radius:16px;padding:16px 18px;background:var(--surface);font:inherit;font-size:16px;color:var(--ink);transition:background .15s}
+.langm-btns button:hover,.langm-btns button:focus-visible{background:var(--ink);color:#fff;outline:none}
+.langm-btns span{font-size:12px;font-weight:700;opacity:.5}
+.btn:hover{background:#333}
+.top .btn{white-space:nowrap}
+@media (max-width:480px){.top .btn{padding:9px 12px;font-size:13px}.top-in{gap:14px}}
+.btn.light{background:var(--surface);color:var(--ink)}
+.btn.light:hover{background:var(--surface-2)}
+
+/* hero */
+.hero-sec{display:grid;grid-template-columns:1fr 440px;gap:40px;padding:48px 0 72px;align-items:stretch}
+.hero-left{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.hero-left h1{font-size:clamp(40px,5.4vw,72px);line-height:1;letter-spacing:-.045em;font-weight:800}
+.hero-left h1 span{color:var(--ink-3)}
+.domains{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.domains small{width:100%;font-size:13px;font-weight:600;color:var(--ink-3);margin-bottom:2px}
+.domains i{font-style:normal;background:var(--surface);border-radius:10px;padding:8px 14px;font-size:15px;font-weight:600}
+.about{border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+p,li,h1,h2,h3,h4,small,figcaption,.skill,.case b{text-wrap:pretty}
+.about h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.about h2 em{font-style:normal;font-size:22px}
+.about p{color:var(--ink-2);line-height:1.6;font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13px;color:var(--ink-2)}
+.facts b{color:var(--ink);font-weight:600}
+.about .btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+
+/* character card */
+.char{position:relative;background:linear-gradient(180deg,#ededeb,#f0f0ef);border-radius:28px;padding:18px;display:flex;flex-direction:column;min-height:640px;user-select:none}
+.char-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:3}
+.char-top .who{font-size:13px;font-weight:600;color:var(--ink-2)}
+.char-top .who b{display:block;font-size:16px;color:var(--ink)}
+.stage{position:relative;flex:1;min-height:380px;margin:0 -18px}
+.hero{position:absolute;inset:0;cursor:pointer;outline:none;overflow:hidden}
+.hero:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:20px}
+.hero .frame{position:absolute;left:50%;top:-19.2%;height:125.5%;aspect-ratio:720/1280;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s linear;pointer-events:none}
+.hero video.on{opacity:1}
+.bubble{position:absolute;z-index:4;top:6px;right:8px;max-width:200px;background:var(--ink);color:#fff;font-weight:600;font-size:13.5px;line-height:1.35;
+  padding:10px 13px;border-radius:16px 16px 4px 16px;box-shadow:0 10px 30px rgba(0,0,0,.15);
+  transform-origin:100% 100%;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.bubble.show{transform:scale(1)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;position:relative;z-index:3}
+.skills h3{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin-bottom:8px}
+.skills ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.skill{width:100%;text-align:left;border:none;background:#fff;border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;gap:8px;transition:transform .15s, box-shadow .15s}
+.skill:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.skill em{font-style:normal}
+
+/* sections */
+.sec{padding:56px 0;border-top:1px solid var(--line)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px}
+.sec-h h2{font-size:clamp(28px,3vw,40px);letter-spacing:-.035em;font-weight:800}
+.sec-h p{color:var(--ink-2);font-size:15px}
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.case{border:none;text-align:left;cursor:pointer;background:var(--surface);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px;transition:background .15s}
+.case:hover{background:var(--surface-2)}
+.case:first-child{grid-column:span 2}
+.case .tag{font-size:13px;font-weight:600;color:var(--ink-3)}
+.case b{font-size:20px;line-height:1.3;letter-spacing:-.01em;font-weight:700}
+.case .go{margin-top:auto;font-size:14px;font-weight:600}
+.case{padding:0;overflow:hidden;gap:0}
+.ctext{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
+.cv{background:var(--surface-2);height:260px;display:flex;justify-content:center;align-items:flex-end;gap:12px;padding:22px 22px 0;overflow:hidden}
+.cv img,.cv video{display:block;border-radius:14px 14px 0 0;box-shadow:0 10px 30px rgba(0,0,0,.12);background:#fff}
+.cv .wide{width:100%;height:100%;object-fit:cover;object-position:top left}
+.cv .art{height:88%;width:auto;max-width:48%;object-fit:contain;align-self:center;box-shadow:none;background:none;border-radius:0}
+.cv:has(.art){align-items:center;padding:22px}
+.cv .art:only-child{max-width:90%}
+.case:last-child:nth-child(even){grid-column:span 2}
+.gallery figure.art{flex:1 1 260px;display:flex;flex-direction:column;justify-content:space-between}
+.gallery figure.art img{height:240px;object-fit:contain;cursor:zoom-in}
+.cv .phone{height:118%;width:auto;align-self:flex-start;border-radius:18px;border:5px solid #121212}
+.cv.phones{align-items:flex-start}
+.case:hover .cv img,.case:hover .cv video{transform:translateY(-4px)}
+.cv img,.cv video{transition:transform .25s}
+.case:first-child{flex-direction:row}
+.case:first-child .cv{order:2;width:56%;flex:none;height:380px}
+.case:first-child .ctext{justify-content:center;padding:32px}
+.case:first-child b{font-size:26px}
+@media (max-width:760px){.case:first-child{flex-direction:column}.case:first-child .cv{order:0;width:auto;min-height:0;height:300px}.cv .phone:nth-child(n+3){display:none}}
+.metrics{display:flex;flex-wrap:wrap;gap:6px}
+.metric{display:inline-flex;gap:6px;align-items:baseline;background:#fff;border-radius:10px;padding:6px 10px;font-size:13px;color:var(--ink-2)}
+.metric strong{font-size:17px;font-weight:800;color:var(--good)}
+.early{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ecard{background:var(--surface);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:6px}
+.ecard img{width:100%;height:150px;object-fit:cover;object-position:top;border-radius:14px;background:#fff;margin-bottom:6px}
+.ecard .ph{height:150px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:40px;margin-bottom:6px}
+.ecard small{font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.ecard b{font-size:16px;font-weight:700}
+.ecard span{font-size:14px;color:var(--ink-2);line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.tags i{font-style:normal;font-size:12px;font-weight:600;background:#fff;color:var(--ink-2);padding:4px 9px;border-radius:8px}
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.timeline{display:flex;flex-direction:column;gap:8px}
+.tl{display:flex;justify-content:space-between;background:var(--surface);border-radius:14px;padding:16px 18px;font-size:15px}
+.tl b{font-weight:700}.tl span{color:var(--ink-3)}
+.tl.now{background:var(--ink);color:#fff}.tl.now span{color:#bbb}
+.achv{display:flex;gap:14px;align-items:center;background:var(--surface);border-radius:14px;padding:14px 18px;margin-bottom:8px;font-size:15px}
+.achv em{font-style:normal;font-size:22px}.achv span{flex:1}
+.cta{background:var(--ink);color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:end}
+.cta h2{font-size:clamp(30px,3.6vw,48px);letter-spacing:-.04em;line-height:1.05;font-weight:800}
+.links{display:flex;flex-direction:column;gap:8px}
+.links a{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.08);border-radius:14px;padding:14px 18px;text-decoration:none;font-weight:600}
+.links a:hover{background:rgba(255,255,255,.15)}
+.links a span{color:#aaa;font-weight:500}
+footer{padding:28px 0 40px;color:var(--ink-3);font-size:13px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.45)}
+.modal.on{display:flex}
+.sheet{width:min(1440px,100%);max-height:calc(100vh - 24px);overflow:auto;border-radius:24px;padding:32px 40px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:pop .22s ease-out}
+@keyframes pop{from{transform:translateY(12px);opacity:0}}
+.sheet .tag{font-size:13px;font-weight:600;color:var(--ink-3)}
+.sheet h3{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:4px 48px 12px 0;line-height:1.2}
+.sheet .x{position:sticky;top:0;float:right;width:40px;height:40px;border-radius:12px;border:none;cursor:pointer;font-size:16px;background:var(--surface)}
+.sheet .metric{background:var(--good-soft)}
+.gallery{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:20px;clear:both}
+.gallery figure{background:var(--surface);border-radius:18px;padding:10px;flex:1 1 420px;max-width:100%}
+.gallery figure.phone{flex:0 1 240px}
+.gallery img,.gallery video{width:100%;display:block;border-radius:12px}
+.gallery figcaption{color:var(--ink-3);font-size:12px;padding:8px 4px 0}
+
+
+
+.ecard{border:none;text-align:left;cursor:pointer;transition:background .15s;font:inherit;color:inherit}
+.ecard:hover{background:var(--surface-2)}
+.ecard .go{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.sheet .role{color:var(--ink-3);font-size:14px;margin:-4px 0 12px}
+.sheet .tags{margin:0 0 4px}
+.blk{margin-top:28px}
+.bh{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:700;margin-bottom:10px}
+.rich{font-size:15.5px;line-height:1.65;color:var(--ink)}
+.rich p+p{margin-top:10px}
+.rich h4{font-size:17px;font-weight:700;margin:20px 0 8px}
+.rich ul,.rich ol{padding-left:22px;display:grid;gap:6px;margin-top:6px}
+.rich li::marker{color:var(--ink-3)}
+.star{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.star .blk{background:var(--surface);border-radius:18px;padding:18px 20px;margin-top:24px}
+.result{background:var(--good-soft);border-radius:18px;padding:18px 20px}
+.result p{margin-top:10px;font-size:15.5px;line-height:1.6}
+.result .metric{background:#fff}
+.aiitem{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border-radius:16px;padding:14px 16px;margin-bottom:8px}
+.aiitem img{width:64px;height:64px;object-fit:contain;border-radius:12px;background:#fff;flex:none}
+.aiitem b{display:block;margin-bottom:2px}
+.aiitem p{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.aiitem p span{color:var(--ink-3)}
+.note{font-size:13.5px;color:var(--ink-3);margin-top:14px}
+.note a{color:var(--ink);font-weight:600}
+.retro{border:1px dashed var(--line);border-radius:18px;padding:18px 20px}
+.gallery figure.wide{flex:1 1 100%}
+.gallery figure{flex:0 1 240px}
+.gallery img{cursor:zoom-in}
+.gallery img,.gallery video{max-height:calc(100vh - 160px);object-fit:contain}
+.sheet .rich,.sheet .star{max-width:1100px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start;margin-top:8px}
+.intro .star{grid-template-columns:1fr;gap:0;max-width:none}
+.intro .gallery{margin-top:24px;flex-wrap:nowrap;position:sticky;top:0}
+.intro-text{min-width:0}
+.intro .gallery figure.phone{flex:0 0 300px}
+@media (max-width:820px){.intro{grid-template-columns:1fr}.intro .gallery{order:-1}}
+.mfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-2);font-size:14.5px}
+.mnav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+@media (max-width:600px){.star{grid-template-columns:1fr}.sheet{padding:20px}}
+@media (max-width:980px){
+  .hero-sec{grid-template-columns:1fr;padding-top:28px}
+  .char{min-height:600px}
+  .early{grid-template-columns:1fr 1fr}
+  .exp,.cta{grid-template-columns:1fr}
+  .nav{display:none}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .cases,.early{grid-template-columns:1fr}
+  .case:first-child{grid-column:auto}
+  .skills{grid-template-columns:1fr}
+  .cta{padding:28px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="#">kamila<b>.</b>design</a>
+  <nav class="nav" id="nav"></nav>
+  <a class="lang-sw" href="index.html" data-lang="ru" aria-label="Русская версия">RU</a>
+  <a class="btn" href="media/resume-en.pdf" download="Kamila Yussupova — CV.pdf">Download CV</a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero-sec">
+    <div class="hero-left">
+      <h1>6+ years<br>in Product <span>design</span></h1>
+      <div class="domains"><i>Fintech</i><i>B2C and B2B products</i><i>E-commerce</i><i>Classified</i><i>Telecom</i></div>
+      <div class="about" id="about">
+        <h2><em>👋</em>About me</h2>
+        <p>I’m Kamila Yussupova, a product designer from Almaty. I connect design with business metrics: at MyCar I doubled lead conversion and designed an AI search whose click-throughs grew more than 5×. I use AI from research to coded prototypes.</p>
+        <div class="facts"><span><b>Languages:</b> Kazakh, Russian, English (B2, IELTS 6.5)</span><span><b>Education:</b> Satbayev University · Google UX Design Certificate</span></div>
+        <div class="btns"><a class="btn" href="#projects">View projects</a><a class="btn light" href="https://t.me/kamilliene" target="_blank">Message on Telegram</a></div>
+      </div>
+    </div>
+
+    <aside class="char">
+      <div class="stage">
+        <div class="bubble" id="bubble" role="status" aria-live="polite"><span id="bubbleText"></span></div>
+        <div class="hero" id="hero" tabindex="0" role="button" aria-label="Say hi to the character">
+          <div class="frame"><video class="on" src="media/hero-cat.mp4" poster="media/hero-cat-poster.jpg" muted playsinline preload="auto" aria-label="Me with a laptop and a dumbbell, a black cat walking nearby"></video>
+          <video src="media/hero-cat.mp4" muted playsinline preload="auto" aria-hidden="true"></video></div>
+        </div>
+      </div>
+      <div class="skills" id="skills"></div>
+    </aside>
+  </section>
+
+  <section class="sec" id="projects">
+    <div class="sec-h"><h2>Projects</h2><p>MyCar cases, backed by numbers</p></div>
+    <div class="cases" id="cases"></div>
+  </section>
+
+  <section class="sec" id="early">
+    <div class="sec-h"><h2>Early work</h2><p>Kcell, Jusan, concepts and branding, 2020–2024</p></div>
+    <div class="early" id="earlyList"></div>
+  </section>
+
+  <section class="sec" id="experience">
+    <div class="sec-h"><h2>Experience</h2><p>CV: <a href="media/resume-en.pdf" target="_blank">EN</a> · <a href="media/resume-ru.pdf" target="_blank">RU</a></p></div>
+    <div class="exp">
+      <div class="timeline" id="timeline"></div>
+      <div id="achv"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="contacts">
+    <div class="cta">
+      <h2>Let’s build a product that grows in numbers</h2>
+      <div class="links">
+        <a href="https://t.me/kamilliene" target="_blank">Telegram <span>@kamilliene</span></a>
+        <a href="mailto:kamillaazamatkyzy@gmail.com">Email <span>kamillaazamatkyzy@gmail.com</span></a>
+        <a href="tel:+77072854659">Phone <span>+7 707 285-46-59</span></a>
+      </div>
+    </div>
+  </section>
+  <footer>Kamila Yussupova · Almaty · 2026</footer>
+</main>
+<div class="langm" id="langm" role="dialog" aria-modal="true" aria-labelledby="langT" hidden>
+  <div class="langm-box">
+    <h2 id="langT">На каком языке смотреть портфолио?<small>Which language would you like to view the portfolio in?</small></h2>
+    <div class="langm-btns">
+      <button type="button" data-lang="ru"><b>Русский</b><span>RU</span></button>
+      <button type="button" data-lang="en"><b>English</b><span>EN</span></button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* ============================================================
+   PORTFOLIO DATA — everything editable lives here
+   ============================================================ */
+const CONFIG = {
+  lines: {
+    hello:      ["Hi, I’m Kamila, a product designer 👋"],
+    projects:   ["My MyCar cases, with numbers"],
+    early:      ["Kcell, Jusan and concepts"],
+    experience: ["6+ years in product design"],
+    contacts:   ["Let’s build a product that grows in numbers!"],
+  },
+  sections: [
+    { id:"projects", title:"Projects" },
+    { id:"early", title:"Early work" },
+    { id:"experience", title:"Experience" },
+    { id:"contacts", title:"Contacts" },
+  ],
+  skills: {
+    "AI skills": [
+      ["💻","HTML + Claude","I build interactive prototypes in Claude on top of the design system"],
+      ["✨","3D visuals and animation","I generate 3D illustrations and animate characters with AI"],
+      ["🔌","Figma plugins","I develop Figma plugins for the team’s needs"],
+    ],
+    "Product thinking": [
+      ["🚀","From idea to release","I take a task from idea to launch and own the product outcome, not just the designs"],
+      ["🧪","Hypotheses and metrics","I frame hypotheses, test them against Amplitude data and assess the team’s results honestly"],
+      ["🔍","Research and CJM","Interviews, CustDev, usability tests, field visits and CJM: decisions rest on data, not taste"],
+    ],
+  },
+  cases: [
+    { tag:"AI search", title:"Designed an AI search that brings 3× more leads than the car catalog",
+      metrics:[["30% vs 10%","lead conversion: AI search vs car catalog"],["×5+","click-throughs to car pages"]],
+      media:[["video","media/ai-full.mp4","Screen recording of AI search in the MyCar app","phone"]] },
+    { tag:"Initiative", title:"Launched trim comparison even though there was no data for it",
+      metrics:[["×3","click-throughs to the loan calculator"]],
+      media:[["img","media/d-compare.jpg","Desktop trim comparison page on MyCar"],["video","media/compare.mp4","Trim comparison in the app","phone"]] },
+    { tag:"New cars", title:"Ran research and turned the new-car page into a configurator: conversion from “Buy” to a submitted application rose from 89.7% to 92.3%",
+      metrics:[["89.7% → 92.3%","conversion from “Buy” to a submitted application"]],
+      media:[["img","media/d-carpage.jpg","New-car detail page: the configurator"]] },
+    { tag:"Car loans", title:"Found the loan application drop-off in research and rebuilt the flow: 89% of users now reach the end of the form instead of 83%",
+      metrics:[["+19%","application submissions after several iterations"],["83% → 89%","reach the end of the form, A/B test"],["21 → 15","form fields"]],
+      media:[["img","media/cr-start.jpg","Car loan onboarding","phone"],["img","media/cr-income.jpg","Form step 2: income","phone"]] },
+    { tag:"Service design", title:"Researched the call center and rebuilt the admin panel and the online car sales script",
+      metrics:[["17","CJM stages"],["2","improvement iterations"]],
+      media:[["img","media/cjm.jpg","Online new-car purchase CJM, 17 stages"],["img","media/field.jpg","Field research at a dealership"]] },
+    { tag:"AI visuals", title:"I generate on-brand visuals for internal products, so releases don’t wait in the illustration queue",
+      metrics:[["Time to market","visuals ready together with the designs"],["3D","in MyCar’s brand style"]],
+      media:[["img","media/viz-auction.png","3D visual for the auctions section"]] },
+    { co:"MyVerify", tag:"LegalTech · B2B / B2C", title:"Designed a cloud e-signature and e-document service from scratch: the concept became the MVP",
+      metrics:[["Concept → MVP","from scratch, on a tight deadline"],["B2B + B2C","individuals and companies in one product"]],
+      media:[["img","media/myv-new-sign.jpg","Signing an application"]] },
+  ],
+  early: [
+    { co:"Kcell · 2023–2024", key:"kcell", title:"Telecom operator SuperApp", d:"3 million users, 2 brands: Kcell and activ. Research, SIM flows, design team processes and mentoring.", tags:["Kano model","UX research","Design system"], img:"media/kcell-store.jpg" },
+    { co:"Jusan Bank · 2020–2021", key:"jusan", title:"JCRM and the Jmart marketplace", d:"A mobile CRM for bank managers: clients, daily tasks, products. Plus the Jmart marketplace.", tags:["E-commerce","B2B CRM","Usability"], img:"media/jusan-crm-1.jpg" },
+    { co:"Kairos Tech, activ, Mycar", key:"landings", title:"Landing pages", d:"Three landing pages: telecom solutions for business, 25 years of activ and Mycar car centers.", tags:["UI/UX","Web","Prototypes"], img:"media/activ-25.jpg" },
+    { co:"Concept · NDA", key:"ev", title:"EV charging stations", d:"How not to arrive at an occupied station: from user pain to hi-fi designs.", tags:["UX analysis","Hypotheses","Wireframes"], emoji:"⚡" },
+    { co:"Concept · NDA", key:"tg", title:"Telegram game mini app", d:"Home screen of a gaming mini app: dark theme, tournaments, acid accent.", tags:["Product design","2D","Mini app"], emoji:"🎮" },
+    { co:"Mycar × Chery", key:"branding", title:"Test-drive car branding", d:"Car wrap for marketplace services: test drive, online order and car loan with delivery.", tags:["Brand design","Print"], emoji:"🚗" },
+  ],
+  timeline: [["MyCar Group","2024 — present",1],["Kcell","2023 — 2024"],["MyCar Group","2021 — 2023"],["Jusan Bank","2020 — 2021"]],
+  achievements: [
+    ["🎤","Talk on AI in UX research at Design Science 2024"],
+    ["🧑‍🏫","Mentored a junior designer; at Kcell ran intern hiring: 400 candidates for 3 spots"],
+    ["🎧","Trained the call center on the marketplace CJM and improved the admin panel UX based on their feedback"],
+    ["🧪","Build HTML prototypes in Claude on top of the design system"],
+  ],
+};
+/* ============================================================ */
+
+const $ = s => document.querySelector(s);
+const AR_CARDS = ["kcell","jusan","ev","tg","landings","branding"].map(k => CONFIG.early.find(e => e.key === k));
+/* ---------- speech bubble phrases ---------- */
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function speak(key){
+  showBubble(pick(CONFIG.lines[key] || CONFIG.lines.hello));
+  clearTimeout(window._bt); window._bt = setTimeout(hideBubble, 3200);
+}
+function showBubble(text){ $("#bubbleText").textContent = text; $("#bubble").classList.add("show"); }
+function hideBubble(){ $("#bubble").classList.remove("show"); }
+/* ---------- character video: stays still, comes alive on scroll or click ---------- */
+const hero = $("#hero");
+const vids = [...hero.querySelectorAll("video")];
+const FADE = 0.5;                        // smooth crossfade when the clip restarts
+let cur = 0, playing = false, played = false;
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+function playOnce(){
+  if (still || playing) return;
+  playing = true;
+  let v = vids[cur];
+  if (played){                           // already played: fade back to the start on the second copy
+    const prev = v; cur = 1 - cur; v = vids[cur];
+    v.currentTime = 0;
+    v.classList.add("on"); prev.classList.remove("on");
+  }
+  v.play().catch(()=>{ playing = false; });
+}
+vids.forEach(v => v.addEventListener("ended", () => { playing = false; played = true; }));   // freeze on the last frame
+
+// on scroll: once per scroll "burst", while the card is on screen
+let inView = true, scrollArmed = true, idleTimer;
+new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (!inView) vids[cur].pause(), playing = false; }).observe(hero);
+addEventListener("scroll", () => {
+  if (inView && scrollArmed){ scrollArmed = false; playOnce(); }
+  clearTimeout(idleTimer); idleTimer = setTimeout(() => scrollArmed = true, 1200);   // the next scroll brings it to life again
+}, {passive:true});
+
+function play(){}                        // body animations no longer needed: the video moves
+hero.addEventListener("click", () => { playOnce(); speak("hello"); });
+hero.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); playOnce(); speak("hello"); } });
+
+/* ---------- render ---------- */
+$("#nav").innerHTML = CONFIG.sections.map(s=>`<a href="#${s.id}" data-sec="${s.id}">${s.title}</a>`).join("");
+$("#nav").addEventListener("click", e => { const a = e.target.closest("[data-sec]"); if (a) speak(a.dataset.sec); });
+
+$("#skills").innerHTML = Object.entries(CONFIG.skills).map(([g,list])=>`<div><h3>${g}</h3><ul>${
+  list.map(([e,n,d],i)=>`<li><button class="skill" data-g="${g}" data-i="${i}" title="${d}"><em>${e}</em>${n}</button></li>`).join("")}</ul></div>`).join("");
+$("#skills").addEventListener("click", e => {
+  const b = e.target.closest(".skill"); if (!b) return;
+  const [, , d] = CONFIG.skills[b.dataset.g][+b.dataset.i];
+  play("curl"); showBubble(d); clearTimeout(window._bt); window._bt = setTimeout(hideBubble, 3200);
+});
+
+const metricsHTML = c => `<div class="metrics">${c.metrics.map(([v,l])=>`<span class="metric"><strong>${v}</strong>${l}</span>`).join("")}</div>`;
+const COVERS = [
+  [["video","media/ai-full.mp4","phone"],["img","media/ep-services.jpg","phone"],["img","media/ep-home.jpg","phone"]],
+  [["img","media/d-compare.jpg","wide"]],
+  [["img","media/d-carpage.jpg","wide"]],
+  [["img","media/cr-start.jpg","phone"],["img","media/cr-step1.jpg","phone"],["img","media/cr-income.jpg","phone"]],
+  [["img","media/cjm-crop.jpg","wide"]],
+  [["img","media/viz-auction.png","art"]],
+  [["img","media/myv-new-sign.jpg","phone"],["img","media/myv-mvp-sign.jpg","phone"],["img","media/myv-mvp-video.jpg","phone"]],
+];
+const coverHTML = i => `<div class="cv${COVERS[i].some(m=>m[2]==="phone")?" phones":""}">${COVERS[i].map(([t,src,cls])=>
+  t==="video" ? `<video class="${cls}" src="${src}" autoplay muted loop playsinline aria-hidden="true"></video>`
+              : `<img class="${cls}" src="${src}" alt="" loading="lazy">`).join("")}</div>`;
+$("#cases").innerHTML = CONFIG.cases.map((c,i)=>`<button class="case" data-case="${i}">
+  ${coverHTML(i)}<div class="ctext"><span class="tag">${c.co || "MyCar"} · ${c.tag}</span><b>${c.title}</b>${metricsHTML(c)}<span class="go">View case →</span></div></button>`).join("");
+$("#earlyList").innerHTML = AR_CARDS.map((p,i)=>`<button class="ecard" data-arch="${i}">
+  ${p.img?`<img src="${p.img}" alt="${p.title}" loading="lazy">`:`<div class="ph">${p.emoji||"✦"}</div>`}
+  <small>${p.co}</small><b>${p.title}</b><span>${p.d}</span>
+  <div class="tags">${p.tags.map(t=>`<i>${t}</i>`).join("")}</div><span class="go">Learn more →</span></button>`).join("");
+$("#timeline").innerHTML = CONFIG.timeline.map(([c,y,now])=>`<div class="tl${now?' now':''}"><b>${c}</b><span>${y}</span></div>`).join("");
+$("#achv").innerHTML = CONFIG.achievements.map(([e,t])=>`<div class="achv"><em>${e}</em><span>${t}</span></div>`).join("");
+
+/* ---------- detailed case descriptions (from the previous portfolio) ---------- */
+const M = s => "media/" + s;
+const fig = (src, alt, cls="") => `<figure class="${cls}"><img src="${M(src)}" alt="${alt}" loading="lazy"><figcaption>${alt}</figcaption></figure>`;
+const V = src => `<figure class="phone"><video src="${M(src)}" autoplay muted loop playsinline aria-label="Screen recording"></video></figure>`;
+const I = (src, alt) => fig(src, alt, "phone");
+const D = (src, alt) => fig(src, alt, "wide");
+const B = (src, alt) => fig(src, alt, "wide");
+const UL=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+let X=[
+{role:'Product designer · MyCar · 2024–2026 · mobile app and marketplace',
+ S:'<p>The user journey was built around a rigid “Make → Model” path. Users needed full end-to-end search with filters, but building it would take too long: the search architecture depended on car listing pages that were still in progress.</p><p>At the same time, the business’s strategic focus and a task from the CEO was to adopt AI fast.</p>',
+ T:'Instead of waiting for classic search, give users car matching right now, without depending on a finished catalog.',
+ A:'<h4>Process</h4><ol><li><b>Benchmarks and a check with engineering.</b> I studied market solutions and synced with developers to see how quickly we could launch chat-based smart matching without waiting for the car pages.</li><li><b>Designing from meaning and text.</b> Many built-in AI tools annoy and distract. So I started with scenarios, fonts and a friendly tone in the UX copy, so the assistant actually helps.</li><li><b>Adapting navigation.</b> Designs arrived in stages, and we made a bold call to rebuild the main nav bar: we replaced the outdated focus on posting listings with a quick entry into the AI chat.</li></ol><h4>What we built</h4><p>Not just a search bar, but an AI assistant that solves the user’s task here and now:</p><ul><li><b>Matching and comparison in a dialog:</b> the user describes the task in their own words, the AI suggests suitable cars and compares them</li><li><b>Loan calculator in the chat:</b> terms and the monthly payment are calculated right in the conversation, without going deeper into the product</li><li><b>Personal onboarding tooltip:</b> on entry, the assistant greets the user by their profile name and offers ready-made scenarios, general or personal</li><li><b>New entry points:</b> AI search moved into the home nav bar and inside the marketplace, because the product focus shifted from posting listings to choosing a car</li></ul>',
+ Rx:'The AI chat showed high engagement, so its entry point moved into the main nav bar.',
+ gal:[['ep-services.jpg','Services: AI search card with a new 3D icon'],['ep-home.jpg','Home: invitation tooltip “Will find a car and calculate a loan”'],['ep-config.jpg','Configurator: personal tooltip addressing the user by name'],['ep-newcars.jpg','New cars: “We’ll find a car for your budget” block with ready-made prompts']],
+ aiNote:'My part was the presentation and steering the process: I gave the AI context about the product and its constraints, directed it and selected the solutions that work for users and the business.',
+ ai:[['Assistant copy','Used AI to build all of the AI assistant’s copy: tone, wording of answers and hints.',''],['Flows and scenario logic','Used AI as a research partner: worked out flows with it and checked scenario logic.','to try options faster and find the shortest user path from request to lead.'],['AI search icon for the Services section','Wrote a prompt with my own Claude skill that holds Mycar’s 3D brand style, and generated the icon in Gemini.','so the new icon matches the style of the other 3D service icons.','ai-icon.png']],
+ media:()=>V('ai-full.mp4')},
+{role:'Product designer · MyCar · initiative · web and mobile',
+ S:'<p>When buying a new car, users choose not only a model but also a trim. This is where the decision stalls: trims differ in price and in many specs, and there was no way to see the difference in one place. The product had no comparison feature.</p><p>While benchmarking competitors, I saw that trim comparison gives users a lot of value at exactly this step, and proposed it myself.</p>',
+ T:'Help users quickly understand how trims differ and what each one costs, and guide them from choosing to the loan calculator. Launch on web and in the app.',
+ A:'<h4>Constraint: there was no data</h4><p>Detailed trim specs existed only in PDF documents and couldn’t be pulled from the existing JSON. Without data the feature was impossible, so I pushed for the content team to fill in the specs manually.</p><h4>UX decisions</h4><ul><li><b>Up to three trims side by side.</b> Each column has its own dropdown, so users choose what to compare</li><li><b>Price and payment on top.</b> Price, discount and monthly payment sit above the specs, so what matters most for the decision is visible right away</li><li><b>“Show differences only”.</b> A toggle hides identical rows so users don’t have to scan a long table</li><li><b>An action in every column.</b> A “Buy” button for each trim: the decision can be made right in the comparison</li><li><b>In the app, inside the configurator.</b> Comparison is built into the choosing path and leads to the loan calculator</li></ul><h4>Launch</h4><p>Took the feature to release on web and mobile.</p>',
+ Rx:'Comparison became a step toward a loan: click-throughs to the loan calculator grew 3×.',
+ media:()=>D('d-compare.jpg','Hyundai Elantra trim comparison on the MyCar website')+V('compare.mp4')},
+{role:'Product designer · MyCar · 2024–2026 · web and mobile',
+ S:'<p>The new-car detail page had high drop-off and low lead conversion. The old configurator didn’t help users choose:</p><ul><li>trim cards looked the same</li><li>available colors weren’t visible</li><li>the main call-to-action button disappeared from view</li></ul>',
+ T:'Rework the configurator and page logic during the move to the new UI, to hold attention and raise lead conversion. Constraint: the page uses real photos of cars from the dealership, not studio renders.',
+ A:UL(['<b>Benchmarking and research.</b> Studied BMW, Apple and Tesla and relied on user research to find drop-off points and argue for the changes with the team','<b>New logic for trim cards.</b> Showed differences and available colors right in the cards and added a separate subline','<b>Photo and choice separated.</b> Split “live photo of the model from the showroom” and “choosing the color and options of a specific car” in the UI to remove cognitive dissonance','<b>Sticky CTA.</b> The button stays in view while scrolling, on both desktop and mobile']),
+ retro:'<p>Today I would present the page closer to e-commerce, so the purchase decision comes together on the first screen.</p><ul><li>Savings and minimum down payment right on the photo, “In stock” status next to the name</li><li>Trims as horizontal cards with price and monthly payment</li><li>Body color chosen from previews of real cars</li><li>Two clear buttons at the bottom: “Calculate” and “Buy”</li></ul>',
+ retroImg:'retro-concept.jpg',
+ ba:['Before and after: mobile','cfg-before-m.jpg','cfg-after-m.jpg'],
+ old:'cfg-old.jpg',oldT:'Before: the web configurator before the redesign',oldCap:'Trims as a list of identical rows, colors in a separate block further down. Click to enlarge.',
+ media:()=>D('d-carpage.jpg','BYD Song Plus DM-i detail page')+D('d-catalog.jpg','BYD model catalog')},
+{role:'Product designer · MyCar · 2024–2026 · car loans',
+ S:'<p>It all started with research into the online car purchase flow. It showed that most users were lost in the middle of the funnel: at the loan application step, many started filling in the form and never finished. Improve this step, and every metric after it grows too.</p><p>At a bank, applying takes a couple of minutes. We are not a bank: to send an application to several banks at once we need a lot of data, and users filled in all 21 fields by hand. The calculator got in the way too: users didn’t understand what a reduced rate was, and choosing it didn’t change the payment in the calculator, even though it is essentially a subsidy.</p>',
+ T:'Get more users to the end of the loan application without losing the data banks need to make a decision.',
+ A:UL(['<b>Research breakdown.</b> Mapped every problem spot in the flow: a confusing calculator, the reduced rate, a long form, drop-off at key steps','<b>A hypothesis for every pain.</b> For each one I defined metrics and an experiment plan, then combined everything into a single scope of changes','<b>A transparent reduced rate.</b> Explained what the rate depends on and showed it in the calculator','<b>A new calculator.</b> Added the rate type, the repayment schedule (annuity or equal installments) and the total overpayment','<b>A shorter form.</b> Cut the fields from 21 to 15, split them into 3 steps and added onboarding. For the self-employed, some fields are hidden and filled in automatically','<b>Re-application.</b> If every bank declines, we suggest adjusting the amount or term and sending the application again']),
+ extra:[['Before: where it broke','<div class="gallery">'+B('cr-slide-40.jpg','The problem: where users got lost')+B('cr-slide-41.jpg','The reduced rate wasn’t reflected in the calculator')+B('cr-slide-42.jpg','The old form: where exactly it broke')+B('cr-old.jpg','The whole old application flow')+'</div>'],
+        ['Goal','<div class="gallery">'+B('cr-slide-43.jpg','Goal: get more users to the end of the form')+'</div>'],
+        ['Process: hypotheses and scope','<div class="gallery">'+B('cr-slide-44.jpg','Insight breakdown, with metrics-backed hypotheses and an experiment for every pain')+'</div>'],
+        ['What we built','<div class="gallery">'+B('cr-slide-45.jpg','Transparent reduced-rate logic and a new calculator')+B('cr-slide-46.jpg','A simpler form and loan re-application')+'</div>'],
+        ['A/B test','<p>In the test group, 89% of users reached the end of the form (537 of 605); in the control group, 83% (782 of 940). The difference is +7%, p-value 0.0025: the result is statistically significant.</p><div class="gallery">'+B('cr-slide-47.jpg','Results and takeaways')+'</div>']],
+ media:()=>I('cr-start.jpg','Onboarding: “Car loan online”')+I('cr-step1.jpg','Step 1: personal details')+I('cr-income.jpg','Step 2: income')+I('cr-step3.jpg','Step 3: contact person'),
+ Rx:'After several iterations, submitted applications grew by 19%. In the A/B test, the share of users who reach the end of the form rose from 83% to 89%. For me, this confirms that the problems found in research weren’t theoretical: they really shaped user behavior.',
+ note:'New flow: onboarding and 3 form steps'},
+{role:'Product designer · MyCar · 2024–2026 · new-car marketplace, call center and admin panel',
+ S:'<p>Online new-car sales were moving toward a fully digital deal. In a pilot in one of the key regions we tested a hypothesis: what happens to conversion if the marketplace gets a dedicated team of 5 operators who guide the customer strictly through the digital scenario.</p>',
+ T:'Study the end-to-end path of an application, from form submission on the platform to handing the lead to the dealer, and find the breaks before scaling the service.',
+ A:'<h4>Research</h4><ul><li>Built the CJM of buying a new car online: 17 stages from the first visit to the app to car handover</li><li>Trained the call center on the marketplace CJM</li><li>Listened to calls and interviewed operators</li></ul><h4>Iteration 1. The internal admin panel</h4><p>The user experience broke where internal systems met:</p><ul><li><b>Lead context got lost.</b> Marketplace applications landed in the admin panel but were duplicated into the shared dealer CRM together with offline traffic and classifieds, with no clear attribution</li><li><b>Work on applications was opaque.</b> The interface didn’t let the team keep a communication history without the risk of overwriting data, or quickly filter applications by status</li></ul><p>What I did:</p><ul><li>Added a comment feed to every application where nobody can edit other people’s entries, so the contact history became transparent</li><li>Reworked the status filters — “new”, “in progress”, “done” — so leads don’t get stuck</li><li>Wrote requirements for passing a “marketplace” tag into the dealer’s external CRM</li></ul><h4>Iteration 2. The customer conversation script</h4><p>A classic dealer script has one goal: get the person into the showroom. For a buyer who has already chosen a trim online, that destroyed the value of the service. Together with the team we rebuilt the operator’s work into digital guidance:</p><ul><li>confirm the chosen trim is in stock at the dealer</li><li>help the customer understand bank loan offers and choose terms</li><li>prepare the customer for the next steps of remote checkout</li></ul>',
+ Rx:'First the team got a reliable tool for handling the lead flow, then the sales process was adapted to what online buyers expect.',
+ ex:['Field research',['field.jpg','field-2.jpg','field-3.jpg'],'Visit to the mycar.kz Almaty dealership'],
+ media:()=>B('cjm.jpg','Online new-car purchase CJM in the Mycar.kz app, 17 stages'),note:'Online new-car purchase CJM: click to enlarge'},
+{role:'Product designer · MyCar · 2025–2026 · internal products and services',
+ S:'<p>The company has graphic designers, and they make the main illustrations. But they have their own task queue, while internal products often need visuals right at release: an icon for a new service, a banner, a badge in the interface.</p><p>Waiting for graphics pushed launches back, even when the designs and development were already done.</p>',
+ T:'Handle small visual tasks myself without losing the brand style, so time to market doesn’t slip.',
+ A:UL(['Learned how to work with AI generation properly: from prompts and references to refining the output, so the image doesn’t look “generated”','Used a Claude skill with the rules of MyCar’s 3D brand style: materials, lighting, angle, palette. It helps write prompts, and every visual comes out in the same style','Generated visuals for internal products: a license plate and vehicle registration certificate, a car carrier with an auction gavel for the auctions section, a steering wheel for the “Test drive” badge','Checked the results against the team’s existing illustrations so new visuals stay consistent with the product']),
+ media:()=>fig('viz-plates.png','License plate and vehicle registration certificate','art')+fig('viz-auction.png','Auctions: car carrier and gavel','art')+fig('viz-testdrive.png','“Test drive” badge in the interface','art'),
+ Rx:'Small visuals now ship together with the designs, with no wait in the graphic designers’ queue. Complex graphics are still made by the graphic design team, while I handle urgent tasks myself in the same brand style.'},
+{role:'Product designer · 2023 · LegalTech / B2B SaaS / DocFlow · web: desktop and mobile adaptive',
+ S:'<p>A web service for issuing a cloud electronic digital signature (e-signature) and signing legally binding documents online. The product combines two scenarios in one ecosystem: quick signing of personal contracts for individuals (B2C) and a full document workflow workspace with role-based access for companies (B2B: executives, accountants, lawyers).</p><p>There was no product yet: no structure, no flows, no screens, and the deadline was tight.</p>',
+ T:'Build a service concept from scratch, fast, that could go into development as an MVP.',
+ A:UL(['<b>Account structure.</b> Designed the account home page and four sections: profile and system settings, cloud e-signature (a list of active and inactive signatures, revocation with a reason), my documents (search, status filters, date range picker) and document verification (file upload and a results screen)','<b>Role-based access for business.</b> The “My organization” section: company details, an employee list with “Invited” and “Active” statuses, inviting and revoking access','<b>Signing for individuals.</b> A flow from reviewing the document to signing it, with a video identity check before signing','<b>Adaptive.</b> Every scenario works on the web, on desktop and on mobile']),
+ extra:[['Account flow','<div class="gallery">'+B('myv-flow.jpg','Account flow: settings, cloud e-signature, my documents, document verification')+'</div>'],
+        ['MVP 2023: the first version','<p>The concept went into development as an MVP. This was 2023, before AI tools, so the first version’s visuals are simple: the main goal was to launch working scenarios fast.</p><div class="gallery">'+I('myv-mvp-home.jpg','Account home, mobile web')+I('myv-mvp-sign.jpg','Signing documents')+I('myv-mvp-video.jpg','Video check before signing')+'</div><div class="gallery">'+B('myv-mvp-org.jpg','Desktop: “My organization”, company details and employees')+'</div>'],
+        ['Later: redesigned signing for individuals','<p>Later I redesigned the signing screens for individual customers: a timer for payment and signing, a clear document screen with a single button, a 3D illustration and a separate success screen.</p><div class="gallery">'+I('myv-new-sign.jpg','Signing an application')+I('myv-new-done.jpg','Document signed successfully')+'</div>']],
+ media:()=>I('myv-mvp-home.jpg','Account home')+I('myv-new-sign.jpg','New signing flow for individuals')+I('myv-new-done.jpg','Document signed'),
+ Rx:'The concept built from scratch went into development as an MVP. The service brought signing for individuals and document workflow for companies together in one product.'}
+];
+let AR=[
+{id:'kcell',co:'Kcell · 2023–2024',t:'Telecom operator SuperApp',cap:'A mini app inside the telecom operator’s app',d:'3 million users, 2 brands: Kcell and activ. Research, SIM flows, design team processes and mentoring.',tg:['Kano model','UX research','Design system'],c:'#7b5cff',
+ sec:[['About','Kcell is a telecom operator and SuperApp for subscribers: 3 million users, 2 brands (Kcell and activ), an in-house bank, referral programs and mini-games.'],
+ ['Product',UL(['Ran Kano model research and identified product growth points','Ran UX research and testing','Designed mini apps in the Kcell ecosystem, including Kcell Club','Took part in the SIM flow redesign: porting a number from another operator (MNP) and number re-registration','Designed an app showcase with subscriptions by category: movies and series, kids, music, reading, useful','Designed the Kids Kcell mini app for children: cartoons and shows with seasons and episodes'])],
+ ['SIM flow in the app','<p>An end-to-end flow for buying and activating a SIM: entry point, choosing a number (dark and light themes), activating a physical SIM and an eSIM, manual settings and free delivery.</p><div class="gallery">'+fig('kcell-sim-flow.jpg','SIM flow: choosing a number, activating a physical SIM and eSIM, delivery','wide')+'</div>'],
+ ['Team processes',UL(['Introduced branches in Figma','Introduced Color Variables for the new design system','Organized training on the Fabuza UX service','Improved the usability testing process and introduced transcription'])],
+ ['Mentoring',UL(['Ran a three-stage selection: 400 candidates for 3 intern spots across products','Mentored an intern until they joined full-time as a junior UX/UI designer'])],
+ ['Branding',UL(['Corporate presentation templates for the group of companies','Guides for Kcell Club referral program partners','Office wayfinding concept and SIM card design'])]],
+ imp:['kcell-store.jpg','kcell-kids-1.jpg','kcell-kids-2.jpg'],n:'Kcell-0e3fb1a4b19c422e9dd9fc6b9d4e029b'},
+{id:'jusan',co:'Jusan Bank · 2020–2021',t:'JCRM for bank managers and the Jmart marketplace',d:'A mobile CRM for bank managers: clients, daily tasks, products. Plus the Jmart marketplace.',tg:['E-commerce','B2B CRM','Usability'],c:'#f08a24',
+ sec:[['About','Jusan is a SuperApp and one of the largest banks in Kazakhstan. I was responsible for the Jusan mart marketplace and worked on other bank projects: CRM and banking. On many projects I was the only designer, even though I was just starting my career.'],
+ ['What I did',UL(['Marketplace checkout redesign','Marketplace home page','JCRM: desktop and mobile CRM for bank managers — daily task calendar, client card with requests, applications and registry, product catalog and product selection wizard','Usability testing and CustDev together with the product manager'])]],
+ im:['jusan-crm-1.jpg','jusan-crm-2.jpg'],n:'Jusan-beae221367594359accda84965dd2df1'},
+{id:'ev',co:'Concept · NDA',t:'EV charging stations',d:'How not to arrive at an occupied station: from user pain to hi-fi designs.',tg:['UX analysis','Hypotheses','Wireframes'],c:'#1fa37a',
+ sec:[['User pain','A driver sees a charging station nearby in the app, and on arrival finds the only connector is taken.'],
+ ['User stories',UL(['I want to know if the nearest station is available','I want to find stations on the map easily','I want quick updates on charging status'])],
+ ['Process',UL(['Brainstorming and information architecture','Benchmarking','Wireframes and high-fidelity designs'])],
+ ['Hypotheses',UL(['Status notifications for saved stations will solve the user’s problem','A saved filter will help find the right station faster','Showing the nearest station will speed up search','Booking a station will remove the main pain','Detailed onboarding will engage users'])]],
+ n:'ffa37ea47a0c4aa28cad870bce876c90'},
+{id:'tg-game',co:'Concept · NDA',t:'Telegram game mini app',d:'Home screen of a gaming mini app: dark theme, tournaments, acid accent.',tg:['Product design','2D','Mini app'],c:'#c6e02a',
+ sec:[['Task','Design the home screen of a Telegram web app: balance, tournament list and a news slider.'],
+ ['Requirements',UL(['Dark theme','A bright acid primary color between yellow, green and orange on all screens','2D style'])],
+ ['Result','Several home screen concepts based on references.']],
+ n:'Telegram-game-mini-app-10bb375acbe580b1a8f7ef5bae281df5'},
+{id:'landings',co:'Kairos Tech, activ, Mycar',t:'Landing pages',d:'Three landing pages: telecom solutions for business, 25 years of activ and Mycar car centers.',tg:['UI/UX','Web','Prototypes'],c:'#2b6cff',
+ sec:[['Projects',UL(['<b>Kairos Tech.</b> Landing page for a company providing telecom solutions for business','<b>activ.</b> Landing page for the company’s 25th anniversary, web and adaptive: the history of the activ and Kcell brands by year and a game where customers win gifts','<b>Mycar car centers.</b> Landing page for the car centers'])]],
+ im:['activ-25.jpg'],n:'7069735b2f98453d8923318a5ac1e94c'},
+{id:'branding',co:'Mycar × Chery',t:'Test-drive car branding',d:'Car wrap for marketplace services: test drive, online order and car loan with home delivery.',tg:['Brand design','Print'],c:'#e2283f',
+ sec:[['Task','Branding for the Mycar.kz test-drive car. The car shows the key services: book a test drive, order online with home delivery in 1 day, buy on credit.'],
+ ['What I did',UL(['Designed the branding, including measurements and print preparation','Took part in designing the mycar.kz online marketplace'])]],
+ n:'78298ca05f7043f3850531f283dfa335'}
+];
+const N0 = "https://dot-hoverfly-acc.notion.site/";
+
+/* ---------- case modal ---------- */
+const modal = $("#modal"), sheet = $("#sheet");
+const block = (h, body) => body ? `<section class="blk"><h4 class="bh">${h}</h4><div class="rich">${body.startsWith("<")?body:`<p>${body}</p>`}</div></section>` : "";
+function openCase(i){
+  const c = CONFIG.cases[i], x = X[i];
+  let h = `<button class="x" aria-label="Close">✕</button>
+    <span class="tag">${c.co || "MyCar"} · ${c.tag}</span><h3>${c.title}</h3><p class="role">${x.role}</p>${metricsHTML(c)}`;
+  const media = x.media(), star = `<div class="star">${block("Situation", x.S)}${block("Task", x.T)}</div>`;
+  // a vertical phone video/screenshot goes next to Situation and Task; wide media stay on top
+  // Actions also go into the left column; the video on the right sticks while scrolling
+  h += media.split('class="phone"').length === 2 && !media.includes('class="wide"')   // exactly one phone screen
+    ? `<div class="intro"><div class="intro-text">${star}${block("Actions", x.A)}</div><div class="gallery">${media}</div></div>`
+    : `<div class="gallery">${media}</div>${star}${block("Actions", x.A)}`;
+  if (x.extra) h += x.extra.map(([t,html])=>`<section class="blk"><h4 class="bh">${t}</h4>${html}</section>`).join("");
+  if (x.gal) h += `<section class="blk"><h4 class="bh">Entry points to AI search</h4><div class="gallery">${x.gal.map(([s,a])=>I(s,a)).join("")}</div></section>`;
+  if (x.ba) h += `<section class="blk"><h4 class="bh">${x.ba[0]}</h4><div class="gallery">${I(x.ba[1],"Before")}${I(x.ba[2],"After")}</div></section>`;
+  if (x.old) h += `<section class="blk"><h4 class="bh">${x.oldT || "Before: the old application flow"}</h4><div class="gallery">${B(x.old, x.oldCap || "A long chain of screens with branches")}</div></section>`;
+  if (x.ex) h += `<section class="blk"><h4 class="bh">${x.ex[0]}</h4><div class="gallery">${x.ex[1].map(s=>fig(s, x.ex[2])).join("")}</div></section>`;
+  h += `<section class="blk result"><h4 class="bh">Result</h4>${metricsHTML(c)}${x.Rx?`<p>${x.Rx}</p>`:""}</section>`;
+  if (x.ai) h += `<section class="blk"><h4 class="bh">How I used AI</h4>${x.ai.map(([t,d,why,img])=>`<div class="aiitem">${img?`<img src="${M(img)}" alt="${t}">`:""}<div><b>${t}</b><p>${d}${why?` <span>Why: ${why}</span>`:""}</p></div></div>`).join("")}<p class="note">${x.aiNote}</p></section>`;
+  if (x.retro) h += `<section class="blk retro"><small class="tag">Retrospective · concept</small><h4 class="bh">How I would rethink it today</h4><div class="rich">${x.retro}</div>${x.retroImg?`<div class="gallery">${D(x.retroImg,"Concept of the new-car detail page")}</div>`:""}</section>`;
+  if (x.note) h += `<p class="note">${x.note}</p>`;
+  h += `<div class="mfoot"><span>Want more on the process? Happy to walk you through it on a call.</span><a class="btn" href="https://t.me/kamilliene" target="_blank">Message on Telegram</a></div>
+    <nav class="mnav">${i>0?`<button class="btn light" data-go="${i-1}">← ${CONFIG.cases[i-1].tag}</button>`:"<span></span>"}${i<CONFIG.cases.length-1?`<button class="btn light" data-go="${i+1}">${CONFIG.cases[i+1].tag} →</button>`:""}</nav>`;
+  showSheet(h);
+}
+function openArch(i){
+  const a = AR[i];
+  const cap = a.cap || a.t;   // caption under the image, if it differs from the title
+  const imgs = a.imp ? a.imp.map(s=>I(s,cap)).join("") : a.im ? a.im.map(s=>D(s,cap)).join("") : "";
+  showSheet(`<button class="x" aria-label="Close">✕</button><span class="tag">${a.co}</span><h3>${a.t}</h3><p class="role">${a.d}</p>
+    <div class="tags">${a.tg.map(t=>`<i>${t}</i>`).join("")}</div>
+    ${imgs?`<div class="gallery">${imgs}</div>`:""}
+    ${a.sec.map(([h,b])=>block(h,b)).join("")}
+    <p class="note"><a href="${N0+a.n}" target="_blank">Screens and artifacts in Notion ↗</a></p>
+    <nav class="mnav">${i>0?`<button class="btn light" data-arch="${i-1}">← ${AR[i-1].t}</button>`:"<span></span>"}${i<AR.length-1?`<button class="btn light" data-arch="${i+1}">${AR[i+1].t} →</button>`:""}</nav>`);
+}
+function showSheet(h){
+  sheet.innerHTML = h; modal.classList.add("on"); document.body.style.overflow = "hidden"; sheet.scrollTop = 0; sheet.querySelector(".x").focus();
+}
+$("#cases").addEventListener("click", e => { const b = e.target.closest("[data-case]"); if (b) openCase(+b.dataset.case); });
+$("#earlyList").addEventListener("click", e => { const b = e.target.closest("[data-arch]"); if (b) openArch(+b.dataset.arch); });
+const closeModal = () => { modal.classList.remove("on"); sheet.innerHTML = ""; document.body.style.overflow = ""; };
+modal.addEventListener("click", e => {
+  if (e.target === modal || e.target.closest(".x")) return closeModal();
+  const g = e.target.closest("[data-go]"); if (g) return openCase(+g.dataset.go);
+  const ar = e.target.closest("[data-arch]"); if (ar) return openArch(+ar.dataset.arch);
+  const im = e.target.closest(".gallery img"); if (im) window.open(im.src, "_blank");
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+setTimeout(()=>{ showBubble("Hi, I’m Kamila 👋"); window._bt = setTimeout(hideBubble, 3600); }, 900);
+
+
+
+/* ---------- typography: no dangling short words, no line breaks at hyphens ---------- */
+(function(){
+  // glue short words (articles, prepositions, conjunctions) to the next word with a non-breaking space
+  const SHORT = /(^|[\s("“—–])(a|an|the|of|to|in|on|at|by|for|and|or|with|from|as|is|I) (?=\S)/gi;
+  const HYPH = /([0-9A-Za-z])-(?=[0-9A-Za-z])/g;                         // hyphen inside a word → non-breaking
+  const DASH = / (—|–)/g;                                                  // a dash never starts a line
+  const SKIP = new Set(["SCRIPT","STYLE","TEXTAREA","INPUT","CODE","PRE"]);
+  function fix(t){ return t.replace(SHORT, "$1$2\u00a0").replace(SHORT, "$1$2\u00a0").replace(HYPH, "$1\u2011").replace(DASH, "\u00a0$1"); }
+  function walk(root){
+    if (root.nodeType === 3){ const v = fix(root.nodeValue); if (v !== root.nodeValue) root.nodeValue = v; return; }
+    if (root.nodeType !== 1 || SKIP.has(root.tagName)) return;
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => SKIP.has(n.parentNode.tagName) ? 2 : 1 });
+    for (let n; (n = tw.nextNode()); ){ const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+  }
+  walk(document.body);
+  // text that appears later (case modal, speech bubble) gets the same treatment
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(walk))).observe(document.body, { childList:true, subtree:true });
+})();
+
+/* ---------- language choice: ask on the first visit, remember the answer ---------- */
+(function(){
+  const CUR = document.documentElement.lang === "en" ? "en" : "ru";
+  const PAGE = { ru: "index.html", en: "en.html" };
+  const box = document.getElementById("langm");
+  let saved = null; try { saved = localStorage.getItem("lang"); } catch(e){}
+  const go = lang => { try { localStorage.setItem("lang", lang); } catch(e){} if (lang !== CUR) location.href = PAGE[lang]; else box.hidden = true; };
+  box.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => go(b.dataset.lang)));
+  document.querySelectorAll(".lang-sw").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("lang", a.dataset.lang); } catch(e){} }));
+  if (!saved){ box.hidden = false; box.querySelector('[data-lang="' + CUR + '"]').focus(); }
+  else if (saved !== CUR && !location.hash) location.replace(PAGE[saved]);
+})();
+</script>
+</body>
+</html>

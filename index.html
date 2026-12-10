@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Камила Юсупова — портфолио</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#ffffff; --surface:#f4f4f5; --surface-2:#ebebed; --line:#e4e4e7;
+  --ink:#121212; --ink-2:#5c5c66; --ink-3:#9a9aa3;
+  --accent:#ff4d2e; --good:#1a9e4b; --good-soft:#e8f7ee;
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:Inter,system-ui,sans-serif;color:var(--ink);background:var(--bg);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* header */
+.top{position:sticky;top:0;z-index:10;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;gap:28px;height:64px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.03em;text-decoration:none;margin-right:auto}
+.logo b{color:var(--accent)}
+.nav{display:flex;gap:24px}
+.nav a{text-decoration:none;font-size:15px;font-weight:600;color:var(--ink-2)}
+.nav a:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:10px 18px;border-radius:12px;background:var(--ink);color:#fff;border:none;
+  font-size:14px;font-weight:600;text-decoration:none;cursor:pointer}
+/* ---------- выбор языка ---------- */
+.lang-sw{font-size:14px;font-weight:700;color:var(--ink-2);text-decoration:none;padding:8px 10px;border-radius:10px}
+.lang-sw:hover{background:var(--surface);color:var(--ink)}
+.langm{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(18,18,18,.5);backdrop-filter:blur(6px)}
+.langm[hidden]{display:none}
+.langm-box{width:min(440px,100%);background:#fff;border-radius:24px;padding:28px;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:pop .22s ease-out}
+.langm-box h2{font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.25}
+.langm-box h2 small{display:block;font-size:14px;font-weight:500;color:var(--ink-3);letter-spacing:0;margin-top:6px}
+.langm-btns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:22px}
+.langm-btns button{display:flex;justify-content:space-between;align-items:center;border:none;cursor:pointer;border-radius:16px;padding:16px 18px;background:var(--surface);font:inherit;font-size:16px;color:var(--ink);transition:background .15s}
+.langm-btns button:hover,.langm-btns button:focus-visible{background:var(--ink);color:#fff;outline:none}
+.langm-btns span{font-size:12px;font-weight:700;opacity:.5}
+.btn:hover{background:#333}
+.top .btn{white-space:nowrap}
+@media (max-width:480px){.top .btn{padding:9px 12px;font-size:13px}.top-in{gap:14px}}
+.btn.light{background:var(--surface);color:var(--ink)}
+.btn.light:hover{background:var(--surface-2)}
+
+/* hero */
+.hero-sec{display:grid;grid-template-columns:1fr 440px;gap:40px;padding:48px 0 72px;align-items:stretch}
+.hero-left{display:flex;flex-direction:column;gap:20px;justify-content:center}
+.hero-left h1{font-size:clamp(40px,5.4vw,72px);line-height:1;letter-spacing:-.045em;font-weight:800}
+.hero-left h1 span{color:var(--ink-3)}
+.domains{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.domains small{width:100%;font-size:13px;font-weight:600;color:var(--ink-3);margin-bottom:2px}
+.domains i{font-style:normal;background:var(--surface);border-radius:10px;padding:8px 14px;font-size:15px;font-weight:600}
+.about{border:1px solid var(--line);border-radius:var(--radius);padding:22px 24px}
+p,li,h1,h2,h3,h4,small,figcaption,.skill,.case b{text-wrap:pretty}
+.about h2{font-size:22px;font-weight:800;letter-spacing:-.02em;margin-bottom:8px;display:flex;align-items:center;gap:10px}
+.about h2 em{font-style:normal;font-size:22px}
+.about p{color:var(--ink-2);line-height:1.6;font-size:15px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13px;color:var(--ink-2)}
+.facts b{color:var(--ink);font-weight:600}
+.about .btns{display:flex;gap:8px;margin-top:16px;flex-wrap:wrap}
+
+/* character card */
+.char{position:relative;background:linear-gradient(180deg,#ededeb,#f0f0ef);border-radius:28px;padding:18px;display:flex;flex-direction:column;min-height:640px;user-select:none}
+.char-top{display:flex;justify-content:space-between;align-items:center;position:relative;z-index:3}
+.char-top .who{font-size:13px;font-weight:600;color:var(--ink-2)}
+.char-top .who b{display:block;font-size:16px;color:var(--ink)}
+.stage{position:relative;flex:1;min-height:380px;margin:0 -18px}
+.hero{position:absolute;inset:0;cursor:pointer;outline:none;overflow:hidden}
+.hero:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:20px}
+.hero .frame{position:absolute;left:50%;top:-19.2%;height:125.5%;aspect-ratio:720/1280;transform:translateX(-50%);-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 12%,#000 88%,transparent 100%)}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s linear;pointer-events:none}
+.hero video.on{opacity:1}
+.bubble{position:absolute;z-index:4;top:6px;right:8px;max-width:200px;background:var(--ink);color:#fff;font-weight:600;font-size:13.5px;line-height:1.35;
+  padding:10px 13px;border-radius:16px 16px 4px 16px;box-shadow:0 10px 30px rgba(0,0,0,.15);
+  transform-origin:100% 100%;transform:scale(0);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.bubble.show{transform:scale(1)}
+.skills{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:14px;position:relative;z-index:3}
+.skills h3{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);margin-bottom:8px}
+.skills ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+.skill{width:100%;text-align:left;border:none;background:#fff;border-radius:12px;padding:9px 12px;font-size:13.5px;font-weight:600;cursor:pointer;
+  display:flex;align-items:center;gap:8px;transition:transform .15s, box-shadow .15s}
+.skill:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.06)}
+.skill em{font-style:normal}
+
+/* sections */
+.sec{padding:56px 0;border-top:1px solid var(--line)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:24px}
+.sec-h h2{font-size:clamp(28px,3vw,40px);letter-spacing:-.035em;font-weight:800}
+.sec-h p{color:var(--ink-2);font-size:15px}
+.cases{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.case{border:none;text-align:left;cursor:pointer;background:var(--surface);border-radius:var(--radius);padding:22px;display:flex;flex-direction:column;gap:10px;transition:background .15s}
+.case:hover{background:var(--surface-2)}
+.case:first-child{grid-column:span 2}
+.case .tag{font-size:13px;font-weight:600;color:var(--ink-3)}
+.case b{font-size:20px;line-height:1.3;letter-spacing:-.01em;font-weight:700}
+.case .go{margin-top:auto;font-size:14px;font-weight:600}
+.case{padding:0;overflow:hidden;gap:0}
+.ctext{display:flex;flex-direction:column;gap:10px;padding:20px 22px 22px;flex:1}
+.cv{background:var(--surface-2);height:260px;display:flex;justify-content:center;align-items:flex-end;gap:12px;padding:22px 22px 0;overflow:hidden}
+.cv img,.cv video{display:block;border-radius:14px 14px 0 0;box-shadow:0 10px 30px rgba(0,0,0,.12);background:#fff}
+.cv .wide{width:100%;height:100%;object-fit:cover;object-position:top left}
+.cv .art{height:88%;width:auto;max-width:48%;object-fit:contain;align-self:center;box-shadow:none;background:none;border-radius:0}
+.cv:has(.art){align-items:center;padding:22px}
+.cv .art:only-child{max-width:90%}
+.case:last-child:nth-child(even){grid-column:span 2}
+.gallery figure.art{flex:1 1 260px;display:flex;flex-direction:column;justify-content:space-between}
+.gallery figure.art img{height:240px;object-fit:contain;cursor:zoom-in}
+.cv .phone{height:118%;width:auto;align-self:flex-start;border-radius:18px;border:5px solid #121212}
+.cv.phones{align-items:flex-start}
+.case:hover .cv img,.case:hover .cv video{transform:translateY(-4px)}
+.cv img,.cv video{transition:transform .25s}
+.case:first-child{flex-direction:row}
+.case:first-child .cv{order:2;width:56%;flex:none;height:380px}
+.case:first-child .ctext{justify-content:center;padding:32px}
+.case:first-child b{font-size:26px}
+@media (max-width:760px){.case:first-child{flex-direction:column}.case:first-child .cv{order:0;width:auto;min-height:0;height:300px}.cv .phone:nth-child(n+3){display:none}}
+.metrics{display:flex;flex-wrap:wrap;gap:6px}
+.metric{display:inline-flex;gap:6px;align-items:baseline;background:#fff;border-radius:10px;padding:6px 10px;font-size:13px;color:var(--ink-2)}
+.metric strong{font-size:17px;font-weight:800;color:var(--good)}
+.early{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.ecard{background:var(--surface);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:6px}
+.ecard img{width:100%;height:150px;object-fit:cover;object-position:top;border-radius:14px;background:#fff;margin-bottom:6px}
+.ecard .ph{height:150px;border-radius:14px;background:#fff;display:grid;place-items:center;font-size:40px;margin-bottom:6px}
+.ecard small{font-size:12.5px;font-weight:600;color:var(--ink-3)}
+.ecard b{font-size:16px;font-weight:700}
+.ecard span{font-size:14px;color:var(--ink-2);line-height:1.5}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px}
+.tags i{font-style:normal;font-size:12px;font-weight:600;background:#fff;color:var(--ink-2);padding:4px 9px;border-radius:8px}
+.exp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.timeline{display:flex;flex-direction:column;gap:8px}
+.tl{display:flex;justify-content:space-between;background:var(--surface);border-radius:14px;padding:16px 18px;font-size:15px}
+.tl b{font-weight:700}.tl span{color:var(--ink-3)}
+.tl.now{background:var(--ink);color:#fff}.tl.now span{color:#bbb}
+.achv{display:flex;gap:14px;align-items:center;background:var(--surface);border-radius:14px;padding:14px 18px;margin-bottom:8px;font-size:15px}
+.achv em{font-style:normal;font-size:22px}.achv span{flex:1}
+.cta{background:var(--ink);color:#fff;border-radius:28px;padding:48px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:end}
+.cta h2{font-size:clamp(30px,3.6vw,48px);letter-spacing:-.04em;line-height:1.05;font-weight:800}
+.links{display:flex;flex-direction:column;gap:8px}
+.links a{display:flex;justify-content:space-between;align-items:center;background:rgba(255,255,255,.08);border-radius:14px;padding:14px 18px;text-decoration:none;font-weight:600}
+.links a:hover{background:rgba(255,255,255,.15)}
+.links a span{color:#aaa;font-weight:500}
+footer{padding:28px 0 40px;color:var(--ink-3);font-size:13px}
+
+/* modal */
+.modal{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:12px;background:rgba(0,0,0,.45)}
+.modal.on{display:flex}
+.sheet{width:min(1440px,100%);max-height:calc(100vh - 24px);overflow:auto;border-radius:24px;padding:32px 40px;background:#fff;box-shadow:0 30px 80px rgba(0,0,0,.25);animation:pop .22s ease-out}
+@keyframes pop{from{transform:translateY(12px);opacity:0}}
+.sheet .tag{font-size:13px;font-weight:600;color:var(--ink-3)}
+.sheet h3{font-size:26px;font-weight:800;letter-spacing:-.02em;margin:4px 48px 12px 0;line-height:1.2}
+.sheet .x{position:sticky;top:0;float:right;width:40px;height:40px;border-radius:12px;border:none;cursor:pointer;font-size:16px;background:var(--surface)}
+.sheet .metric{background:var(--good-soft)}
+.gallery{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:20px;clear:both}
+.gallery figure{background:var(--surface);border-radius:18px;padding:10px;flex:1 1 420px;max-width:100%}
+.gallery figure.phone{flex:0 1 240px}
+.gallery img,.gallery video{width:100%;display:block;border-radius:12px}
+.gallery figcaption{color:var(--ink-3);font-size:12px;padding:8px 4px 0}
+
+
+
+.ecard{border:none;text-align:left;cursor:pointer;transition:background .15s;font:inherit;color:inherit}
+.ecard:hover{background:var(--surface-2)}
+.ecard .go{margin-top:auto;padding-top:6px;font-size:14px;font-weight:600;color:var(--ink)}
+.sheet .role{color:var(--ink-3);font-size:14px;margin:-4px 0 12px}
+.sheet .tags{margin:0 0 4px}
+.blk{margin-top:28px}
+.bh{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink-3);font-weight:700;margin-bottom:10px}
+.rich{font-size:15.5px;line-height:1.65;color:var(--ink)}
+.rich p+p{margin-top:10px}
+.rich h4{font-size:17px;font-weight:700;margin:20px 0 8px}
+.rich ul,.rich ol{padding-left:22px;display:grid;gap:6px;margin-top:6px}
+.rich li::marker{color:var(--ink-3)}
+.star{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.star .blk{background:var(--surface);border-radius:18px;padding:18px 20px;margin-top:24px}
+.result{background:var(--good-soft);border-radius:18px;padding:18px 20px}
+.result p{margin-top:10px;font-size:15.5px;line-height:1.6}
+.result .metric{background:#fff}
+.aiitem{display:flex;gap:14px;align-items:flex-start;background:var(--surface);border-radius:16px;padding:14px 16px;margin-bottom:8px}
+.aiitem img{width:64px;height:64px;object-fit:contain;border-radius:12px;background:#fff;flex:none}
+.aiitem b{display:block;margin-bottom:2px}
+.aiitem p{font-size:14.5px;line-height:1.55;color:var(--ink-2)}
+.aiitem p span{color:var(--ink-3)}
+.note{font-size:13.5px;color:var(--ink-3);margin-top:14px}
+.note a{color:var(--ink);font-weight:600}
+.retro{border:1px dashed var(--line);border-radius:18px;padding:18px 20px}
+.gallery figure.wide{flex:1 1 100%}
+.gallery figure{flex:0 1 240px}
+.gallery img{cursor:zoom-in}
+.gallery img,.gallery video{max-height:calc(100vh - 160px);object-fit:contain}
+.sheet .rich,.sheet .star{max-width:1100px}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:28px;align-items:start;margin-top:8px}
+.intro .star{grid-template-columns:1fr;gap:0;max-width:none}
+.intro .gallery{margin-top:24px;flex-wrap:nowrap;position:sticky;top:0}
+.intro-text{min-width:0}
+.intro .gallery figure.phone{flex:0 0 300px}
+@media (max-width:820px){.intro{grid-template-columns:1fr}.intro .gallery{order:-1}}
+.mfoot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:32px;padding-top:20px;border-top:1px solid var(--line);color:var(--ink-2);font-size:14.5px}
+.mnav{display:flex;justify-content:space-between;gap:10px;margin-top:14px}
+@media (max-width:600px){.star{grid-template-columns:1fr}.sheet{padding:20px}}
+@media (max-width:980px){
+  .hero-sec{grid-template-columns:1fr;padding-top:28px}
+  .char{min-height:600px}
+  .early{grid-template-columns:1fr 1fr}
+  .exp,.cta{grid-template-columns:1fr}
+  .nav{display:none}
+}
+@media (max-width:600px){
+  .wrap{padding:0 16px}
+  .cases,.early{grid-template-columns:1fr}
+  .case:first-child{grid-column:auto}
+  .skills{grid-template-columns:1fr}
+  .cta{padding:28px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap top-in">
+  <a class="logo" href="#">kamila<b>.</b>design</a>
+  <nav class="nav" id="nav"></nav>
+  <a class="lang-sw" href="en.html" data-lang="en" aria-label="English version">EN</a>
+  <a class="btn" href="media/resume-ru.pdf" download="Камила Юсупова — резюме.pdf">Скачать резюме</a>
+</div></header>
+
+<main class="wrap">
+  <section class="hero-sec">
+    <div class="hero-left">
+      <h1>6+ лет<br>в Product <span>design</span></h1>
+      <div class="domains"><i>Fintech</i><i>B2C и B2B проекты</i><i>E-commerce</i><i>Classified</i><i>Telecom</i></div>
+      <div class="about" id="about">
+        <h2><em>👋</em>Обо мне</h2>
+        <p>Я Камила Юсупова, продуктовый дизайнер из Алматы. Связываю дизайн с бизнес-метриками: в MyCar увеличила конверсию в лид в 2 раза и спроектировала AI-поиск, переходы из которого выросли в 5+ раз. Использую AI от исследований до прототипов в коде.</p>
+        <div class="facts"><span><b>Языки:</b> казахский, русский, английский B2</span><span><b>Образование:</b> Satbayev University · Google UX Design</span></div>
+        <div class="btns"><a class="btn" href="#projects">Смотреть проекты</a><a class="btn light" href="https://t.me/kamilliene" target="_blank">Написать в Telegram</a></div>
+      </div>
+    </div>
+
+    <aside class="char">
+      <div class="stage">
+        <div class="bubble" id="bubble" role="status" aria-live="polite"><span id="bubbleText"></span></div>
+        <div class="hero" id="hero" tabindex="0" role="button" aria-label="Поздороваться с персонажем">
+          <div class="frame"><video class="on" src="media/hero-cat.mp4" poster="media/hero-cat-poster.jpg" muted playsinline preload="auto" aria-label="Я с ноутбуком и гантелей, рядом гуляет чёрная кошка"></video>
+          <video src="media/hero-cat.mp4" muted playsinline preload="auto" aria-hidden="true"></video></div>
+        </div>
+      </div>
+      <div class="skills" id="skills"></div>
+    </aside>
+  </section>
+
+  <section class="sec" id="projects">
+    <div class="sec-h"><h2>Проекты</h2><p>Кейсы MyCar с цифрами</p></div>
+    <div class="cases" id="cases"></div>
+  </section>
+
+  <section class="sec" id="early">
+    <div class="sec-h"><h2>Ранние работы</h2><p>Kcell, Jusan, концепты и брендинг, 2020–2024</p></div>
+    <div class="early" id="earlyList"></div>
+  </section>
+
+  <section class="sec" id="experience">
+    <div class="sec-h"><h2>Опыт</h2><p>Резюме: <a href="media/resume-ru.pdf" target="_blank">RU</a> · <a href="media/resume-en.pdf" target="_blank">EN</a></p></div>
+    <div class="exp">
+      <div class="timeline" id="timeline"></div>
+      <div id="achv"></div>
+    </div>
+  </section>
+
+  <section class="sec" id="contacts">
+    <div class="cta">
+      <h2>Давайте сделаем продукт, который растёт в цифрах</h2>
+      <div class="links">
+        <a href="https://t.me/kamilliene" target="_blank">Telegram <span>@kamilliene</span></a>
+        <a href="mailto:kamillaazamatkyzy@gmail.com">Почта <span>kamillaazamatkyzy@gmail.com</span></a>
+        <a href="tel:+77072854659">Телефон <span>+7 707 285-46-59</span></a>
+      </div>
+    </div>
+  </section>
+  <footer>Камила Юсупова · Алматы · 2026</footer>
+</main>
+<div class="langm" id="langm" role="dialog" aria-modal="true" aria-labelledby="langT" hidden>
+  <div class="langm-box">
+    <h2 id="langT">На каком языке смотреть портфолио?<small>Which language would you like to view the portfolio in?</small></h2>
+    <div class="langm-btns">
+      <button type="button" data-lang="ru"><b>Русский</b><span>RU</span></button>
+      <button type="button" data-lang="en"><b>English</b><span>EN</span></button>
+    </div>
+  </div>
+</div>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* ============================================================
+   ДАННЫЕ ПОРТФОЛИО — всё, что можно менять, здесь
+   ============================================================ */
+const CONFIG = {
+  lines: {
+    hello:      ["Привет, меня зовут Камила. Я продуктовый дизайнер 👋"],
+    projects:   ["Мои кейсы в MyCar — с цифрами"],
+    early:      ["Kcell, Jusan и концепты"],
+    experience: ["6+ лет в продуктовом дизайне"],
+    contacts:   ["Давай сделаем продукт, который растёт в цифрах!"],
+  },
+  sections: [
+    { id:"projects", title:"Проекты" },
+    { id:"early", title:"Ранние работы" },
+    { id:"experience", title:"Опыт" },
+    { id:"contacts", title:"Контакты" },
+  ],
+  skills: {
+    "AI skills": [
+      ["💻","HTML + Claude","Собираю интерактивные прототипы в Claude на дизайн-системе"],
+      ["✨","3D-визуалы и анимации","Генерирую 3D-иллюстрации и анимирую персонажей с помощью AI"],
+      ["🔌","Figma-плагины","Пишу плагины для Figma под задачи команды"],
+    ],
+    "Product thinking": [
+      ["🚀","От идеи до релиза","Веду задачу от идеи до запуска и отвечаю за результат продукта, а не только за макеты"],
+      ["🧪","Гипотезы и метрики","Формулирую гипотезы, проверяю их на цифрах в Amplitude и трезво оцениваю результат команды"],
+      ["🔍","Исследования и CJM","Интервью, CustDev, юзабилити-тесты, полевые выезды и CJM: решения опираются на данные, а не на вкус"],
+    ],
+  },
+  cases: [
+    { tag:"AI-поиск", title:"Спроектировала AI-поиск, который приносит в 3 раза больше лидов, чем каталог авто",
+      metrics:[["30% vs 10%","конверсия в лид: AI-поиск vs каталог"],["×5+","переходы в карточки авто"]],
+      media:[["video","media/ai-full.mp4","Запись экрана AI-поиска в приложении MyCar","phone"]] },
+    { tag:"Инициатива", title:"Запустила сравнение комплектаций, хотя данных для него не было",
+      metrics:[["×3","переходы к расчёту кредита"]],
+      media:[["img","media/d-compare.jpg","Десктопная страница сравнения комплектаций на MyCar"],["video","media/compare.mp4","Сравнение комплектаций в приложении","phone"]] },
+    { tag:"Новые авто", title:"Провела исследование и переработала карточку нового авто в конфигуратор: конверсия от кнопки «Купить» в заявку выросла с 89,7% до 92,3%",
+      metrics:[["89,7% → 92,3%","конверсия от кнопки «Купить» в заявку"]],
+      media:[["img","media/d-carpage.jpg","Детальная страница нового авто: конфигуратор"]] },
+    { tag:"Автокредит", title:"Нашла в ресёрче отвал на кредитной анкете и пересобрала флоу: до конца анкеты доходят 89% пользователей вместо 83%",
+      metrics:[["+19%","отправок анкеты после нескольких итераций"],["83% → 89%","доходят до конца анкеты, A/B-тест"],["21 → 15","полей в анкете"]],
+      media:[["img","media/cr-start.jpg","Онбординг автокредита","phone"],["img","media/cr-income.jpg","Шаг 2 анкеты: доходы","phone"]] },
+    { tag:"Сервис-дизайн", title:"Исследовала работу колл-центра и пересобрала админку и сценарий онлайн-продажи авто",
+      metrics:[["17","этапов в CJM"],["2","итерации улучшений"]],
+      media:[["img","media/cjm.jpg","CJM покупки нового авто онлайн, 17 этапов"],["img","media/field.jpg","Полевое исследование в дилерском центре"]] },
+    { tag:"AI-визуалы", title:"Генерирую визуалы для внутренних продуктов в фирменном стиле, чтобы не ждать очереди и быстрее выходить в релиз",
+      metrics:[["Time to market","визуалы готовы вместе с макетами"],["3D","в фирменной стилистике MyCar"]],
+      media:[["img","media/viz-auction.png","3D-визуал для раздела аукционов"]] },
+    { co:"MyVerify", tag:"LegalTech · B2B / B2C", title:"С нуля спроектировала облачную ЭЦП и сервис электронного документооборота: концепт взяли в MVP",
+      metrics:[["Концепт → MVP","за короткий срок, с нуля"],["B2B + B2C","физлица и компании в одном продукте"]],
+      media:[["img","media/myv-new-sign.jpg","Подписание заявления"]] },
+  ],
+  early: [
+    { co:"Kcell · 2023–2024", key:"kcell", title:"SuperApp телеком-оператора", d:"3 млн пользователей, 2 бренда: Kcell и activ. Исследования, SIM-флоу, процессы дизайн-команды и менторинг.", tags:["Модель Кано","UX-исследования","Дизайн-система"], img:"media/kcell-store.jpg" },
+    { co:"Jusan Bank · 2020–2021", key:"jusan", title:"JCRM и маркетплейс Jmart", d:"Мобильная CRM для менеджеров банка: клиенты, задачи на день, продукты. Плюс маркетплейс Jmart.", tags:["E-commerce","B2B CRM","Usability"], img:"media/jusan-crm-1.jpg" },
+    { co:"Kairos Tech, activ, Mycar", key:"landings", title:"Посадочные страницы", d:"Три лендинга: телеком-решения для бизнеса, 25 лет activ и автоцентры Mycar.", tags:["UI/UX","Web","Прототипы"], img:"media/activ-25.jpg" },
+    { co:"Концепт · NDA", key:"ev", title:"Зарядные станции для электромобилей", d:"Как не приехать к занятой станции: от боли пользователя до hi-fi макетов.", tags:["UX-анализ","Гипотезы","Wireframes"], emoji:"⚡" },
+    { co:"Концепт · NDA", key:"tg", title:"Telegram game mini-app", d:"Главный экран игрового мини-приложения: тёмная тема, турниры, кислотный акцент.", tags:["Product design","2D","Mini app"], emoji:"🎮" },
+    { co:"Mycar × Chery", key:"branding", title:"Брендинг машины для тест-драйва", d:"Оклейка авто для услуг маркетплейса: тест-драйв, заказ онлайн и в кредит с доставкой.", tags:["Brand design","Печать"], emoji:"🚗" },
+  ],
+  timeline: [["MyCar Group","2024 — сейчас",1],["Kcell","2023 — 2024"],["MyCar Group","2021 — 2023"],["Jusan Bank","2020 — 2021"]],
+  achievements: [
+    ["🎤","Доклад об AI в UX-исследованиях на Design Science 2024"],
+    ["🧑‍🏫","Курировала junior-дизайнера, в Kcell провела отбор стажёров: 400 кандидатов на 3 места"],
+    ["🎧","Обучила колл-центр по CJM маркетплейса и по их фидбеку улучшила UX админ-панели"],
+    ["🧪","Собираю в Claude HTML-прототипы на основе дизайн-системы"],
+  ],
+};
+/* ============================================================ */
+
+const $ = s => document.querySelector(s);
+const AR_CARDS = ["kcell","jusan","ev","tg","landings","branding"].map(k => CONFIG.early.find(e => e.key === k));
+/* ---------- фразы в облачке ---------- */
+const pick = a => a[Math.floor(Math.random()*a.length)];
+function speak(key){
+  showBubble(pick(CONFIG.lines[key] || CONFIG.lines.hello));
+  clearTimeout(window._bt); window._bt = setTimeout(hideBubble, 3200);
+}
+function showBubble(text){ $("#bubbleText").textContent = text; $("#bubble").classList.add("show"); }
+function hideBubble(){ $("#bubble").classList.remove("show"); }
+/* ---------- видео персонажа: стоит на месте, оживает при прокрутке или по клику ---------- */
+const hero = $("#hero");
+const vids = [...hero.querySelectorAll("video")];
+const FADE = 0.5;                        // плавный переход, когда ролик начинается заново
+let cur = 0, playing = false, played = false;
+const still = matchMedia("(prefers-reduced-motion:reduce)").matches;
+
+function playOnce(){
+  if (still || playing) return;
+  playing = true;
+  let v = vids[cur];
+  if (played){                           // уже проигрывали: плавно возвращаемся к началу на второй копии
+    const prev = v; cur = 1 - cur; v = vids[cur];
+    v.currentTime = 0;
+    v.classList.add("on"); prev.classList.remove("on");
+  }
+  v.play().catch(()=>{ playing = false; });
+}
+vids.forEach(v => v.addEventListener("ended", () => { playing = false; played = true; }));   // замираем на последнем кадре
+
+// при прокрутке: один раз за «серию» прокрутки, пока карточка на экране
+let inView = true, scrollArmed = true, idleTimer;
+new IntersectionObserver(([e]) => { inView = e.isIntersecting; if (!inView) vids[cur].pause(), playing = false; }).observe(hero);
+addEventListener("scroll", () => {
+  if (inView && scrollArmed){ scrollArmed = false; playOnce(); }
+  clearTimeout(idleTimer); idleTimer = setTimeout(() => scrollArmed = true, 1200);   // следующая прокрутка снова оживит
+}, {passive:true});
+
+function play(){}                        // анимации тела больше не нужны: двигается видео
+hero.addEventListener("click", () => { playOnce(); speak("hello"); });
+hero.addEventListener("keydown", e => { if(e.key==="Enter"||e.key===" "){ e.preventDefault(); playOnce(); speak("hello"); } });
+
+/* ---------- рендер ---------- */
+$("#nav").innerHTML = CONFIG.sections.map(s=>`<a href="#${s.id}" data-sec="${s.id}">${s.title}</a>`).join("");
+$("#nav").addEventListener("click", e => { const a = e.target.closest("[data-sec]"); if (a) speak(a.dataset.sec); });
+
+$("#skills").innerHTML = Object.entries(CONFIG.skills).map(([g,list])=>`<div><h3>${g}</h3><ul>${
+  list.map(([e,n,d],i)=>`<li><button class="skill" data-g="${g}" data-i="${i}" title="${d}"><em>${e}</em>${n}</button></li>`).join("")}</ul></div>`).join("");
+$("#skills").addEventListener("click", e => {
+  const b = e.target.closest(".skill"); if (!b) return;
+  const [, , d] = CONFIG.skills[b.dataset.g][+b.dataset.i];
+  play("curl"); showBubble(d); clearTimeout(window._bt); window._bt = setTimeout(hideBubble, 3200);
+});
+
+const metricsHTML = c => `<div class="metrics">${c.metrics.map(([v,l])=>`<span class="metric"><strong>${v}</strong>${l}</span>`).join("")}</div>`;
+const COVERS = [
+  [["video","media/ai-full.mp4","phone"],["img","media/ep-services.jpg","phone"],["img","media/ep-home.jpg","phone"]],
+  [["img","media/d-compare.jpg","wide"]],
+  [["img","media/d-carpage.jpg","wide"]],
+  [["img","media/cr-start.jpg","phone"],["img","media/cr-step1.jpg","phone"],["img","media/cr-income.jpg","phone"]],
+  [["img","media/cjm-crop.jpg","wide"]],
+  [["img","media/viz-auction.png","art"]],
+  [["img","media/myv-new-sign.jpg","phone"],["img","media/myv-mvp-sign.jpg","phone"],["img","media/myv-mvp-video.jpg","phone"]],
+];
+const coverHTML = i => `<div class="cv${COVERS[i].some(m=>m[2]==="phone")?" phones":""}">${COVERS[i].map(([t,src,cls])=>
+  t==="video" ? `<video class="${cls}" src="${src}" autoplay muted loop playsinline aria-hidden="true"></video>`
+              : `<img class="${cls}" src="${src}" alt="" loading="lazy">`).join("")}</div>`;
+$("#cases").innerHTML = CONFIG.cases.map((c,i)=>`<button class="case" data-case="${i}">
+  ${coverHTML(i)}<div class="ctext"><span class="tag">${c.co || "MyCar"} · ${c.tag}</span><b>${c.title}</b>${metricsHTML(c)}<span class="go">Смотреть кейс →</span></div></button>`).join("");
+$("#earlyList").innerHTML = AR_CARDS.map((p,i)=>`<button class="ecard" data-arch="${i}">
+  ${p.img?`<img src="${p.img}" alt="${p.title}" loading="lazy">`:`<div class="ph">${p.emoji||"✦"}</div>`}
+  <small>${p.co}</small><b>${p.title}</b><span>${p.d}</span>
+  <div class="tags">${p.tags.map(t=>`<i>${t}</i>`).join("")}</div><span class="go">Подробнее →</span></button>`).join("");
+$("#timeline").innerHTML = CONFIG.timeline.map(([c,y,now])=>`<div class="tl${now?' now':''}"><b>${c}</b><span>${y}</span></div>`).join("");
+$("#achv").innerHTML = CONFIG.achievements.map(([e,t])=>`<div class="achv"><em>${e}</em><span>${t}</span></div>`).join("");
+
+/* ---------- подробные описания кейсов (из прежнего портфолио) ---------- */
+const M = s => "media/" + s;
+const fig = (src, alt, cls="") => `<figure class="${cls}"><img src="${M(src)}" alt="${alt}" loading="lazy"><figcaption>${alt}</figcaption></figure>`;
+const V = src => `<figure class="phone"><video src="${M(src)}" autoplay muted loop playsinline aria-label="Запись экрана"></video></figure>`;
+const I = (src, alt) => fig(src, alt, "phone");
+const D = (src, alt) => fig(src, alt, "wide");
+const B = (src, alt) => fig(src, alt, "wide");
+const UL=a=>'<ul>'+a.map(x=>`<li>${x}</li>`).join('')+'</ul>';
+let X=[
+{role:'Продуктовый дизайнер · MyCar · 2024–2026 · мобильное приложение и маркет',
+ S:'<p>Пользовательский путь в продукте был построен вокруг жёсткой связки «Марка → Модель». Пользователю нужен был полноценный сквозной поиск с фильтрами, но его разработка требовала слишком много времени: архитектура поиска зависела от карточек авто (листинга), которые ещё были в работе.</p><p>При этом стратегическим фокусом бизнеса и задачей от CEO было быстрое внедрение AI.</p>',
+ T:'Не ждать релиза классического поиска и дать пользователю подбор авто уже сейчас, без привязки к готовому каталогу.',
+ A:'<h4>Процесс</h4><ol><li><b>Бенчмарки и оценка с разработкой.</b> Изучила рыночные решения и провела синк с разработчиками, чтобы понять, как быстро можно развернуть умный подбор на базе чата, не дожидаясь готовности карточек.</li><li><b>Проектирование от смыслов и текста.</b> Многие встроенные AI-инструменты раздражают и отвлекают. Поэтому я начала со сценариев, шрифтов и дружелюбного тона UX-текстов, чтобы ассистент реально помогал.</li><li><b>Адаптация навигации.</b> Макеты появлялись поэтапно, и мы приняли смелое решение перестроить главный навбар: заменили устаревший акцент на подачу объявлений быстрым входом в AI-чат.</li></ol><h4>Что сделали</h4><p>Не просто строку поиска, а AI-помощника, который решает задачу пользователя здесь и сейчас:</p><ul><li><b>Подбор и сравнение в диалоге:</b> пользователь описывает задачу своими словами, AI предлагает подходящие авто и сравнивает их</li><li><b>Кредитный калькулятор в чате:</b> условия и платёж считаются прямо в переписке, без перехода вглубь продукта</li><li><b>Персональный онбординг-тултип:</b> при входе ассистент обращается к пользователю по имени из профиля и предлагает готовые сценарии, общие или персональные</li><li><b>Новые точки входа:</b> AI-поиск вынесен в навбар главной и внутрь маркета, потому что фокус продукта сместился с подачи объявлений на подбор авто</li></ul>',
+ Rx:'AI-чат показал высокую вовлечённость, поэтому вход в него вынесли в главный навбар.',
+ gal:[['ep-services.jpg','Сервисы: карточка AI-поиска с новой 3D-иконкой'],['ep-home.jpg','Главная: тултип-приглашение «Подберёт машину, рассчитает кредит»'],['ep-config.jpg','Конфигуратор: персональный тултип с обращением по имени'],['ep-newcars.jpg','Новые авто: блок «Подберём авто под бюджет» с готовыми запросами']],
+ aiNote:'Моя зона — отображение и управление процессом: я давала AI контекст продукта и ограничений, направляла его и отбирала решения, которые подходят пользователю и бизнесу.',
+ ai:[['Тексты ассистента','С помощью AI выстроила все тексты AI-помощника: тон, формулировки ответов и подсказок.',''],['Флоу и логика сценариев','Использовала AI как партнёра в ресерче: подбирала с ним флоу и проверяла логику сценариев.','чтобы быстрее перебрать варианты и найти самый короткий путь пользователя от запроса до заявки.'],['Иконка AI-поиска для раздела «Сервисы»','Написала промпт через свой скилл в Claude, который держит фирменную 3D-стилистику Mycar, и сгенерировала иконку в Gemini.','чтобы новая иконка совпала по стилю с остальными 3D-иконками сервисов.','ai-icon.png']],
+ media:()=>V('ai-full.mp4')},
+{role:'Продуктовый дизайнер · MyCar · инициатива · web и mobile',
+ S:'<p>При покупке нового авто пользователь выбирает не только модель, но и комплектацию. На этом шаге решение тормозит: комплектации отличаются ценой и множеством характеристик, а увидеть разницу в одном месте было нельзя. Функции сравнения в продукте не было.</p><p>На бенчмаркинге конкурентов я увидела, что сравнение комплектаций даёт пользователю много ценности именно на этом шаге выбора, и предложила его сама.</p>',
+ T:'Помочь пользователю быстро понять, чем отличаются комплектации и сколько стоит каждая, и провести его от выбора к расчёту кредита. Запустить на web и в приложении.',
+ A:'<h4>Ограничение: данных не было</h4><p>Подробные характеристики комплектаций хранились только в PDF-документах, и вытянуть их из готового JSON было нельзя. Без данных фича была невозможна, поэтому я настояла, чтобы команда контента заполняла характеристики вручную.</p><h4>UX-решения</h4><ul><li><b>До трёх комплектаций рядом.</b> В каждой колонке свой выпадающий список: пользователь сам выбирает, что сравнить</li><li><b>Цена и платёж наверху.</b> Над характеристиками стоят цена, скидка и ежемесячный платёж, то есть главное для решения видно сразу</li><li><b>«Показать только отличия».</b> Переключатель скрывает одинаковые строки, чтобы не сканировать длинную таблицу</li><li><b>Действие в каждой колонке.</b> Кнопка «Купить» у каждой комплектации: решение можно принять прямо в сравнении</li><li><b>В приложении внутри конфигуратора.</b> Сравнение встроено в путь выбора и ведёт к расчёту кредита</li></ul><h4>Запуск</h4><p>Довела фичу до релиза на web и mobile.</p>',
+ Rx:'Сравнение стало шагом к кредиту: переходы к расчёту кредита выросли в 3 раза.',
+ media:()=>D('d-compare.jpg','Сравнение комплектаций Hyundai Elantra на сайте MyCar')+V('compare.mp4')},
+{role:'Продуктовый дизайнер · MyCar · 2024–2026 · web и mobile',
+ S:'<p>На детальной странице нового авто был высокий отвал и низкая конверсия в заявку. Старый конфигуратор не помогал выбрать:</p><ul><li>карточки комплектаций выглядели одинаково</li><li>не было видно доступных цветов</li><li>кнопка целевого действия пропадала из поля зрения</li></ul>',
+ T:'Переработать конфигуратор и логику страницы при переходе на новый UI, чтобы удержать внимание и повысить конверсию в лид. Ограничение: на странице живые фото авто из дилерского центра, а не студийные рендеры.',
+ A:UL(['<b>Бенчмаркинг и исследования.</b> Изучила BMW, Apple и Tesla и опиралась на пользовательские исследования, чтобы найти точки отвала и аргументировать изменения перед командой','<b>Новая логика карточек комплектаций.</b> Показала различия и доступные цвета прямо в карточках и добавила отдельную подстроку','<b>Фото и выбор разведены.</b> Разделила в интерфейсе «живое фото модели из салона» и «выбор цвета и параметров конкретной машины», чтобы убрать когнитивный диссонанс','<b>Sticky CTA.</b> Кнопка остаётся на виду при скролле и на десктопе, и в мобайле']),
+ retro:'<p>Сегодня я бы подала страницу ближе к e-commerce: чтобы решение о покупке складывалось на первом экране.</p><ul><li>Выгода и минимальный взнос прямо на фото, статус «В наличии» рядом с названием</li><li>Комплектации горизонтальными карточками с ценой и платежом в месяц</li><li>Цвет кузова выбирается по превью реальных машин</li><li>Две понятные кнопки внизу: «Рассчитать» и «Купить»</li></ul>',
+ retroImg:'retro-concept.jpg',
+ ba:['До и после: мобильная версия','cfg-before-m.jpg','cfg-after-m.jpg'],
+ old:'cfg-old.jpg',oldT:'Было: конфигуратор на вебе до редизайна',oldCap:'Комплектации списком из одинаковых строк, цвета отдельным блоком ниже. Нажмите, чтобы увеличить.',
+ media:()=>D('d-carpage.jpg','Детальная страница BYD Song Plus DM-i')+D('d-catalog.jpg','Каталог моделей BYD')},
+{role:'Продуктовый дизайнер · MyCar · 2024–2026 · автокредитование',
+ S:'<p>Всё началось с исследования флоу покупки авто онлайн. Оно показало, что больше всего пользователей теряется в середине воронки: на шаге кредитной анкеты многие начинали заполнять её и не доходили до конца. Если подтянуть этот шаг, растут и все следующие показатели.</p><p>У банков подача заявки занимает пару минут. Мы не банк: чтобы отправить заявку сразу в несколько банков, нам нужно много данных, и все 21 поле пользователь заполнял вручную. Мешал и калькулятор: пользователи не понимали, что такое сниженная ставка, а при её выборе платёж в калькуляторе не менялся, хотя по сути это субсидия.</p>',
+ T:'Улучшить проходимость пользователей до конца кредитной анкеты, не потеряв данные, которые нужны банкам для решения.',
+ A:UL(['<b>Разбор ресёрча.</b> Зафиксировала все проблемные места флоу: непонятный калькулятор, сниженная ставка, длинная анкета, отвал на ключевых шагах','<b>Гипотезы под каждую боль.</b> Для каждой описала метрики и план эксперимента, затем собрала всё в один общий скоуп изменений','<b>Прозрачная сниженная ставка.</b> Объяснили, от чего зависит ставка, и показали её в калькуляторе','<b>Новый калькулятор.</b> Добавили тип ставки, схему погашения (аннуитет или равными долями) и сумму переплаты','<b>Короткая анкета.</b> Сократила поля с 21 до 15, разбила на 3 шага и добавила онбординг. Для самозанятых часть полей скрывается и заполняется автоматически','<b>Повторная заявка.</b> Если все банки отказали, предлагаем скорректировать сумму или срок и отправить заявку снова']),
+ extra:[['Было: где ломалось','<div class="gallery">'+B('cr-slide-40.jpg','Проблема: где пользователи терялись')+B('cr-slide-41.jpg','Сниженная ставка не отражалась в калькуляторе')+B('cr-slide-42.jpg','Старая анкета: где именно ломалось')+B('cr-old.jpg','Старый флоу анкеты целиком')+'</div>'],
+        ['Цель','<div class="gallery">'+B('cr-slide-43.jpg','Цель: улучшить проходимость до конца анкеты')+'</div>'],
+        ['Процесс: гипотезы и скоуп','<div class="gallery">'+B('cr-slide-44.jpg','Разбор инсайтов, гипотезы с метриками и экспериментом под каждую боль')+'</div>'],
+        ['Что сделали','<div class="gallery">'+B('cr-slide-45.jpg','Прозрачная логика сниженной ставки и новый калькулятор')+B('cr-slide-46.jpg','Упрощённая анкета и повторная заявка на кредит')+'</div>'],
+        ['A/B-тест','<p>В тестовой группе до конца анкеты доходили 89% пользователей (537 из 605), в контрольной 83% (782 из 940). Разница +7%, p-value 0,0025: результат статистически значим.</p><div class="gallery">'+B('cr-slide-47.jpg','Результат и выводы')+'</div>']],
+ media:()=>I('cr-start.jpg','Онбординг: «Автокредит онлайн»')+I('cr-step1.jpg','Шаг 1: личные данные')+I('cr-income.jpg','Шаг 2: доходы')+I('cr-step3.jpg','Шаг 3: контактное лицо'),
+ Rx:'В результате нескольких итераций количество отправленных анкет выросло на 19%. В A/B-тесте доля пользователей, которые доходят до конца анкеты, выросла с 83% до 89%. Для меня это подтверждение, что проблемы, найденные в ресёрче, не теоретические, а реально влияют на поведение пользователей.',
+ note:'Новый флоу: онбординг и 3 шага анкеты'},
+{role:'Продуктовый дизайнер · MyCar · 2024–2026 · маркетплейс новых авто, колл-центр и админ-панель',
+ S:'<p>Онлайн-продажа новых авто шла к полному циклу цифровой сделки. В пилоте в одном из ключевых регионов проверяли гипотезу: что будет с конверсией, если под маркетплейс выделить отдельную команду из 5 операторов, которая ведёт клиента строго по цифровому сценарию.</p>',
+ T:'Изучить сквозной путь заявки, от отправки анкеты на платформе до передачи лида дилеру, и найти точки разрыва до масштабирования сервиса.',
+ A:'<h4>Исследование</h4><ul><li>Собрала CJM покупки нового авто онлайн: 17 этапов от первого входа в приложение до выдачи автомобиля</li><li>Обучила колл-центр по CJM маркетплейса</li><li>Прослушивала звонки и проводила интервью с операторами</li></ul><h4>Итерация 1. Внутренняя админка</h4><p>Пользовательский опыт ломался на стыке внутренних систем:</p><ul><li><b>Терялся контекст лида.</b> Заявки с маркетплейса попадали в админку, но дублировались в общую дилерскую CRM вместе с офлайн-трафиком и классифайдом, без понятной атрибуции</li><li><b>Работа с заявками была непрозрачной.</b> В интерфейсе нельзя было вести историю коммуникаций без риска перезаписать данные и быстро отфильтровать заявки по статусу</li></ul><p>Что сделала:</p><ul><li>Добавила ленту комментариев по каждой заявке, где нельзя редактировать чужие записи: история контактов стала прозрачной</li><li>Переработала фильтры по статусам «новые», «в работе», «отработанные», чтобы лиды не зависали</li><li>Сформировала требования к передаче тега «маркетплейс» во внешнюю CRM дилера</li></ul><h4>Итерация 2. Сценарий общения с клиентом</h4><p>Классический скрипт автодилера ведёт к одной цели: привести человека в шоурум. Для покупателя, который уже выбрал комплектацию онлайн, это разрушало ценность сервиса. Вместе с командой пересобрали работу оператора в формат цифрового сопровождения:</p><ul><li>подтвердить, что выбранная комплектация есть на складе дилера</li><li>помочь разобраться в кредитных предложениях банков и выбрать условия</li><li>подготовить клиента к следующим шагам дистанционного оформления</li></ul>',
+ Rx:'Сначала команда получила надёжный инструмент для работы с потоком заявок, затем процесс продаж подстроили под ожидания онлайн-покупателя.',
+ ex:['Полевое исследование',['field.jpg','field-2.jpg','field-3.jpg'],'Выезд в дилерский центр mycar.kz Almaty'],
+ media:()=>B('cjm.jpg','CJM покупки нового авто онлайн в приложении Mycar.kz, 17 этапов'),note:'CJM покупки нового авто онлайн: нажмите, чтобы увеличить'},
+{role:'Продуктовый дизайнер · MyCar · 2025–2026 · внутренние продукты и сервисы',
+ S:'<p>В компании есть графические дизайнеры, и основные иллюстрации делают они. Но у них своя очередь задач, а внутренним продуктам визуал часто нужен прямо к релизу: иконка нового сервиса, баннер, плашка в интерфейсе.</p><p>Ожидание графики сдвигало запуск, даже когда макеты и разработка были уже готовы.</p>',
+ T:'Закрывать небольшие визуальные задачи самой, не теряя фирменного стиля, чтобы не тормозить time to market.',
+ A:UL(['Разобралась, как правильно работать с AI-генерацией: от промпта и референсов до доработки результата, чтобы картинка не выглядела «сгенерированной»','Использовала скилл в Claude с правилами фирменной 3D-стилистики MyCar: материалы, свет, ракурс, палитра. Он помогает писать промпты, и все визуалы получаются в одном стиле','Сгенерировала визуалы для внутренних продуктов: госномер и техпаспорт, автовоз с аукционным молотком для раздела аукционов, руль для плашки «Тест-драйв»','Сверяла результат с готовыми иллюстрациями команды, чтобы новые визуалы не выбивались из продукта']),
+ media:()=>fig('viz-plates.png','Госномер и техпаспорт','art')+fig('viz-auction.png','Аукционы: автовоз и молоток','art')+fig('viz-testdrive.png','Плашка «Тест-драйв» в интерфейсе','art'),
+ Rx:'Небольшие визуалы теперь появляются вместе с макетами, без ожидания в очереди у графических дизайнеров. Сложную графику по-прежнему делает команда графдизайна, а я закрываю срочные задачи сама и в том же фирменном стиле.'},
+{role:'Продуктовый дизайнер · 2023 · LegalTech / B2B SaaS / DocFlow · web: desktop и mobile adaptive',
+ S:'<p>Веб-сервис для выпуска облачной электронной цифровой подписи (ЭЦП) и юридически значимого подписания документов онлайн. Продукт объединяет два сценария в одной экосистеме: быстрое подписание личных договоров для физлиц (B2C) и полноценный кабинет документооборота с ролевой моделью для компаний (B2B: руководители, бухгалтеры, юристы).</p><p>Продукта не было: ни структуры, ни флоу, ни экранов, а сроки были короткими.</p>',
+ T:'С нуля и за короткий срок собрать концепт сервиса, который можно взять в разработку как MVP.',
+ A:UL(['<b>Структура кабинета.</b> Спроектировала главную личного кабинета и четыре раздела: настройки профиля и системы, облачная ЭЦП (список активных и неактивных подписей, отзыв с указанием причины), мои документы (поиск, фильтры по статусу, выбор периода в календаре), проверка документа (загрузка файла и экран с результатом)','<b>Ролевая модель для бизнеса.</b> Раздел «Моя организация»: реквизиты компании, список сотрудников со статусами «Приглашён» и «Активный», приглашение и отзыв доступа','<b>Подписание для физлиц.</b> Флоу от ознакомления с документом до подписи, с видео-проверкой личности перед подписанием','<b>Адаптив.</b> Все сценарии работают в вебе на десктопе и на телефоне']),
+ extra:[['Флоу личного кабинета','<div class="gallery">'+B('myv-flow.jpg','Флоу личного кабинета: настройки, облачная ЭЦП, мои документы, проверка документа')+'</div>'],
+        ['MVP 2023: первая версия','<p>Концепт взяли в разработку как MVP. Это был 2023 год, без AI-инструментов, поэтому визуал первой версии простой: главной задачей было быстро запустить рабочие сценарии.</p><div class="gallery">'+I('myv-mvp-home.jpg','Главная кабинета, mobile web')+I('myv-mvp-sign.jpg','Подписание документов')+I('myv-mvp-video.jpg','Видео-проверка перед подписью')+'</div><div class="gallery">'+B('myv-mvp-org.jpg','Desktop: «Моя организация», реквизиты и сотрудники')+'</div>'],
+        ['Позже: редизайн подписания для физлиц','<p>Позже я переделала экраны подписания для клиентов-физлиц: таймер на оплату и подписание, понятный экран с документом и одной кнопкой, 3D-иллюстрация и отдельный экран успеха.</p><div class="gallery">'+I('myv-new-sign.jpg','Подписание заявления')+I('myv-new-done.jpg','Документ успешно подписан')+'</div>']],
+ media:()=>I('myv-mvp-home.jpg','Главная кабинета')+I('myv-new-sign.jpg','Новое подписание для физлиц')+I('myv-new-done.jpg','Документ подписан'),
+ Rx:'Концепт с нуля взяли в разработку как MVP. Сервис объединил подписание для физлиц и документооборот для компаний в одном продукте.'}
+];
+let AR=[
+{id:'kcell',co:'Kcell · 2023–2024',t:'SuperApp телеком-оператора',cap:'Mini app внутри приложения телеком-оператора',d:'3 млн пользователей, 2 бренда: Kcell и activ. Исследования, SIM-флоу, процессы дизайн-команды и менторинг.',tg:['Модель Кано','UX-исследования','Дизайн-система'],c:'#7b5cff',
+ sec:[['О проекте','Kcell — телеком-оператор и SuperApp для абонентов: 3 миллиона пользователей, 2 бренда (Kcell и activ), внутренний банк, реферальные программы и мини-игры.'],
+ ['Продукт',UL(['Провела исследование по модели Кано и выявила точки роста продукта','Проводила UX-исследования и тестирования','Проектировала мини-приложения (miniapps) в экосистеме Kcell, включая Kcell Club','Участвовала в редизайне SIM-флоу: перенос номера от другого оператора (MNP) и переоформление номера','Спроектировала витрину приложений с подписками по категориям: кино и сериалы, детям, музыка, чтение, полезное','Спроектировала мини-приложение Kids Kcell для детей: мультфильмы и передачи с сезонами и сериями'])],
+ ['SIM-флоу в приложении','<p>Сквозной флоу покупки и активации SIM: точка входа, подбор номера (тёмная и светлая тема), активация пластиковой SIM и eSIM, ручные настройки и бесплатная доставка.</p><div class="gallery">'+fig('kcell-sim-flow.jpg','SIM-флоу: подбор номера, активация пластик и eSIM, доставка','wide')+'</div>'],
+ ['Процессы команды',UL(['Инициировала работу с ветками (branches) в Figma','Инициировала Color Variables для новой дизайн-системы','Организовала обучение по UX-сервису Fabuza','Улучшила процесс юзабилити-тестирований и внедрила транскрибацию'])],
+ ['Менторинг',UL(['Провела трёхэтапный отбор: 400 кандидатов на 3 места стажёров в разные продукты','Менторила стажёра до перехода в штат на позицию junior UX/UI-дизайнера'])],
+ ['Брендинг',UL(['Шаблоны корпоративных презентаций для группы компаний','Гайды для партнёров реферальной программы Kcell Club','Концепт офисной навигации и оформление SIM-карты'])]],
+ imp:['kcell-store.jpg','kcell-kids-1.jpg','kcell-kids-2.jpg'],n:'Kcell-0e3fb1a4b19c422e9dd9fc6b9d4e029b'},
+{id:'jusan',co:'Jusan Bank · 2020–2021',t:'JCRM для менеджеров банка и маркетплейс Jmart',d:'Мобильная CRM для менеджеров банка: клиенты, задачи на день, продукты. Плюс маркетплейс Jmart.',tg:['E-commerce','B2B CRM','Usability'],c:'#f08a24',
+ sec:[['О проекте','Jusan — SuperApp и один из крупнейших банков Казахстана. Я отвечала за маркетплейс Jusan mart и работала над другими проектами банка: CRM и банкингом. Во многих проектах была единственным дизайнером, хотя тогда только начинала карьеру.'],
+ ['Что делала',UL(['Редизайн чекаута маркетплейса','Главная страница маркетплейса','JCRM: десктопная и мобильная версия CRM для менеджеров банка — календарь задач на день, карточка клиента с обращениями, заявками и реестром, каталог продуктов и мастер подбора продукта','Юзабилити-тестирования и CustDev вместе с продакт-менеджером'])]],
+ im:['jusan-crm-1.jpg','jusan-crm-2.jpg'],n:'Jusan-beae221367594359accda84965dd2df1'},
+{id:'ev',co:'Концепт · NDA',t:'Зарядные станции для электромобилей',d:'Как не приехать к занятой станции: от боли пользователя до hi-fi макетов.',tg:['UX-анализ','Гипотезы','Wireframes'],c:'#1fa37a',
+ sec:[['Боль пользователя','Водитель видит в приложении, что рядом есть зарядная станция, а приехав, понимает, что единственный коннектор занят.'],
+ ['User stories',UL(['Хочу знать, доступна ли ближайшая станция','Хочу легко находить станции на карте','Хочу быстро получать обновления о статусе зарядки'])],
+ ['Процесс',UL(['Брейншторминг и информационная архитектура','Бенчмаркинг','Wireframes и high-fidelity макеты'])],
+ ['Гипотезы',UL(['Уведомления о статусе сохранённых станций решат проблему пользователя','Сохранённый фильтр поможет быстрее найти нужную станцию','Показ ближайшей станции ускорит поиск','Бронь станции снимет главную боль','Подробный онбординг вовлечёт пользователей'])]],
+ n:'ffa37ea47a0c4aa28cad870bce876c90'},
+{id:'tg-game',co:'Концепт · NDA',t:'Telegram game mini-app',d:'Главный экран игрового мини-приложения: тёмная тема, турниры, кислотный акцент.',tg:['Product design','2D','Mini app'],c:'#c6e02a',
+ sec:[['Задача','Спроектировать главный экран веб-приложения в Telegram: баланс, список турниров и слайдер новостей.'],
+ ['Требования',UL(['Тёмная тема','Яркий кислотный основной цвет между жёлтым, зелёным и оранжевым на всех экранах','2D-стилистика'])],
+ ['Результат','Несколько концептов главного экрана по референсам.']],
+ n:'Telegram-game-mini-app-10bb375acbe580b1a8f7ef5bae281df5'},
+{id:'landings',co:'Kairos Tech, activ, Mycar',t:'Посадочные страницы',d:'Три лендинга: телеком-решения для бизнеса, 25 лет activ и автоцентры Mycar.',tg:['UI/UX','Web','Прототипы'],c:'#2b6cff',
+ sec:[['Проекты',UL(['<b>Kairos Tech.</b> Лендинг компании, которая предоставляет телекоммуникационные решения для бизнеса','<b>activ.</b> Лендинг к 25-летию компании, web и adaptive: история двух брендов activ и Kcell по годам и игра, в которой клиенты получают подарки','<b>Mycar автоцентры.</b> Лендинг страницы автоцентров'])]],
+ im:['activ-25.jpg'],n:'7069735b2f98453d8923318a5ac1e94c'},
+{id:'branding',co:'Mycar × Chery',t:'Брендинг машины для тест-драйва',d:'Оклейка авто для услуг маркетплейса: тест-драйв, заказ онлайн и в кредит с доставкой на дом.',tg:['Brand design','Печать'],c:'#e2283f',
+ sec:[['Задача','Брендинг машины для тест-драйва Mycar.kz. На авто — ключевые услуги: записаться на тест-драйв, заказать онлайн с доставкой на дом за 1 день, оформить в кредит.'],
+ ['Что делала',UL(['Разработала брендинг с учётом замеров и подготовки к печати','Участвовала в дизайне онлайн-маркетплейса mycar.kz'])]],
+ n:'78298ca05f7043f3850531f283dfa335'}
+];
+const N0 = "https://dot-hoverfly-acc.notion.site/";
+
+/* ---------- окно кейса ---------- */
+const modal = $("#modal"), sheet = $("#sheet");
+const block = (h, body) => body ? `<section class="blk"><h4 class="bh">${h}</h4><div class="rich">${body.startsWith("<")?body:`<p>${body}</p>`}</div></section>` : "";
+function openCase(i){
+  const c = CONFIG.cases[i], x = X[i];
+  let h = `<button class="x" aria-label="Закрыть">✕</button>
+    <span class="tag">${c.co || "MyCar"} · ${c.tag}</span><h3>${c.title}</h3><p class="role">${x.role}</p>${metricsHTML(c)}`;
+  const media = x.media(), star = `<div class="star">${block("Ситуация", x.S)}${block("Задача", x.T)}</div>`;
+  // вертикальное видео/скрин телефона ставим рядом с «Ситуацией» и «Задачей», широкие медиа остаются сверху
+  // «Действия» тоже идут в левую колонку, видео справа прилипает при прокрутке
+  h += media.split('class="phone"').length === 2 && !media.includes('class="wide"')   // ровно один экран телефона
+    ? `<div class="intro"><div class="intro-text">${star}${block("Действия", x.A)}</div><div class="gallery">${media}</div></div>`
+    : `<div class="gallery">${media}</div>${star}${block("Действия", x.A)}`;
+  if (x.extra) h += x.extra.map(([t,html])=>`<section class="blk"><h4 class="bh">${t}</h4>${html}</section>`).join("");
+  if (x.gal) h += `<section class="blk"><h4 class="bh">Точки входа в AI-поиск</h4><div class="gallery">${x.gal.map(([s,a])=>I(s,a)).join("")}</div></section>`;
+  if (x.ba) h += `<section class="blk"><h4 class="bh">${x.ba[0]}</h4><div class="gallery">${I(x.ba[1],"До")}${I(x.ba[2],"После")}</div></section>`;
+  if (x.old) h += `<section class="blk"><h4 class="bh">${x.oldT || "Было: старый флоу анкеты"}</h4><div class="gallery">${B(x.old, x.oldCap || "Длинная цепочка экранов с ветками")}</div></section>`;
+  if (x.ex) h += `<section class="blk"><h4 class="bh">${x.ex[0]}</h4><div class="gallery">${x.ex[1].map(s=>fig(s, x.ex[2])).join("")}</div></section>`;
+  h += `<section class="blk result"><h4 class="bh">Результат</h4>${metricsHTML(c)}${x.Rx?`<p>${x.Rx}</p>`:""}</section>`;
+  if (x.ai) h += `<section class="blk"><h4 class="bh">Как я использовала AI</h4>${x.ai.map(([t,d,why,img])=>`<div class="aiitem">${img?`<img src="${M(img)}" alt="${t}">`:""}<div><b>${t}</b><p>${d}${why?` <span>Зачем: ${why}</span>`:""}</p></div></div>`).join("")}<p class="note">${x.aiNote}</p></section>`;
+  if (x.retro) h += `<section class="blk retro"><small class="tag">Ретроспектива · концепт</small><h4 class="bh">Как бы я переосмыслила это сегодня</h4><div class="rich">${x.retro}</div>${x.retroImg?`<div class="gallery">${D(x.retroImg,"Концепт детальной страницы нового авто")}</div>`:""}</section>`;
+  if (x.note) h += `<p class="note">${x.note}</p>`;
+  h += `<div class="mfoot"><span>Хотите подробнее о процессе? Расскажу на созвоне.</span><a class="btn" href="https://t.me/kamilliene" target="_blank">Написать в Telegram</a></div>
+    <nav class="mnav">${i>0?`<button class="btn light" data-go="${i-1}">← ${CONFIG.cases[i-1].tag}</button>`:"<span></span>"}${i<CONFIG.cases.length-1?`<button class="btn light" data-go="${i+1}">${CONFIG.cases[i+1].tag} →</button>`:""}</nav>`;
+  showSheet(h);
+}
+function openArch(i){
+  const a = AR[i];
+  const cap = a.cap || a.t;   // подпись под картинкой, если отличается от заголовка
+  const imgs = a.imp ? a.imp.map(s=>I(s,cap)).join("") : a.im ? a.im.map(s=>D(s,cap)).join("") : "";
+  showSheet(`<button class="x" aria-label="Закрыть">✕</button><span class="tag">${a.co}</span><h3>${a.t}</h3><p class="role">${a.d}</p>
+    <div class="tags">${a.tg.map(t=>`<i>${t}</i>`).join("")}</div>
+    ${imgs?`<div class="gallery">${imgs}</div>`:""}
+    ${a.sec.map(([h,b])=>block(h,b)).join("")}
+    <p class="note"><a href="${N0+a.n}" target="_blank">Экраны и артефакты в Notion ↗</a></p>
+    <nav class="mnav">${i>0?`<button class="btn light" data-arch="${i-1}">← ${AR[i-1].t}</button>`:"<span></span>"}${i<AR.length-1?`<button class="btn light" data-arch="${i+1}">${AR[i+1].t} →</button>`:""}</nav>`);
+}
+function showSheet(h){
+  sheet.innerHTML = h; modal.classList.add("on"); document.body.style.overflow = "hidden"; sheet.scrollTop = 0; sheet.querySelector(".x").focus();
+}
+$("#cases").addEventListener("click", e => { const b = e.target.closest("[data-case]"); if (b) openCase(+b.dataset.case); });
+$("#earlyList").addEventListener("click", e => { const b = e.target.closest("[data-arch]"); if (b) openArch(+b.dataset.arch); });
+const closeModal = () => { modal.classList.remove("on"); sheet.innerHTML = ""; document.body.style.overflow = ""; };
+modal.addEventListener("click", e => {
+  if (e.target === modal || e.target.closest(".x")) return closeModal();
+  const g = e.target.closest("[data-go]"); if (g) return openCase(+g.dataset.go);
+  const ar = e.target.closest("[data-arch]"); if (ar) return openArch(+ar.dataset.arch);
+  const im = e.target.closest(".gallery img"); if (im) window.open(im.src, "_blank");
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeModal(); });
+
+setTimeout(()=>{ showBubble("Привет, я Камила 👋"); window._bt = setTimeout(hideBubble, 3600); }, 900);
+
+
+
+/* ---------- типограф: без висящих предлогов и без переноса по дефису ---------- */
+(function(){
+  // короткие слова (предлоги, союзы, частицы) приклеиваем неразрывным пробелом к следующему слову
+  const SHORT = /(^|[\s(«"—–])((?:[а-яёА-ЯЁa-zA-Z]{1,2}|без|для|при|над|под|про|что|как|это|или|его|её|их)) (?=\S)/g;
+  const HYPH = /([0-9A-Za-zА-Яа-яЁё])-(?=[0-9A-Za-zА-Яа-яЁё])/g;       // дефис внутри слова → неразрывный
+  const DASH = / (—|–)/g;                                                  // тире не уходит в начало строки
+  const SKIP = new Set(["SCRIPT","STYLE","TEXTAREA","INPUT","CODE","PRE"]);
+  function fix(t){ return t.replace(SHORT, "$1$2 ").replace(SHORT, "$1$2 ").replace(HYPH, "$1‑").replace(DASH, " $1"); }
+  function walk(root){
+    if (root.nodeType === 3){ const v = fix(root.nodeValue); if (v !== root.nodeValue) root.nodeValue = v; return; }
+    if (root.nodeType !== 1 || SKIP.has(root.tagName)) return;
+    const tw = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => SKIP.has(n.parentNode.tagName) ? 2 : 1 });
+    for (let n; (n = tw.nextNode()); ){ const v = fix(n.nodeValue); if (v !== n.nodeValue) n.nodeValue = v; }
+  }
+  walk(document.body);
+  // текст, который появляется позже (окно кейса, облачко), обрабатываем так же
+  new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(walk))).observe(document.body, { childList:true, subtree:true });
+})();
+
+/* ---------- выбор языка: спрашиваем при первом визите, запоминаем ответ ---------- */
+(function(){
+  const CUR = document.documentElement.lang === "en" ? "en" : "ru";
+  const PAGE = { ru: "index.html", en: "en.html" };
+  const box = document.getElementById("langm");
+  let saved = null; try { saved = localStorage.getItem("lang"); } catch(e){}
+  const go = lang => { try { localStorage.setItem("lang", lang); } catch(e){} if (lang !== CUR) location.href = PAGE[lang]; else box.hidden = true; };
+  box.querySelectorAll("[data-lang]").forEach(b => b.addEventListener("click", () => go(b.dataset.lang)));
+  document.querySelectorAll(".lang-sw").forEach(a => a.addEventListener("click", () => { try { localStorage.setItem("lang", a.dataset.lang); } catch(e){} }));
+  if (!saved){ box.hidden = false; box.querySelector('[data-lang="' + CUR + '"]').focus(); }
+  else if (saved !== CUR && !location.hash) location.replace(PAGE[saved]);
+})();
+</script>
+</body>
+</html>
