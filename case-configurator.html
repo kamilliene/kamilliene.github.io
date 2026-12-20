@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Конфигуратор нового авто MyCar — кейс Камилы Юсуповой</title>
+  <meta name="description" content="Переработала конфигуратор нового авто и запустила сравнение комплектаций: до кнопки расчёта доходят в 2,4 раза чаще и в 2 раза быстрее.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600&family=Pixelify+Sans:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="logo" href="index.html">Kamila</a>
+    <nav class="nav-pill" aria-label="Основная навигация">
+      <a href="index.html">Главная</a>
+      <a href="index.html#work" class="active">Работы</a>
+      <a href="index.html#skills">Навыки</a>
+      <a href="about.html">Обо мне</a>
+      <a href="assets/cv-ru.pdf" target="_blank" rel="noopener">Резюме</a>
+    </nav>
+    <a class="btn header-cta" href="https://t.me/kamilliene" target="_blank" rel="noopener"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.8c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.7.4.9 1 .9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.7-1.3ZM9.1 14l9-5.7c.4-.3.8-.1.5.2l-7.5 6.8-.3 3.2L9.1 14Z"/></svg>Связаться в Telegram</a>
+  </div>
+</header>
+
+<div class="wrap case-layout">
+  <aside class="case-aside">
+    <a class="back" href="index.html#work">← Все работы</a>
+    <div class="len-toggle" role="group" aria-label="Длина кейса">
+      <button data-len="full" aria-pressed="true">Подробно</button>
+      <button data-len="tldr" aria-pressed="false">30 сек</button>
+    </div>
+    <ol class="toc">
+      <li><a href="#overview" class="active">Обзор</a></li>
+      <li><a href="#impact">Результат</a></li>
+      <li class="full-only"><a href="#problem">Проблема</a></li>
+      <li class="full-only"><a href="#task">Задача</a></li>
+      <li class="full-only"><a href="#role">Моя роль</a></li>
+      <li class="full-only"><a href="#research">Исследование</a></li>
+      <li class="full-only"><a href="#data">Данные</a></li>
+      <li class="full-only"><a href="#card">Карточка авто</a></li>
+      <li class="full-only"><a href="#compare">Сравнение</a></li>
+      <li class="full-only"><a href="#decisions">Ключевые решения</a></li>
+      <li><a href="#numbers">Цифры</a></li>
+      <li class="full-only"><a href="#retro">Ретроспектива</a></li>
+    </ol>
+  </aside>
+
+  <main class="case-main">
+    <section id="overview">
+      <p class="case-eyebrow">MyCar · Конфигуратор нового авто</p>
+      <h1 class="case-title long">Переработала конфигуратор и запустила сравнение комплектаций: до кнопки расчёта доходят в 2,4 раза чаще и в 2 раза быстрее</h1>
+      <p class="case-intro">Человек выбирает не только модель, но и комплектацию, и на этом шаге решение тормозило: комплектации выглядели одинаково, сравнить их было негде. Я переработала конфигуратор и добавила сравнение, и теперь <mark>до кнопки расчёта доходят в 2,4 раза чаще и в 2 раза быстрее</mark>.</p>
+
+      <dl class="meta-row">
+        <div><dt>Роль</dt><dd>Продуктовый дизайнер</dd></div>
+        <div><dt>Годы</dt><dd>2024–2026</dd></div>
+        <div><dt>Скоуп</dt><dd>Веб и приложение, данные, исследование, UI, хенд-офф</dd></div>
+      </dl>
+      <div class="read-chips"><span class="chip">6 мин чтения</span><span class="chip">MyCar</span></div>
+
+      <div class="ba">
+        <figure><img src="assets/cases/03-configurator/cfg-before-v2.jpg" alt="Карточка нового авто в старом UI"><figcaption><span>До</span>Старый конфигуратор</figcaption></figure>
+        <span class="ba-arrow" aria-hidden="true">→</span>
+        <figure><img src="assets/cases/03-configurator/cfg-after-v2.jpg" alt="Новый конфигуратор"><figcaption><span class="on">После</span>Новый конфигуратор</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="block" id="impact">
+      <h2>Результат</h2>
+      <div>
+        <div class="impact">
+          <div><b><em>17%</em> → 40%</b><span>открывших карточку доходят до кнопки расчёта</span></div>
+          <div><b>2,3 → <em>1,2</em> мин</b><span>от карточки до кнопки, медиана</span></div>
+          <div class="muted-num"><b>~14%</b><span>итоговая конверсия в заявку не изменилась: узкое место сместилось в анкету</span></div>
+          <div><b>~28%</b><span>открывших карточку заходят в сравнение комплектаций</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block tldr-box">
+      <h2>Коротко</h2>
+      <dl class="brief">
+        <div><dt>Проблема</dt><dd>Высокий отвал на карточке нового авто. Комплектации выглядели одинаково, сравнить их было негде, цветов не было видно, кнопка пропадала при скролле.</dd></div>
+        <div><dt>Цель</dt><dd>Помочь выбрать машину и довести до заявки на покупку.</dd></div>
+        <div><dt>Решение</dt><dd>Разобрала данные о машинах, сделала понятные карточки комплектаций, запустила сравнение, отделила фото от выбора, кнопка всегда на виду.</dd></div>
+        <div><dt>Результат</dt><dd>До кнопки расчёта доходят 40% вместо 17% и в 2 раза быстрее. От «Купить» до заявки 90% вместо 88%. Итоговая конверсия в заявку не изменилась (~14%).</dd></div>
+      </dl>
+    </section>
+
+    <section class="block full-only" id="problem">
+      <h2>Проблема</h2>
+      <div>
+        <p class="prose-lead">На детальной странице нового авто был высокий отвал и низкая конверсия в заявку.</p>
+        <p>Пользователь выбирает не только модель, но и комплектацию, и на этом шаге решение тормозило. Старый конфигуратор не помогал выбрать:</p>
+        <ul class="facts">
+          <li>карточки комплектаций выглядели одинаково;</li>
+          <li>комплектации отличаются ценой и множеством характеристик, а увидеть разницу в одном месте было нельзя: сравнения в продукте не было;</li>
+          <li>не было видно доступных цветов;</li>
+          <li>кнопка целевого действия пропадала из поля зрения;</li>
+          <li>на первом экране кнопки расчёта не было видно, а половину экрана занимал баннер тест-драйва.</li>
+        </ul>
+        <p style="margin-top:24px">Откуда я это знала: старое исследование по этой же версии конфигуратора, жалобы в техподдержку (многие не понимали разницу между комплектациями) и комментарии руководства на общих встречах.</p>
+        <figure class="shot">
+          <img src="assets/cases/03-configurator/cfg-old.jpg" alt="Старая страница нового авто на вебе" loading="lazy">
+          <figcaption><b>Было</b>Баннер тест-драйва над конфигуратором, поколения кодами «NX4 FL», комплектации одинаковыми строками, характеристики только в PDF, цвета отдельным блоком ниже.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block full-only" id="task">
+      <h2>Задача</h2>
+      <div>
+        <p class="prose-lead">Чтобы человек быстро понял, чем отличаются комплектации и сколько стоит каждая, и дошёл до расчёта кредита и заявки.</p>
+        <p>Переработать конфигуратор и логику страницы при переходе на новый UI. Запустить на вебе и в приложении.</p>
+        <p><b>Ограничения</b></p>
+        <ul class="facts" style="margin-top:0">
+          <li>на странице живые фото авто из дилерского центра, а не студийные рендеры;</li>
+          <li>подробных характеристик комплектаций в данных не было, только в PDF.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block full-only" id="role">
+      <h2>Моя роль</h2>
+      <div>
+        <p class="prose-lead" style="margin-bottom:28px">Проект я вела сама: от разбора данных до UI и запуска.</p>
+        <ol class="steps">
+          <li><div><h3>Разобралась, как устроен конфигуратор</h3><p>Выгрузила JSON с данными и посмотрела, как они работают: что такое поколение, что такое код выпуска и как из этого выводить комплектации.</p></div></li>
+          <li><div><h3>Навела порядок в данных</h3><p>Собрала поколения и комплектации в одну структуру и переименовала непонятные названия в понятные. Например, «NX4 2020 ESN» стало «Рестайлинг 2022».</p></div></li>
+          <li><div><h3>Провела полевое исследование</h3><p>Поехала в дилерский центр и проверила старый и новый дизайн на посетителях до релиза.</p></div></li>
+          <li><div><h3>Сама предложила сравнение комплектаций</h3><p>На бенчмаркинге конкурентов увидела, что сравнение даёт пользователю много ценности именно на шаге выбора.</p></div></li>
+          <li><div><h3>Спроектировала UI</h3><p>Перевела страницу на новые компоненты дизайн-системы. Команда отметила, что страница стала выглядеть намного аккуратнее.</p></div></li>
+          <li><div><h3>Согласовала со стейкхолдерами</h3><p>Показала концепт и результаты исследования, утвердила решения.</p></div></li>
+          <li><div><h3>Довела до релиза</h3><p>На вебе и в приложении.</p></div></li>
+        </ol>
+        <p class="team"><b>Команда:</b> продуктовый дизайнер (я), UX-исследователь, разработчики, тестировщик.</p>
+      </div>
+    </section>
+
+    <section class="block full-only" id="research">
+      <h2>Исследование</h2>
+      <div>
+        <p><b>Бенчмаркинг.</b> Изучила BMW, Apple и Tesla, чтобы найти точки отвала и аргументировать изменения перед командой.</p>
+        <p><b>Портреты пользователей.</b> Отталкивалась от шести портретов, которые наш UX-ресёрчер составил по интервью с реальными покупателями нового авто в MyCar. Получилось три типа:</p>
+        <div class="personas">
+          <div class="persona"><span class="count">3 из 6</span><h3>Семьянин</h3><p>Нужна практичная и вместительная машина для семьи. Учитывает мнение близких, считает реальную выгоду. Готов оформить онлайн, но боится ошибиться и хочет поддержки менеджера.</p></div>
+          <div class="persona"><span class="count">2 из 6</span><h3>Онлайн-покупатель</h3><p>Сам изучает отзывы и характеристики и хочет купить онлайн, чтобы сэкономить время. Один выбрал машину по цвету и наличию в нужном цвете.</p></div>
+          <div class="persona"><span class="count">1 из 6</span><h3>Лояльный клиент</h3><p>Уже покупала в MyCar. В салоне заметила модель дешевле с похожими характеристиками и решила сама сравнить их в приложении.</p></div>
+        </div>
+        <p style="margin-top:28px"><b>Что общего</b></p>
+        <ul class="facts" style="margin-top:0">
+          <li>5 из 6 покупали в кредит, и выбор зависел от условий кредита;</li>
+          <li>для большинства это первая новая машина после б/у: устали от ремонтов;</li>
+          <li>характеристики хотят изучать сами, но нужен способ быстро понять разницу.</li>
+        </ul>
+        <p class="quote">Отсюда решения: сначала показать платёж («Рассчитать»), дать сравнить комплектации и показать цвета прямо в карточке.</p>
+        <p style="margin-top:32px"><b>Полевое исследование в дилерском центре.</b> Перед релизом я поехала в дилерский центр и сравнила с посетителями старый и новый дизайн. Новый показал себя лучше: многие респонденты быстрее находили комплектацию под свой бюджет и быстрее нажимали «Рассчитать».</p>
+        <p>Это же подтвердилось после релиза: в Amplitude время от карточки до кнопки сократилось с 2,3 до 1,2 минуты.</p>
+      </div>
+    </section>
+
+    <section class="block full-only" id="data">
+      <h2>Данные</h2>
+      <div class="features">
+        <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 4h12M4 10h12M4 16h7"/></svg></div><h3>Конфигуратор</h3><p>Разобрала JSON, собрала поколения и комплектации в одну структуру и дала им понятные названия, чтобы человек видел «Рестайлинг 2022», а не внутренний код.</p></div>
+        <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2.5" width="12" height="15" rx="2"/><path d="M7 7h6M7 10h6M7 13h3"/></svg></div><h3>Сравнение</h3><p>Характеристики комплектаций хранились только в PDF, вытянуть их из JSON было нельзя. Без данных фича была невозможна, поэтому я настояла, чтобы команда контента заполняла характеристики вручную.</p></div>
+      </div>
+    </section>
+
+    <section class="block full-only" id="card">
+      <h2>Карточка авто</h2>
+      <div>
+        <div class="features">
+          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="14" height="12" rx="2"/><path d="M6 8h8M6 12h4"/></svg></div><h3>Новые карточки комплектаций</h3><p>Различия и доступные цвета видны прямо в карточках, у каждой своя подстрока.</p></div>
+          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="7" height="12" rx="1.5"/><rect x="10.5" y="4" width="7" height="12" rx="1.5"/></svg></div><h3>Фото и выбор разведены</h3><p>Разделила «живое фото модели из салона» и «выбор цвета и параметров конкретной машины», чтобы убрать когнитивный диссонанс.</p></div>
+          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2.5" width="10" height="15" rx="2"/><path d="M7 14h6"/></svg></div><h3>Кнопка всегда на виду</h3><p>Остаётся на экране при скролле и на десктопе, и в мобайле.</p></div>
+          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h11M10 5l5 5-5 5"/></svg></div><h3>Сначала расчёт, потом покупка</h3><p>Главная кнопка теперь «Рассчитать»: человек сначала видит платёж, потом решает. Добавили переключатель кредит / наличные и выбор дилера, оформление открывается в нижней шторке.</p></div>
+        </div>
+        <figure class="shot">
+          <img src="assets/cases/03-configurator/d-carpage.jpg" alt="Новая страница нового авто на сайте MyCar" loading="lazy">
+          <figcaption><b>Стало</b>Новая страница авто на вебе.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="block full-only" id="compare">
+      <h2>Сравнение комплектаций</h2>
+      <div>
+        <div class="features">
+          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="4" width="4" height="12" rx="1"/><rect x="8" y="4" width="4" height="12" rx="1"/><rect x="13.5" y="4" width="4" height="12" rx="1"/></svg></div><h3>До трёх комплектаций рядом</h3><p>В каждой колонке свой выпадающий список: пользователь сам выбирает, что сравнить.</p></div>
+          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M10 3v14M13.5 6.5c0-1.4-1.6-2.5-3.5-2.5S6.5 5 6.5 6.5 8 9 10 9.5s3.5 1.2 3.5 3S11.9 16 10 16s-3.5-1.1-3.5-2.5"/></svg></div><h3>Цена и платёж наверху</h3><p>Над характеристиками стоят цена, скидка и ежемесячный платёж: главное для решения видно сразу.</p></div>
+          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2.5" y="6.5" width="15" height="7" rx="3.5"/><circle cx="14" cy="10" r="2"/></svg></div><h3>«Показать только отличия»</h3><p>Переключатель скрывает одинаковые строки, чтобы не сканировать длинную таблицу.</p></div>
+          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10.5l4 4 8-9"/></svg></div><h3>Действие в каждой колонке</h3><p>У каждой комплектации кнопка «Купить»: решение можно принять прямо в сравнении.</p></div>
+          <div class="feature wide"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2.5" width="10" height="15" rx="2"/><path d="M8 7h4M8 10h4"/></svg></div><h3>В приложении — внутри конфигуратора</h3><p>Сравнение встроено в путь выбора и ведёт к расчёту кредита.</p></div>
+        </div>
+        <div class="compare-media">
+          <figure class="shot"><img src="assets/cases/03-configurator/d-compare.jpg" alt="Сравнение комплектаций Hyundai Elantra на сайте MyCar" loading="lazy"><figcaption><b>Веб</b>Сравнение комплектаций Hyundai Elantra.</figcaption></figure>
+          <figure class="phone"><video src="assets/cases/03-configurator/compare.mp4" autoplay muted loop playsinline preload="metadata" aria-label="Видео: сравнение комплектаций в приложении"></video><figcaption><b>Приложение</b>Сравнение внутри конфигуратора.</figcaption></figure>
+        </div>
+        <p class="release"><b>Релизы:</b> веб — 13 августа 2026, iOS — 20 августа 2026 (версия 6.20).</p>
+      </div>
+    </section>
+
+    <section class="block full-only" id="decisions">
+      <h2>Ключевые решения</h2>
+      <ol class="decisions">
+          <li><div><h3>Главная кнопка — «Рассчитать», а не «Купить»</h3><p><b>Почему:</b> 5 из 6 покупателей брали машину в кредит, и выбор зависел от условий. Поэтому сначала показываем платёж, потом предлагаем купить.</p></div></li>
+          <li><div><h3>Живое фото отдельно от выбора параметров</h3><p><b>Почему:</b> На странице живые фото конкретной машины из салона. Если смешать их с выбором цвета и комплектации, возникает когнитивный диссонанс.</p></div></li>
+          <li><div><h3>Характеристики заполняют вручную</h3><p><b>Почему:</b> В JSON их не было, только в PDF. Без данных сравнение было невозможно, поэтому я настояла, чтобы команда контента вносила их руками.</p></div></li>
+          <li><div><h3>Понятные названия вместо внутренних кодов</h3><p><b>Почему:</b> Человек должен видеть «Рестайлинг 2022», а не «NX4 2020 ESN», чтобы понимать, чем отличаются версии.</p></div></li>
+      </ol>
+    </section>
+
+    <section class="block" id="numbers">
+      <h2>Цифры</h2>
+      <div>
+        <p>Сравнила iOS за 30 дней до релиза (21.07–19.08.2026) и 30 дней после (21.08–19.09.2026, версии 6.20+). Данные из Amplitude.</p>
+        <div class="table-wrap">
+          <table class="data">
+            <thead><tr><th></th><th>До</th><th>После</th></tr></thead>
+            <tbody>
+              <tr><td>Открыли карточку авто</td><td>19 035</td><td>15 579</td></tr>
+              <tr><td>Нажали главную кнопку</td><td>3 140 <b>17%</b></td><td>6 254 <b class="up">40%</b></td></tr>
+              <tr><td>Время от карточки до кнопки, медиана</td><td><b>2,3 мин</b></td><td><b class="up">1,2 мин</b></td></tr>
+              <tr><td>Создали заявку</td><td>2 771 <b>14,6%</b></td><td>2 223 <b>14,3%</b></td></tr>
+              <tr><td>От «Купить» до заявки</td><td><b>88,4%</b></td><td><b class="up">90,2%</b></td></tr>
+            </tbody>
+          </table>
+        </div>
+        <ul class="facts full-only">
+          <li><span><b>17% → 40%</b> — доля тех, кто открыл карточку и нажал главную кнопку. По кварталам: 21% → 31% (график аналитика). Люди стали понимать комплектации и начали считать кредит.</span></li>
+          <li><span><b>2,3 → 1,2 мин</b> — выбирать стало почти в 2 раза быстрее.</span></li>
+          <li><span><b>~28%</b> открывших карточку заходят в сравнение. Из них до главной кнопки доходит 51%, у тех, кто не сравнивал, — 39%. Сравнение открывают более заинтересованные люди, поэтому это не чистый эффект фичи.</span></li>
+          <li><span><b>88% → 90%</b> — от «Купить» до заявки. На Android, где нового конфигуратора в этот период не было, почти без изменений: 90,9% → 91,2%.</span></li>
+          <li><span><b>~14% → ~14%</b> — от карточки до заявки. Итоговая конверсия не выросла.</span></li>
+        </ul>
+
+        <h3 class="sub-h">Почему итоговая цифра не выросла</h3>
+        <p>За неделю до релиза, 12–13 августа, в анкету добавили подтверждение через МВД: ввод ИИН и СМС с кодом. После этого даже на старой версии приложения до ввода ИИН стали доходить ~75% вместо ~86%. Конфигуратор привёл к кнопке больше людей, но узкое место сместилось в анкету. Ею я занялась дальше — <a href="case-car-loan.html">кейс про кредитную анкету</a>.</p>
+        <p class="full-only">Ещё одна причина: «Рассчитать» — шаг легче, чем «Купить». Многие нажимают, чтобы просто посмотреть платёж, и это само по себе заявок не добавляет.</p>
+        <p class="note">Это сравнение до и после релиза, а не A/B-тест: на результат могли повлиять сезон и другие изменения. В этом же релизе переименовали события в аналитике, поэтому главную кнопку считаю как «Рассчитать» или «Купить».</p>
+      </div>
+    </section>
+
+    <section class="block full-only" id="retro">
+      <h2>Ретроспектива</h2>
+      <div class="retro">
+        <div>
+          <p class="prose-lead">Сегодня я бы подала страницу ближе к e-commerce: чтобы решение о покупке складывалось на первом экране.</p>
+          <ul class="facts">
+            <li>Выгода и минимальный взнос прямо на фото, статус «В наличии» рядом с названием.</li>
+            <li>Комплектации горизонтальными карточками с ценой и платежом в месяц.</li>
+            <li>Цвет кузова выбирается по превью реальных машин.</li>
+            <li>Две понятные кнопки внизу: «Рассчитать» и «Купить».</li>
+          </ul>
+        </div>
+        <img src="assets/cases/03-configurator/retro-concept.jpg" alt="Концепт: страница нового авто в стиле e-commerce" loading="lazy">
+      </div>
+    </section>
+
+    <a class="next-case" href="case-car-loan.html">
+      <div><small>Следующий кейс</small><strong>Кредитная анкета: нашла отвал и пересобрала флоу</strong></div>
+      <span class="arrow">→</span>
+    </a>
+  </main>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
