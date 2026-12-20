@@ -43,13 +43,99 @@
   );
   $$(".reveal").forEach((el) => io.observe(el));
 
-  /* ---------- folders open by scroll on touch screens ---------- */
-  if (matchMedia("(hover: none)").matches) {
+  /* ---------- folders: phone = horizontal shelf, always open; other touch = open on scroll ---------- */
+  const phone = matchMedia("(max-width: 760px)");
+  const shelf = $(".folders");
+  if (shelf && phone.matches) {
+    $$(".folder-card", shelf).forEach((el) => el.classList.add("open"));
+    const dots = document.createElement("div");
+    dots.className = "shelf-dots";
+    dots.innerHTML = $$(".folder-card", shelf).map((_, i) => `<i${i ? "" : ' class="on"'}></i>`).join("");
+    shelf.after(dots);
+    shelf.addEventListener("scroll", () => {
+      const w = shelf.firstElementChild.offsetWidth + 12;
+      const i = Math.round(shelf.scrollLeft / w);
+      $$("i", dots).forEach((d, j) => d.classList.toggle("on", i === j));
+    }, { passive: true });
+  } else if (matchMedia("(hover: none)").matches) {
     const fo = new IntersectionObserver(
       (es) => es.forEach((e) => e.target.classList.toggle("open", e.isIntersecting)),
       { rootMargin: "-35% 0px -35% 0px" }
     );
     $$(".folder-card").forEach((el) => fo.observe(el));
+  }
+
+  /* ---------- mobile menu ---------- */
+  const headWrap = $(".site-header .wrap"), pill = $(".nav-pill");
+  if (headWrap && pill) {
+    const burger = document.createElement("button");
+    burger.className = "burger";
+    burger.setAttribute("aria-label", "Меню");
+    burger.setAttribute("aria-expanded", "false");
+    burger.innerHTML = "<span></span>";
+    headWrap.appendChild(burger);
+
+    const onHome = !!$("#work") && !!$(".hero");
+    const items = $$("a", pill).filter((a) => !/cv-|\.pdf/.test(a.getAttribute("href")));
+    const menu = document.createElement("div");
+    menu.className = "m-menu";
+    menu.setAttribute("aria-hidden", "true");
+    menu.innerHTML =
+      "<nav>" +
+      items.map((a) => `<a href="${a.getAttribute("href")}">${a.textContent}<small>→</small></a>`).join("") +
+      `<a href="${onHome ? "#contact" : "#contact"}">Контакты<small>→</small></a>` +
+      "</nav>" +
+      '<div class="m-cv"><a class="btn" href="assets/cv-ru.pdf" target="_blank" rel="noopener">Резюме RU</a>' +
+      '<a class="btn btn-ghost" href="assets/cv-en.pdf" target="_blank" rel="noopener">CV EN</a></div>';
+    document.body.appendChild(menu);
+
+    const setMenu = (open) => {
+      document.body.classList.toggle("menu-open", open);
+      burger.setAttribute("aria-expanded", String(open));
+      menu.setAttribute("aria-hidden", String(!open));
+    };
+    burger.addEventListener("click", () => setMenu(!document.body.classList.contains("menu-open")));
+    $$("a", menu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
+    addEventListener("keydown", (e) => e.key === "Escape" && setMenu(false));
+    phone.addEventListener("change", () => setMenu(false));
+  }
+
+  /* ---------- case page: "Содержание" sheet on phones ---------- */
+  const tocSrc = $(".toc");
+  if (tocSrc) {
+    const fab = document.createElement("button");
+    fab.className = "toc-fab";
+    fab.type = "button";
+    fab.innerHTML = '<span class="toc-fab-ico" aria-hidden="true"></span>Содержание';
+    const sheet = document.createElement("div");
+    sheet.className = "toc-sheet";
+    sheet.setAttribute("aria-hidden", "true");
+    sheet.innerHTML = '<div class="toc-sheet-panel"><div class="toc-sheet-head"><b>Содержание</b><button type="button" aria-label="Закрыть">×</button></div></div>';
+    const list = tocSrc.cloneNode(true);
+    list.className = "toc-sheet-list";
+    $(".toc-sheet-panel", sheet).appendChild(list);
+    document.body.append(fab, sheet);
+    const setSheet = (open) => {
+      document.body.classList.toggle("sheet-open", open);
+      sheet.setAttribute("aria-hidden", String(!open));
+    };
+    fab.addEventListener("click", () => setSheet(true));
+    sheet.addEventListener("click", (e) => {
+      const a = e.target.closest("a");
+      if (a) {
+        e.preventDefault();
+        setSheet(false);
+        const t = $(a.getAttribute("href"));
+        if (t) requestAnimationFrame(() => {
+          scrollTo({ top: t.getBoundingClientRect().top + scrollY - 76, behavior: reduce ? "auto" : "smooth" });
+          history.replaceState(null, "", a.getAttribute("href"));
+        });
+      } else if (e.target === sheet || e.target.closest(".toc-sheet-head button")) setSheet(false);
+    });
+    // hide the button until the reader has scrolled past the title
+    const showFab = () => fab.classList.toggle("show", scrollY > innerHeight * 0.6);
+    addEventListener("scroll", showFab, { passive: true });
+    showFab();
   }
 
   /* ---------- pixel word ---------- */
@@ -367,6 +453,29 @@
     };
     requestAnimationFrame(loop);
   }
+
+  /* ---------- iPhone frame around phone screenshots ---------- */
+  const fro = new ResizeObserver((es) => es.forEach((e) => {
+    const w = Math.round(e.borderBoxSize?.[0]?.inlineSize || e.target.offsetWidth);
+    if (Math.abs((+e.target.dataset.fw || 0) - w) > 1) { e.target.dataset.fw = w; e.target.style.setProperty("--fw", w + "px"); }
+  }));
+  const frame = (img) => {
+    if (img.closest(".iphone") || img.classList.contains("noframe")) return;
+    const r = img.tagName === "VIDEO" ? img.videoHeight / img.videoWidth : img.naturalHeight / img.naturalWidth;
+    if (!(r > 1.85 && r < 2.4)) return;
+    const f = document.createElement("span");
+    f.className = "iphone";
+    ["m-only", "d-only"].forEach((c) => img.classList.contains(c) && f.classList.add(c));
+    img.before(f);
+    f.appendChild(img);
+    fro.observe(f);
+  };
+  $$(".stage img.phone, .ba img, .phones img, .swap-stage:not(.dark) img, .cover-media img:not(.wide), .screens img, .case-hero-media img, .retro img").forEach((img) =>
+    img.complete && img.naturalWidth ? frame(img) : img.addEventListener("load", () => frame(img), { once: true })
+  );
+  $$(".stage video.video-phone, .case-hero-media video").forEach((v) =>
+    v.readyState >= 1 ? frame(v) : v.addEventListener("loadedmetadata", () => frame(v), { once: true })
+  );
 
   /* ---------- before / after switches ---------- */
   $$(".swap").forEach((sw) => {
