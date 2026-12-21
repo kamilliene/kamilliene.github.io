@@ -1,174 +1,177 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafaf9">
-  <title>Сервис-дизайн онлайн-продажи авто MyCar — кейс Камилы Юсуповой</title>
-  <meta name="description" content="Исследовала работу колл-центра и пересобрала админку и сценарий онлайн-продажи авто: CJM из 17 этапов и 2 итерации улучшений.">
+  <title>MyCar online car sales service design — case study by Kamila Yussupova</title>
+  <meta name="description" content="I researched how the call center works and rebuilt the admin panel and the online car sales flow: a 17-stage CJM and 2 rounds of improvements.">
+  <link rel="alternate" hreflang="en" href="https://kamilliene.github.io/case-service-design.html">
+  <link rel="alternate" hreflang="ru" href="https://kamilliene.github.io/ru/case-service-design.html">
+  <link rel="alternate" hreflang="x-default" href="https://kamilliene.github.io/case-service-design.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600&family=Pixelify+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261221a">
+  <link rel="stylesheet" href="css/style.css?v=20261221b">
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="index.html">Kamila</a>
-    <nav class="nav-pill" aria-label="Основная навигация">
-      <a href="index.html">Главная</a>
-      <a href="index.html#work" class="active">Работы</a>
-      <a href="index.html#skills">Навыки</a>
-      <a href="about.html">Обо мне</a>
-      <a href="assets/cv-ru.pdf" target="_blank" rel="noopener">Резюме</a>
+    <nav class="nav-pill" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#work" class="active">Work</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="about.html">About</a>
+      <a href="assets/cv-en.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
-    <a class="btn header-cta" href="https://t.me/kamilliene" target="_blank" rel="noopener"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.8c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.7.4.9 1 .9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.7-1.3ZM9.1 14l9-5.7c.4-.3.8-.1.5.2l-7.5 6.8-.3 3.2L9.1 14Z"/></svg>Связаться в Telegram</a>
+    <div class="head-end"><div class="lang" role="group" aria-label="Language"><a href="case-service-design.html" aria-current="page">EN</a><a href="ru/case-service-design.html" hreflang="ru" lang="ru">RU</a></div><a class="btn header-cta" href="https://t.me/kamilliene" target="_blank" rel="noopener"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.8c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.7.4.9 1 .9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.7-1.3ZM9.1 14l9-5.7c.4-.3.8-.1.5.2l-7.5 6.8-.3 3.2L9.1 14Z"/></svg>Message me on Telegram</a></div>
   </div>
 </header>
 
 <div class="wrap case-layout">
   <aside class="case-aside">
-    <a class="back" href="index.html#work">← Все работы</a>
-    <div class="len-toggle" role="group" aria-label="Длина кейса">
-      <button data-len="full" aria-pressed="true">Подробно</button>
-      <button data-len="tldr" aria-pressed="false">30 сек</button>
+    <a class="back" href="index.html#work">← All work</a>
+    <div class="len-toggle" role="group" aria-label="Case length">
+      <button data-len="full" aria-pressed="true">Full</button>
+      <button data-len="tldr" aria-pressed="false">30 sec</button>
     </div>
     <ol class="toc">
-      <li><a href="#overview" class="active">Обзор</a></li>
-      <li><a href="#impact">Результат</a></li>
-      <li class="full-only"><a href="#situation">Ситуация</a></li>
-      <li class="full-only"><a href="#research">Исследование</a></li>
-      <li class="full-only"><a href="#iter1">Админка</a></li>
-      <li class="full-only"><a href="#iter2">Сценарий</a></li>
-      <li class="full-only"><a href="#decisions">Ключевые решения</a></li>
-      <li class="full-only"><a href="#field">В поле</a></li>
-      <li><a href="#outcome">Итог</a></li>
+      <li><a href="#overview" class="active">Overview</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li class="full-only"><a href="#situation">Context</a></li>
+      <li class="full-only"><a href="#research">Research</a></li>
+      <li class="full-only"><a href="#iter1">Admin panel</a></li>
+      <li class="full-only"><a href="#iter2">Call flow</a></li>
+      <li class="full-only"><a href="#decisions">Key decisions</a></li>
+      <li class="full-only"><a href="#field">In the field</a></li>
+      <li><a href="#outcome">Outcome</a></li>
     </ol>
   </aside>
 
   <main class="case-main">
     <section id="overview">
-      <p class="case-eyebrow">MyCar · Сервис-дизайн</p>
-      <h1 class="case-title long">Исследовала работу колл-центра и пересобрала админку и сценарий онлайн-продажи авто</h1>
-      <p class="case-intro">Онлайн-продажа новых авто шла к полному циклу цифровой сделки, но опыт клиента ломался за экраном: в колл-центре, админке и CRM дилера. Я <mark>прошла весь путь заявки от анкеты до дилера</mark> и в две итерации пересобрала инструменты операторов и сценарий общения с клиентом.</p>
+      <p class="case-eyebrow">MyCar · Service design</p>
+      <h1 class="case-title long">Researched the call center, then rebuilt the admin panel and the online car sales flow</h1>
+      <p class="case-intro">MyCar’s online new-car sales were moving toward a fully digital deal, but the customer experience broke behind the screen: in the call center, the admin panel and the dealer’s CRM. I <mark>traced the full path of an application, from form to dealer</mark>, and in two rounds rebuilt the operators’ tools and the way they talk to customers.</p>
 
       <dl class="meta-row">
-        <div><dt>Роль</dt><dd>Продуктовый дизайнер</dd></div>
-        <div><dt>Годы</dt><dd>2024–2026</dd></div>
-        <div><dt>Скоуп</dt><dd>CJM, интервью и прослушка звонков, админ-панель, требования к CRM, скрипт операторов</dd></div>
+        <div><dt>Role</dt><dd>Product designer</dd></div>
+        <div><dt>Years</dt><dd>2024–2026</dd></div>
+        <div><dt>Scope</dt><dd>CJM, interviews and call listening, admin panel, CRM requirements, operator script</dd></div>
       </dl>
-      <div class="read-chips"><span class="chip">4 мин чтения</span><span class="chip">MyCar</span></div>
+      <div class="read-chips"><span class="chip">4 min read</span><span class="chip">MyCar</span></div>
 
-      <div class="cover-media"><img class="wide" src="assets/cases/05-service-design/cjm-crop.jpg" alt="Фрагмент CJM покупки нового авто онлайн"></div>
+      <div class="cover-media"><img class="wide" src="assets/cases/05-service-design/cjm-crop.jpg" alt="Part of the CJM for buying a new car online"></div>
     </section>
 
     <section class="block" id="impact">
-      <h2>Результат</h2>
+      <h2>Impact</h2>
       <div class="impact">
-        <div><b><em>17</em></b><span>этапов в CJM покупки нового авто онлайн</span></div>
-        <div><b>2</b><span>итерации улучшений: админка и сценарий общения с клиентом</span></div>
+        <div><b><em>17</em></b><span>stages in the CJM for buying a new car online</span></div>
+        <div><b>2</b><span>rounds of improvements: the admin panel and the customer call flow</span></div>
       </div>
     </section>
 
     <section class="block tldr-box">
-      <h2>Коротко</h2>
+      <h2>TL;DR</h2>
       <dl class="brief">
-        <div><dt>Ситуация</dt><dd>В пилоте под маркетплейс выделили команду из 5 операторов, которая ведёт клиента по цифровому сценарию.</dd></div>
-        <div><dt>Задача</dt><dd>Изучить путь заявки от анкеты до дилера и найти точки разрыва до масштабирования.</dd></div>
-        <div><dt>Решение</dt><dd>CJM из 17 этапов, интервью и прослушка звонков. Затем лента комментариев и фильтры в админке, тег «маркетплейс» в CRM дилера и новый сценарий общения оператора.</dd></div>
-        <div><dt>Результат</dt><dd>Команда получила надёжный инструмент для потока заявок, а процесс продаж подстроили под онлайн-покупателя.</dd></div>
+        <div><dt>Context</dt><dd>For a marketplace pilot, a team of 5 operators was set up to guide customers through a digital flow.</dd></div>
+        <div><dt>Goal</dt><dd>Map the path of an application from form to dealer and find the gaps before scaling.</dd></div>
+        <div><dt>Solution</dt><dd>A 17-stage CJM, interviews and call listening. Then a comment feed and filters in the admin panel, a “marketplace” tag in the dealer CRM and a new operator call flow.</dd></div>
+        <div><dt>Impact</dt><dd>The team got a reliable tool for handling incoming applications, and the sales process was adapted to online buyers.</dd></div>
       </dl>
     </section>
 
     <section class="block full-only" id="situation">
-      <h2>Ситуация</h2>
+      <h2>Context</h2>
       <div>
-        <p class="prose-lead">Что будет с конверсией, если клиента ведёт отдельная команда строго по цифровому сценарию?</p>
-        <p>Онлайн-продажа новых авто шла к полному циклу цифровой сделки. В пилоте в одном из ключевых регионов проверяли эту гипотезу: под маркетплейс выделили отдельную команду из 5 операторов.</p>
-        <p><b>Задача:</b> изучить сквозной путь заявки, от отправки анкеты на платформе до передачи лида дилеру, и найти точки разрыва до масштабирования сервиса.</p>
+        <p class="prose-lead">What happens to conversion when a dedicated team guides the customer strictly through a digital flow?</p>
+        <p>Online new-car sales were moving toward a fully digital deal. A pilot in one of the key regions tested this hypothesis: a separate team of 5 operators was dedicated to the marketplace.</p>
+        <p><b>Goal:</b> map the end-to-end path of an application, from submitting the form on the platform to handing the lead to a dealer, and find the gaps before scaling the service.</p>
       </div>
     </section>
 
     <section class="block full-only" id="research">
-      <h2>Исследование</h2>
+      <h2>Research</h2>
       <div>
         <ol class="steps">
-          <li><div><h3>Собрала CJM</h3><p>17 этапов покупки нового авто онлайн: от первого входа в приложение до выдачи автомобиля.</p></div></li>
-          <li><div><h3>Обучила колл-центр</h3><p>Провела обучение операторов по CJM маркетплейса, чтобы все видели путь клиента целиком.</p></div></li>
-          <li><div><h3>Слушала звонки и говорила с операторами</h3><p>Прослушивала звонки и проводила интервью с операторами, чтобы найти, где ломается опыт.</p></div></li>
+          <li><div><h3>Mapped the CJM</h3><p>17 stages of buying a new car online: from first opening the app to picking up the car.</p></div></li>
+          <li><div><h3>Trained the call center</h3><p>I walked the operators through the marketplace CJM so everyone could see the full customer journey.</p></div></li>
+          <li><div><h3>Listened to calls and talked to operators</h3><p>I listened to calls and interviewed operators to find where the experience broke.</p></div></li>
         </ol>
-        <a class="wide-scroll" href="assets/cases/05-service-design/cjm.jpg" target="_blank" rel="noopener" aria-label="Открыть CJM целиком"><img src="assets/cases/05-service-design/cjm.jpg" alt="CJM покупки нового авто онлайн в приложении MyCar, 17 этапов" loading="lazy"></a>
-        <p class="wide-cap">CJM покупки нового авто онлайн. Прокрутите вбок или нажмите, чтобы открыть целиком.</p>
+        <a class="wide-scroll" href="assets/cases/05-service-design/cjm.jpg" target="_blank" rel="noopener" aria-label="Open the full CJM"><img src="assets/cases/05-service-design/cjm.jpg" alt="CJM for buying a new car online in the MyCar app, 17 stages" loading="lazy"></a>
+        <p class="wide-cap">CJM for buying a new car online. Scroll sideways or tap to open it in full.</p>
       </div>
     </section>
 
     <section class="block full-only" id="iter1">
-      <h2>Админка</h2>
+      <h2>Admin panel</h2>
       <div>
-        <div class="iter"><b>01</b><span>Итерация 1 · внутренняя админка</span></div>
-        <p class="prose-lead">Пользовательский опыт ломался на стыке внутренних систем.</p>
+        <div class="iter"><b>01</b><span>Round 1 · internal admin panel</span></div>
+        <p class="prose-lead">The experience broke where internal systems met.</p>
         <ul class="facts">
-          <li><span><b>Терялся контекст лида.</b> Заявки с маркетплейса попадали в админку, но дублировались в общую дилерскую CRM вместе с офлайн-трафиком и классифайдом, без понятной атрибуции.</span></li>
-          <li><span><b>Работа с заявками была непрозрачной.</b> Нельзя было вести историю коммуникаций без риска перезаписать данные и быстро отфильтровать заявки по статусу.</span></li>
+          <li><span><b>Lead context got lost.</b> Marketplace applications landed in the admin panel but were duplicated into the shared dealer CRM alongside offline traffic and classifieds, with no clear attribution.</span></li>
+          <li><span><b>Working with applications was opaque.</b> Operators couldn’t keep a communication history without risking overwriting data, or quickly filter applications by status.</span></li>
         </ul>
         <div class="features" style="margin-top:28px">
-          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h12M4 10h12M4 15h7"/></svg></div><h3>Лента комментариев</h3><p>У каждой заявки своя лента, где нельзя редактировать чужие записи: история контактов стала прозрачной.</p></div>
-          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h14l-5 6v5l-4-2v-3z"/></svg></div><h3>Фильтры по статусам</h3><p>«Новые», «в работе», «отработанные» — чтобы лиды не зависали.</p></div>
-          <div class="feature wide"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10V4h6l8 8-6 6-8-8z"/><circle cx="6.5" cy="7.5" r="1"/></svg></div><h3>Тег «маркетплейс» в CRM дилера</h3><p>Сформировала требования к передаче тега во внешнюю CRM, чтобы заявки с маркетплейса не терялись среди офлайн-трафика.</p></div>
+          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 5h12M4 10h12M4 15h7"/></svg></div><h3>Comment feed</h3><p>Each application has its own feed where you can’t edit other people’s entries, so the contact history became transparent.</p></div>
+          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h14l-5 6v5l-4-2v-3z"/></svg></div><h3>Status filters</h3><p>“New”, “In progress”, “Done”, so leads don’t get stuck.</p></div>
+          <div class="feature wide"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10V4h6l8 8-6 6-8-8z"/><circle cx="6.5" cy="7.5" r="1"/></svg></div><h3>A “marketplace” tag in the dealer CRM</h3><p>I wrote the requirements for passing the tag to the external CRM, so marketplace applications don’t get lost among offline traffic.</p></div>
         </div>
       </div>
     </section>
 
     <section class="block full-only" id="iter2">
-      <h2>Сценарий</h2>
+      <h2>Call flow</h2>
       <div>
-        <div class="iter"><b>02</b><span>Итерация 2 · сценарий общения с клиентом</span></div>
-        <p class="prose-lead">Классический скрипт автодилера ведёт к одной цели — привести человека в шоурум.</p>
-        <p>Для покупателя, который уже выбрал комплектацию онлайн, это разрушало ценность сервиса. Вместе с командой мы пересобрали работу оператора в формат цифрового сопровождения:</p>
+        <div class="iter"><b>02</b><span>Round 2 · customer call flow</span></div>
+        <p class="prose-lead">A classic car dealer script has one goal: get the person into the showroom.</p>
+        <p>For a buyer who had already picked a trim online, that destroyed the value of the service. Together with the team, we turned the operator’s job into digital guidance:</p>
         <ol class="steps" style="margin-top:20px">
-          <li><div><h3>Подтвердить наличие</h3><p>Убедиться, что выбранная комплектация есть на складе дилера.</p></div></li>
-          <li><div><h3>Помочь с кредитом</h3><p>Разобраться в предложениях банков и выбрать условия.</p></div></li>
-          <li><div><h3>Подготовить к следующим шагам</h3><p>Объяснить, как пройдёт дистанционное оформление.</p></div></li>
+          <li><div><h3>Confirm availability</h3><p>Make sure the chosen trim is in stock at the dealer.</p></div></li>
+          <li><div><h3>Help with the loan</h3><p>Go through the banks’ offers and pick the terms.</p></div></li>
+          <li><div><h3>Prepare for next steps</h3><p>Explain how the remote paperwork will work.</p></div></li>
         </ol>
       </div>
     </section>
 
     <section class="block full-only" id="decisions">
-      <h2>Ключевые решения</h2>
+      <h2>Key decisions</h2>
       <ol class="decisions">
-          <li><div><h3>Цифровое сопровождение вместо скрипта шоурума</h3><p><b>Почему:</b> Классический скрипт ведёт клиента в салон. Для того, кто уже выбрал комплектацию онлайн, это разрушает ценность сервиса.</p></div></li>
-          <li><div><h3>Чужие комментарии нельзя редактировать</h3><p><b>Почему:</b> Иначе история контактов с клиентом могла перезаписаться и терялась.</p></div></li>
-          <li><div><h3>Тег «маркетплейс» во внешней CRM</h3><p><b>Почему:</b> Без него заявки с маркетплейса смешивались с офлайн-трафиком и классифайдом, и их было не отличить.</p></div></li>
+          <li><div><h3>Digital guidance instead of a showroom script</h3><p><b>Why:</b> The classic script pushes the customer to the dealership. For someone who has already picked a trim online, that destroys the value of the service.</p></div></li>
+          <li><div><h3>Other people’s comments can’t be edited</h3><p><b>Why:</b> Otherwise the customer contact history could be overwritten and lost.</p></div></li>
+          <li><div><h3>A “marketplace” tag in the external CRM</h3><p><b>Why:</b> Without it, marketplace applications got mixed up with offline traffic and classifieds, and there was no way to tell them apart.</p></div></li>
       </ol>
     </section>
 
     <section class="block full-only" id="field">
-      <h2>В поле</h2>
+      <h2>In the field</h2>
       <div>
-        <p>Выезжала в дилерский центр mycar.kz в Алматы, чтобы увидеть процесс продажи своими глазами.</p>
+        <p>I visited the mycar.kz dealership in Almaty to see the sales process with my own eyes.</p>
         <div class="photos">
-          <img src="assets/cases/05-service-design/field.jpg" alt="Выезд в дилерский центр mycar.kz Almaty" loading="lazy">
-          <img src="assets/cases/05-service-design/field-2.jpg" alt="Выезд в дилерский центр mycar.kz Almaty" loading="lazy">
-          <img src="assets/cases/05-service-design/field-3.jpg" alt="Выезд в дилерский центр mycar.kz Almaty" loading="lazy">
+          <img src="assets/cases/05-service-design/field.jpg" alt="Field visit to the mycar.kz Almaty dealership" loading="lazy">
+          <img src="assets/cases/05-service-design/field-2.jpg" alt="Field visit to the mycar.kz Almaty dealership" loading="lazy">
+          <img src="assets/cases/05-service-design/field-3.jpg" alt="Field visit to the mycar.kz Almaty dealership" loading="lazy">
         </div>
       </div>
     </section>
 
     <section class="block" id="outcome">
-      <h2>Итог</h2>
+      <h2>Outcome</h2>
       <div>
-        <p class="prose-lead">Сначала команда получила надёжный инструмент для работы с потоком заявок, затем процесс продаж подстроили под ожидания онлайн-покупателя.</p>
+        <p class="prose-lead">First, the team got a reliable tool for handling the flow of applications. Then the sales process was adapted to what online buyers expect.</p>
       </div>
     </section>
 
     <a class="next-case" href="case-ai-visuals.html">
-      <div><small>Следующий кейс</small><strong>3D-визуалы в фирменном стиле с AI</strong></div>
+      <div><small>Next case</small><strong>On-brand 3D visuals with AI</strong></div>
       <span class="arrow">→</span>
     </a>
   </main>
 </div>
 
-<script src="js/main.js?v=20261221a"></script>
+<script src="js/main.js?v=20261221b"></script>
 </body>
 </html>

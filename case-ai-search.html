@@ -1,166 +1,169 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafaf9">
-  <title>AI-поиск MyCar — кейс Камилы Юсуповой</title>
-  <meta name="description" content="Спроектировала AI-поиск в MyCar: конверсия в лид 30% против 10% у каталога, ×5+ переходов в карточки авто.">
+  <title>MyCar AI search — case study by Kamila Yussupova</title>
+  <meta name="description" content="I designed AI search for MyCar: 30% lead conversion vs 10% for the catalog, and 5x+ more click-throughs to car details pages.">
+  <link rel="alternate" hreflang="en" href="https://kamilliene.github.io/case-ai-search.html">
+  <link rel="alternate" hreflang="ru" href="https://kamilliene.github.io/ru/case-ai-search.html">
+  <link rel="alternate" hreflang="x-default" href="https://kamilliene.github.io/case-ai-search.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600&family=Pixelify+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261221a">
+  <link rel="stylesheet" href="css/style.css?v=20261221b">
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="index.html">Kamila</a>
-    <nav class="nav-pill" aria-label="Основная навигация">
-      <a href="index.html">Главная</a>
-      <a href="index.html#work" class="active">Работы</a>
-      <a href="index.html#skills">Навыки</a>
-      <a href="about.html">Обо мне</a>
-      <a href="assets/cv-ru.pdf" target="_blank" rel="noopener">Резюме</a>
+    <nav class="nav-pill" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#work" class="active">Work</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="about.html">About</a>
+      <a href="assets/cv-en.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
-    <a class="btn header-cta" href="https://t.me/kamilliene" target="_blank" rel="noopener"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.8c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.7.4.9 1 .9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.7-1.3ZM9.1 14l9-5.7c.4-.3.8-.1.5.2l-7.5 6.8-.3 3.2L9.1 14Z"/></svg>Связаться в Telegram</a>
+    <div class="head-end"><div class="lang" role="group" aria-label="Language"><a href="case-ai-search.html" aria-current="page">EN</a><a href="ru/case-ai-search.html" hreflang="ru" lang="ru">RU</a></div><a class="btn header-cta" href="https://t.me/kamilliene" target="_blank" rel="noopener"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.8c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.7.4.9 1 .9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.7-1.3ZM9.1 14l9-5.7c.4-.3.8-.1.5.2l-7.5 6.8-.3 3.2L9.1 14Z"/></svg>Message me on Telegram</a></div>
   </div>
 </header>
 
 <div class="wrap case-layout">
   <aside class="case-aside">
-    <a class="back" href="index.html#work">← Все работы</a>
-    <div class="len-toggle" role="group" aria-label="Длина кейса">
-      <button data-len="full" aria-pressed="true">Подробно</button>
-      <button data-len="tldr" aria-pressed="false">30 сек</button>
+    <a class="back" href="index.html#work">← All work</a>
+    <div class="len-toggle" role="group" aria-label="Case length">
+      <button data-len="full" aria-pressed="true">Full</button>
+      <button data-len="tldr" aria-pressed="false">30 sec</button>
     </div>
     <ol class="toc">
-      <li><a href="#overview" class="active">Обзор</a></li>
-      <li><a href="#impact">Результат</a></li>
-      <li class="full-only"><a href="#situation">Ситуация</a></li>
-      <li class="full-only"><a href="#process">Процесс</a></li>
-      <li class="full-only"><a href="#solution">Решение</a></li>
-      <li class="full-only"><a href="#decisions">Ключевые решения</a></li>
-      <li class="full-only"><a href="#entry">Точки входа</a></li>
-      <li class="full-only"><a href="#ai">AI в работе</a></li>
-      <li><a href="#outcome">Итог</a></li>
+      <li><a href="#overview" class="active">Overview</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li class="full-only"><a href="#situation">Context</a></li>
+      <li class="full-only"><a href="#process">Process</a></li>
+      <li class="full-only"><a href="#solution">Solution</a></li>
+      <li class="full-only"><a href="#decisions">Key decisions</a></li>
+      <li class="full-only"><a href="#entry">Entry points</a></li>
+      <li class="full-only"><a href="#ai">How I used AI</a></li>
+      <li><a href="#outcome">Outcome</a></li>
     </ol>
   </aside>
 
   <main class="case-main">
     <section id="overview">
-      <p class="case-eyebrow">MyCar · AI-поиск</p>
-      <h1 class="case-title long">AI-поиск, который приносит в 3 раза больше лидов, чем каталог</h1>
-      <p class="case-intro">Каталог MyCar был построен вокруг жёсткой связки «Марка → Модель», а полноценный поиск с фильтрами упирался в недоделанные карточки авто. Вместо того чтобы ждать, я спроектировала <mark>AI-помощника, который приносит в 3 раза больше лидов, чем каталог</mark>: он подбирает и сравнивает машины в чате и сразу считает кредит.</p>
+      <p class="case-eyebrow">MyCar · AI search</p>
+      <h1 class="case-title long">AI search that brings in 3x more leads than the catalog</h1>
+      <p class="case-intro">The catalog on MyCar, Kazakhstan’s car marketplace, was locked into a rigid “Make → Model” path, and proper search with filters was blocked by unfinished car details pages. Instead of waiting, I designed <mark>an AI assistant that brings in 3x more leads than the catalog</mark>: it finds and compares cars in a chat and calculates the loan on the spot.</p>
 
       <dl class="meta-row">
-        <div><dt>Роль</dt><dd>Продуктовый дизайнер</dd></div>
-        <div><dt>Годы</dt><dd>2024–2026</dd></div>
-        <div><dt>Скоуп</dt><dd>Приложение и маркет, UX-тексты, AI, хенд-офф, дизайн-ревью</dd></div>
+        <div><dt>Role</dt><dd>Product designer</dd></div>
+        <div><dt>Years</dt><dd>2024–2026</dd></div>
+        <div><dt>Scope</dt><dd>App and marketplace, UX writing, AI, handoff, design review</dd></div>
       </dl>
-      <div class="read-chips"><span class="chip">4 мин чтения</span><span class="chip">MyCar</span></div>
+      <div class="read-chips"><span class="chip">4 min read</span><span class="chip">MyCar</span></div>
 
       <div class="case-hero-media">
-        <img src="assets/cases/01-ai-search/ep-services.jpg" alt="Раздел «Сервисы» с карточкой AI-поиска">
-        <video src="assets/cases/01-ai-search/ai-full.mp4" autoplay muted loop playsinline aria-label="Видео: подбор авто в AI-чате"></video>
-        <img src="assets/cases/01-ai-search/ep-newcars.jpg" alt="Блок «Подберём авто под бюджет» в разделе новых авто">
+        <img src="assets/cases/01-ai-search/ep-services.jpg" alt="Services section with the AI search card">
+        <video src="assets/cases/01-ai-search/ai-full.mp4" autoplay muted loop playsinline aria-label="Video: finding a car in the AI chat"></video>
+        <img src="assets/cases/01-ai-search/ep-newcars.jpg" alt="“Find a car for your budget” block in the new cars section">
       </div>
     </section>
 
     <section class="block" id="impact">
-      <h2>Результат</h2>
+      <h2>Impact</h2>
       <div class="impact">
-        <div><b><em>30%</em> vs 10%</b><span>конверсия в лид: AI-поиск против каталога</span></div>
-        <div><b>×5+</b><span>переходов в карточки авто</span></div>
+        <div><b><em>30%</em> vs 10%</b><span>lead conversion: AI search vs catalog</span></div>
+        <div><b>×5+</b><span>more click-throughs to car details pages</span></div>
       </div>
     </section>
 
     <section class="block tldr-box">
-      <h2>Коротко</h2>
+      <h2>TL;DR</h2>
       <ul class="facts" style="margin:0">
-        <li>Задача от CEO: быстро внедрить AI, не дожидаясь классического поиска.</li>
-        <li>Начала с текстов и сценариев, чтобы ассистент помогал, а не раздражал.</li>
-        <li>Чат подбирает и сравнивает авто, считает кредит и знает пользователя по имени.</li>
-        <li>Вход в AI-чат вынесли в главный навбар вместо подачи объявлений.</li>
+        <li>The CEO wanted AI shipped fast, without waiting for classic search.</li>
+        <li>I started with copy and scenarios so the assistant would help, not annoy.</li>
+        <li>The chat finds and compares cars, calculates the loan and greets users by name.</li>
+        <li>The AI chat replaced “Post a listing” in the main nav bar.</li>
       </ul>
     </section>
 
     <section class="block full-only" id="situation">
-      <h2>Ситуация</h2>
+      <h2>Context</h2>
       <div>
-        <p class="prose-lead">Пользователю нужен был сквозной поиск с фильтрами, но его разработка заняла бы слишком много времени.</p>
-        <p>Архитектура поиска зависела от карточек авто (листинга), которые ещё были в работе. При этом стратегическим фокусом бизнеса и задачей от CEO было быстрое внедрение AI.</p>
-        <p><b>Задача:</b> не ждать релиза классического поиска и дать пользователю подбор авто уже сейчас, без привязки к готовому каталогу.</p>
+        <p class="prose-lead">Users needed end-to-end search with filters, but building it would have taken too long.</p>
+        <p>The search architecture depended on car details pages (listings), which were still in progress. Meanwhile, the business’s strategic focus, and a direct ask from the CEO, was to ship AI fast.</p>
+        <p><b>Goal:</b> don’t wait for classic search. Let users find a car now, without depending on a finished catalog.</p>
       </div>
     </section>
 
     <section class="block full-only" id="process">
-      <h2>Процесс</h2>
+      <h2>Process</h2>
       <ol class="steps">
-        <li><div><h3>Бенчмарки и оценка с разработкой</h3><p>Изучила рыночные решения и провела синк с разработчиками: как быстро развернуть умный подбор на базе чата, не дожидаясь готовности карточек.</p></div></li>
-        <li><div><h3>Проектирование от смыслов и текста</h3><p>Многие встроенные AI-инструменты раздражают и отвлекают. Поэтому я начала со сценариев, шрифтов и дружелюбного тона UX-текстов, чтобы ассистент реально помогал.</p></div></li>
-        <li><div><h3>Адаптация навигации</h3><p>Макеты появлялись поэтапно, и мы приняли смелое решение перестроить главный навбар: заменили устаревший акцент на подачу объявлений быстрым входом в AI-чат.</p></div></li>
+        <li><div><h3>Benchmarks and a feasibility check with engineering</h3><p>I studied what was on the market and synced with the developers on how to launch smart, chat-based car matching quickly, without waiting for the car details pages.</p></div></li>
+        <li><div><h3>Designing from meaning and copy</h3><p>A lot of built-in AI tools are annoying and distracting. So I started with scenarios, typography and a friendly tone of voice, so the assistant would actually help.</p></div></li>
+        <li><div><h3>Rethinking navigation</h3><p>As the designs came together step by step, we made a bold call to rebuild the main nav bar: we replaced the outdated focus on posting listings with a quick entry into the AI chat.</p></div></li>
       </ol>
     </section>
 
     <section class="block full-only" id="solution">
-      <h2>Решение</h2>
+      <h2>Solution</h2>
       <div>
-        <p class="prose-lead" style="margin-bottom:28px">Не строка поиска, а помощник, который решает задачу здесь и сейчас.</p>
+        <p class="prose-lead" style="margin-bottom:28px">Not a search bar, but an assistant that solves the task right here, right now.</p>
         <div class="features">
-          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h14M3 10h9M3 15h6"/></svg></div><h3>Подбор и сравнение в диалоге</h3><p>Пользователь описывает задачу своими словами, AI предлагает подходящие авто и сравнивает их.</p></div>
-          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2.5" width="12" height="15" rx="2"/><path d="M7 6h6M7 10h1M10 10h1M13 10h0M7 13h1M10 13h1"/></svg></div><h3>Кредитный калькулятор в чате</h3><p>Условия и платёж считаются прямо в переписке, без перехода вглубь продукта.</p></div>
-          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="7" r="3.2"/><path d="M4 17c.8-3 3.2-4.5 6-4.5s5.2 1.5 6 4.5"/></svg></div><h3>Персональный онбординг</h3><p>Ассистент обращается по имени из профиля и предлагает готовые сценарии, общие или персональные.</p></div>
-          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h11M10 5l5 5-5 5"/></svg></div><h3>Новые точки входа</h3><p>AI-поиск вынесен в навбар главной и внутрь маркета: фокус сместился с подачи объявлений на подбор авто.</p></div>
+          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 5h14M3 10h9M3 15h6"/></svg></div><h3>Find and compare in a conversation</h3><p>Users describe what they need in their own words, and the AI suggests matching cars and compares them.</p></div>
+          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2.5" width="12" height="15" rx="2"/><path d="M7 6h6M7 10h1M10 10h1M13 10h0M7 13h1M10 13h1"/></svg></div><h3>Loan calculator in the chat</h3><p>Terms and monthly payments are calculated right in the conversation, with no need to dig deeper into the product.</p></div>
+          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="10" cy="7" r="3.2"/><path d="M4 17c.8-3 3.2-4.5 6-4.5s5.2 1.5 6 4.5"/></svg></div><h3>Personal onboarding</h3><p>The assistant uses the name from the user’s profile and offers ready-made scenarios, general or personal.</p></div>
+          <div class="feature"><div class="ico"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 10h11M10 5l5 5-5 5"/></svg></div><h3>New entry points</h3><p>AI search lives in the home nav bar and inside the marketplace: the focus moved from posting listings to finding a car.</p></div>
         </div>
       </div>
     </section>
 
     <section class="block full-only" id="decisions">
-      <h2>Ключевые решения</h2>
+      <h2>Key decisions</h2>
       <ol class="decisions">
-          <li><div><h3>Чат вместо классического поиска</h3><p><b>Почему:</b> Поиск с фильтрами зависел от карточек авто, которые ещё были в работе. Ждать их было долго, а фокусом бизнеса было быстрое внедрение AI.</p></div></li>
-          <li><div><h3>Начала с текстов и сценариев, а не с экранов</h3><p><b>Почему:</b> Многие встроенные AI-инструменты раздражают и отвлекают. Тон, формулировки и сценарии решают, будет ли ассистент помогать.</p></div></li>
-          <li><div><h3>Вход в AI-чат — в главный навбар</h3><p><b>Почему:</b> Вместо подачи объявлений: фокус продукта сместился на подбор авто, а чат показал высокую вовлечённость.</p></div></li>
+          <li><div><h3>A chat instead of classic search</h3><p><b>Why:</b> Search with filters depended on car details pages that were still in progress. Waiting would have taken too long, and the business wanted AI shipped fast.</p></div></li>
+          <li><div><h3>Copy and scenarios first, screens second</h3><p><b>Why:</b> A lot of built-in AI tools are annoying and distracting. Tone, wording and scenarios decide whether an assistant actually helps.</p></div></li>
+          <li><div><h3>The AI chat goes into the main nav bar</h3><p><b>Why:</b> It replaced “Post a listing”: the product’s focus had shifted to helping people find a car, and the chat showed high engagement.</p></div></li>
       </ol>
     </section>
 
     <section class="block full-only" id="entry">
-      <h2>Точки входа</h2>
+      <h2>Entry points</h2>
       <div class="screens">
-        <figure><img src="assets/cases/01-ai-search/ep-services.jpg" alt="Сервисы с карточкой AI-поиска" loading="lazy"><figcaption><b>Сервисы</b>Карточка с новой 3D-иконкой</figcaption></figure>
-        <figure><img src="assets/cases/01-ai-search/ep-home.jpg" alt="Главная с тултипом AI-поиска" loading="lazy"><figcaption><b>Главная</b>«Подберёт машину, рассчитает кредит»</figcaption></figure>
-        <figure><img src="assets/cases/01-ai-search/ep-config.jpg" alt="Конфигуратор с персональным тултипом" loading="lazy"><figcaption><b>Конфигуратор</b>Тултип с обращением по имени</figcaption></figure>
-        <figure><img src="assets/cases/01-ai-search/ep-newcars.jpg" alt="Новые авто с блоком подбора под бюджет" loading="lazy"><figcaption><b>Новые авто</b>«Подберём авто под бюджет»</figcaption></figure>
+        <figure><img src="assets/cases/01-ai-search/ep-services.jpg" alt="Services with the AI search card" loading="lazy"><figcaption><b>Services</b>A card with a new 3D icon</figcaption></figure>
+        <figure><img src="assets/cases/01-ai-search/ep-home.jpg" alt="Home screen with the AI search tooltip" loading="lazy"><figcaption><b>Home</b>“Finds you a car, calculates the loan”</figcaption></figure>
+        <figure><img src="assets/cases/01-ai-search/ep-config.jpg" alt="Configurator with a personal tooltip" loading="lazy"><figcaption><b>Configurator</b>A tooltip that greets the user by name</figcaption></figure>
+        <figure><img src="assets/cases/01-ai-search/ep-newcars.jpg" alt="New cars with a find-by-budget block" loading="lazy"><figcaption><b>New cars</b>“Find a car for your budget”</figcaption></figure>
       </div>
     </section>
 
     <section class="block full-only" id="ai">
-      <h2>AI в работе</h2>
+      <h2>How I used AI</h2>
       <div>
         <ul class="ai-list">
-          <li><div><h3>Тексты ассистента</h3><p>С помощью AI выстроила все тексты помощника: тон, формулировки ответов и подсказок.</p></div></li>
-          <li><div><h3>Флоу и логика сценариев</h3><p>Использовала AI как партнёра в ресёрче: подбирала с ним флоу и проверяла логику сценариев.</p><p class="why">Зачем: быстрее перебрать варианты и найти самый короткий путь от запроса до заявки.</p></div></li>
-          <li><div><h3>3D-иконка для «Сервисов»</h3><p>Написала промпт через свой скилл в Claude, который держит фирменную 3D-стилистику MyCar, и сгенерировала иконку в Gemini.</p><p class="why">Зачем: чтобы новая иконка совпала по стилю с остальными иконками сервисов.</p></div><img src="assets/cases/01-ai-search/ai-icon.png" alt="3D-иконка AI-поиска"></li>
+          <li><div><h3>Assistant copy</h3><p>I used AI to shape all of the assistant’s copy: its tone and the wording of answers and hints.</p></div></li>
+          <li><div><h3>Flows and scenario logic</h3><p>I used AI as a research partner: exploring flows with it and stress-testing the logic of scenarios.</p><p class="why">Why: to go through options faster and find the shortest path from a request to an application.</p></div></li>
+          <li><div><h3>A 3D icon for Services</h3><p>I wrote the prompt with my own Claude skill that keeps MyCar’s signature 3D style, and generated the icon in Gemini.</p><p class="why">Why: so the new icon matches the style of the other service icons.</p></div><img src="assets/cases/01-ai-search/ai-icon.png" alt="AI search 3D icon"></li>
         </ul>
-        <p class="quote">Моя зона — управление процессом: я давала AI контекст продукта и ограничений, направляла его и отбирала решения, которые подходят пользователю и бизнесу.</p>
+        <p class="quote">My part was running the process: I gave the AI context about the product and its constraints, steered it, and picked the solutions that work for both users and the business.</p>
       </div>
     </section>
 
     <section class="block" id="outcome">
-      <h2>Итог</h2>
+      <h2>Outcome</h2>
       <div>
-        <p class="prose-lead">AI-чат показал высокую вовлечённость, поэтому вход в него вынесли в главный навбар приложения.</p>
+        <p class="prose-lead">The AI chat showed high engagement, so its entry point moved into the app’s main nav bar.</p>
       </div>
     </section>
 
     <a class="next-case" href="case-configurator.html">
-      <div><small>Следующий кейс</small><strong>Конфигуратор нового авто</strong></div>
+      <div><small>Next case</small><strong>New car configurator</strong></div>
       <span class="arrow">→</span>
     </a>
   </main>
 </div>
 
-<script src="js/main.js?v=20261221a"></script>
+<script src="js/main.js?v=20261221b"></script>
 </body>
 </html>

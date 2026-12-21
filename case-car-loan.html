@@ -1,311 +1,314 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fafaf9">
-  <title>Кредитная анкета MyCar — кейс Камилы Юсуповой</title>
-  <meta name="description" content="Пересобрала кредитную анкету: выписку из банка прикрепляют 66% вместо 42%, до конца анкеты доходят 89% вместо 83% (A/B-тест).">
+  <title>MyCar loan application — case study by Kamila Yussupova</title>
+  <meta name="description" content="I rebuilt MyCar's car loan application: bank statement uploads rose from 42% to 66%, and completion from 83% to 89% (A/B test).">
+  <link rel="alternate" hreflang="en" href="https://kamilliene.github.io/case-car-loan.html">
+  <link rel="alternate" hreflang="ru" href="https://kamilliene.github.io/ru/case-car-loan.html">
+  <link rel="alternate" hreflang="x-default" href="https://kamilliene.github.io/case-car-loan.html">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant:ital,wght@0,500;0,600;1,500&family=Onest:wght@400;500;600&family=Pixelify+Sans:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/style.css?v=20261221a">
+  <link rel="stylesheet" href="css/style.css?v=20261221b">
 </head>
 <body>
 
 <header class="site-header">
   <div class="wrap">
     <a class="logo" href="index.html">Kamila</a>
-    <nav class="nav-pill" aria-label="Основная навигация">
-      <a href="index.html">Главная</a>
-      <a href="index.html#work" class="active">Работы</a>
-      <a href="index.html#skills">Навыки</a>
-      <a href="about.html">Обо мне</a>
-      <a href="assets/cv-ru.pdf" target="_blank" rel="noopener">Резюме</a>
+    <nav class="nav-pill" aria-label="Main navigation">
+      <a href="index.html">Home</a>
+      <a href="index.html#work" class="active">Work</a>
+      <a href="index.html#skills">Skills</a>
+      <a href="about.html">About</a>
+      <a href="assets/cv-en.pdf" target="_blank" rel="noopener">CV</a>
     </nav>
-    <a class="btn header-cta" href="https://t.me/kamilliene" target="_blank" rel="noopener"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.8c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.7.4.9 1 .9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.7-1.3ZM9.1 14l9-5.7c.4-.3.8-.1.5.2l-7.5 6.8-.3 3.2L9.1 14Z"/></svg>Связаться в Telegram</a>
+    <div class="head-end"><div class="lang" role="group" aria-label="Language"><a href="case-car-loan.html" aria-current="page">EN</a><a href="ru/case-car-loan.html" hreflang="ru" lang="ru">RU</a></div><a class="btn header-cta" href="https://t.me/kamilliene" target="_blank" rel="noopener"><svg class="tg" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.4 3.6 2.9 10.8c-1.3.5-1.2 1.3-.2 1.6l4.7 1.5 1.8 5.6c.2.7.4.9 1 .9.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8l3.1-14.7c.3-1.3-.5-1.9-1.7-1.3ZM9.1 14l9-5.7c.4-.3.8-.1.5.2l-7.5 6.8-.3 3.2L9.1 14Z"/></svg>Message me on Telegram</a></div>
   </div>
 </header>
 
 <div class="wrap case-layout">
   <aside class="case-aside">
-    <a class="back" href="index.html#work">← Все работы</a>
-    <div class="len-toggle" role="group" aria-label="Длина кейса">
-      <button data-len="full" aria-pressed="true">Подробно</button>
-      <button data-len="tldr" aria-pressed="false">30 сек</button>
+    <a class="back" href="index.html#work">← All work</a>
+    <div class="len-toggle" role="group" aria-label="Case length">
+      <button data-len="full" aria-pressed="true">Full</button>
+      <button data-len="tldr" aria-pressed="false">30 sec</button>
     </div>
     <ol class="toc">
-      <li><a href="#overview" class="active">Обзор</a></li>
-      <li><a href="#impact">Результат</a></li>
-      <li class="full-only"><a href="#context">Контекст и роль</a></li>
-      <li class="full-only"><a href="#problem">Проблема</a></li>
-      <li class="full-only"><a href="#task">Задача</a></li>
-      <li class="full-only"><a href="#iter1">Итерация 1</a></li>
-      <li class="full-only"><a href="#iter2">Итерация 2</a></li>
-      <li class="full-only"><a href="#decisions">Ключевые решения</a></li>
-      <li><a href="#outcome">Итог</a></li>
-      <li class="full-only"><a href="#next">Что не сработало</a></li>
+      <li><a href="#overview" class="active">Overview</a></li>
+      <li><a href="#impact">Impact</a></li>
+      <li class="full-only"><a href="#context">Context and role</a></li>
+      <li class="full-only"><a href="#problem">Problem</a></li>
+      <li class="full-only"><a href="#task">Goal</a></li>
+      <li class="full-only"><a href="#iter1">Iteration 1</a></li>
+      <li class="full-only"><a href="#iter2">Iteration 2</a></li>
+      <li class="full-only"><a href="#decisions">Key decisions</a></li>
+      <li><a href="#outcome">Outcome</a></li>
+      <li class="full-only"><a href="#next">What didn’t work</a></li>
     </ol>
   </aside>
 
   <main class="case-main">
     <section id="overview">
-      <p class="case-eyebrow">MyCar · Кредитная анкета</p>
-      <h1 class="case-title long">Пересобрала кредитную анкету: выписку из банка прикрепляют 66% вместо 42%, до конца анкеты доходят 89% вместо 83%</h1>
-      <p class="case-intro">Многие начинали заполнять кредитную анкету и не доходили до конца, а главное — не прикрепляли выписку из банка и не получали одобрения. Я нашла, где люди теряются, и пересобрала анкету: <mark>выписку прикрепляют 66% вместо 42%, до конца анкеты доходят 89% вместо 83%</mark>.</p>
+      <p class="case-eyebrow">MyCar · Loan application</p>
+      <h1 class="case-title long">Rebuilt the car loan application: statement uploads up from 42% to 66%, completion up from 83% to 89%</h1>
+      <p class="case-intro">Many people started the car loan application and never finished it. Worse, they skipped the bank statement upload, so the banks didn’t approve them. I found where people got lost and rebuilt the flow: <mark>66% now attach a statement instead of 42%, and 89% complete the application instead of 83%</mark>.</p>
 
       <dl class="meta-row">
-        <div><dt>Роль</dt><dd>Продуктовый дизайнер</dd></div>
-        <div><dt>Годы</dt><dd>2024–2026</dd></div>
-        <div><dt>Скоуп</dt><dd>Анализ ресёрча, гипотезы, коридорки, UX-тексты, UI, хенд-офф, A/B-тест</dd></div>
+        <div><dt>Role</dt><dd>Product designer</dd></div>
+        <div><dt>Years</dt><dd>2024–2026</dd></div>
+        <div><dt>Scope</dt><dd>Research synthesis, hypotheses, hallway tests, UX writing, UI, handoff, A/B test</dd></div>
       </dl>
-      <div class="read-chips"><span class="chip">7 мин чтения</span><span class="chip">MyCar</span></div>
+      <div class="read-chips"><span class="chip">7 min read</span><span class="chip">MyCar</span></div>
 
       <div class="ba">
-        <figure><img src="assets/cases/04-car-loan/before-old-ui.png" alt="Старая анкета: шаг «Семейное положение»"><figcaption><span>До</span>Старый UI, 7 шагов</figcaption></figure>
+        <figure><img src="assets/cases/04-car-loan/before-old-ui.png" alt="Old application: the “Marital status” step"><figcaption><span>Before</span>Old UI, 7 steps</figcaption></figure>
         <span class="ba-arrow" aria-hidden="true">→</span>
-        <figure><img src="assets/cases/04-car-loan/cr-step1.jpg" alt="Новая анкета: шаг 1 из 3, личные данные"><figcaption><span class="on">После</span>Новый UI, 3 шага</figcaption></figure>
+        <figure><img src="assets/cases/04-car-loan/cr-step1.jpg" alt="New application: step 1 of 3, personal details"><figcaption><span class="on">After</span>New UI, 3 steps</figcaption></figure>
       </div>
     </section>
 
     <section class="block" id="impact">
-      <h2>Результат</h2>
+      <h2>Impact</h2>
       <div class="impact">
-        <div><b><em>42%</em> → 66%</b><span>прикрепляют выписку после инструкций к выпискам</span></div>
-        <div><b>83% → <em>89%</em></b><span>доходят до конца анкеты, A/B-тест, p&#8209;value 0,0025</span></div>
-        <div><b>66% → <em>71%</em></b><span>отправляют анкету после редизайна в 3 шага</span></div>
-        <div><b>8,9 → 7,6 мин</b><span>медианное время заполнения после редизайна</span></div>
+        <div><b><em>42%</em> → 66%</b><span>attach a bank statement after the new upload guides</span></div>
+        <div><b>83% → <em>89%</em></b><span>complete the application, A/B test, p&#8209;value 0.0025</span></div>
+        <div><b>66% → <em>71%</em></b><span>submit the application after the 3-step redesign</span></div>
+        <div><b>8.9 → 7.6 min</b><span>median completion time after the redesign</span></div>
       </div>
     </section>
 
     <section class="block tldr-box">
-      <h2>Коротко</h2>
+      <h2>TL;DR</h2>
       <dl class="brief">
-        <div><dt>Проблема</dt><dd>Пользователи не доходили до конца кредитной анкеты. Многие не прикрепляли выписку из банка и поэтому не получали одобрения.</dd></div>
-        <div><dt>Цель</dt><dd>Больше людей, которые получили одобрение по кредиту и прошли анкету до конца.</dd></div>
-        <div><dt>Решение</dt><dd>Инструкции к выпискам для трёх популярных банков, новый калькулятор и переработанные шаги анкеты. Потом сокращённая анкета в 3 шага.</dd></div>
-        <div><dt>Результат</dt><dd>Выписку прикрепляют ~66% вместо ~42%. До конца анкеты доходят 89% вместо 83% (A/B-тест, p&#8209;value 0,0025).</dd></div>
+        <div><dt>Problem</dt><dd>Users didn’t finish the loan application. Many skipped the bank statement and therefore weren’t approved.</dd></div>
+        <div><dt>Goal</dt><dd>More people who complete the application and get a loan approval.</dd></div>
+        <div><dt>Solution</dt><dd>Statement upload guides for the three most popular banks, a new loan calculator and reworked steps. Then a shorter 3-step application.</dd></div>
+        <div><dt>Impact</dt><dd>Statement uploads rose from ~42% to ~66%. Completion rose from 83% to 89% (A/B test, p&#8209;value 0.0025).</dd></div>
       </dl>
     </section>
 
     <section class="block full-only" id="context">
-      <h2>Контекст и роль</h2>
+      <h2>Context and role</h2>
       <div>
-        <p class="prose-lead">Через MyCar заявку на автокредит можно отправить сразу в несколько банков.</p>
-        <p>У банков подача заявки занимает пару минут. Мы не банк: чтобы отправить заявку сразу в несколько банков, нам нужно много данных. Одно из главных — выписка по счёту: по ней банк видит доход человека.</p>
+        <p class="prose-lead">MyCar, a car marketplace in Kazakhstan, lets you send one car loan application to several banks at once.</p>
+        <p>Applying directly at a bank takes a couple of minutes. We aren’t a bank: to send an application to several banks at once, we need a lot of data. One of the most important pieces is the bank statement, because that’s how banks see a person’s income.</p>
         <ol class="steps" style="margin-top:28px">
-          <li><div><h3>Разобрала исследование</h3><p>UX-исследователь изучала весь путь покупки авто в маркетплейсе. Я разобрала результаты, нашла, где пользователи теряются на кредитной анкете, и сформулировала гипотезы.</p></div></li>
-          <li><div><h3>Сама инициировала изменения анкеты</h3><p>Исследование было про весь путь покупки, а мне нужно было разобраться именно с анкетой. Поэтому я сама быстро провела коридорное тестирование.</p></div></li>
-          <li><div><h3>Предложила решение</h3><p>Обсудила его с продактом и представила команде. Решение взяли в работу без изменений.</p></div></li>
-          <li><div><h3>Подготовила груминг</h3><p>Собрала для команды презентацию: что сломано, какие гипотезы и что меняем.</p></div></li>
-          <li><div><h3>Передала в разработку</h3><p>Провела хенд-офф с разработчиками.</p></div></li>
-          <li><div><h3>Проверили результат</h3><p>Изменения анкеты проверили A/B-тестом вместе с аналитиком.</p></div></li>
+          <li><div><h3>Synthesized the research</h3><p>A UX researcher studied the whole car-buying journey on the marketplace. I went through the findings, pinpointed where users got lost in the loan application and framed hypotheses.</p></div></li>
+          <li><div><h3>Initiated the application changes myself</h3><p>The research covered the entire purchase journey, but I needed answers about the application specifically. So I ran a quick hallway test on my own.</p></div></li>
+          <li><div><h3>Proposed a solution</h3><p>I aligned it with the product manager and presented it to the team. It was taken into work unchanged.</p></div></li>
+          <li><div><h3>Prepared the grooming</h3><p>I put together a deck for the team: what’s broken, our hypotheses and what we’re changing.</p></div></li>
+          <li><div><h3>Handed off to development</h3><p>I ran the handoff with the engineers.</p></div></li>
+          <li><div><h3>Validated the result</h3><p>We tested the application changes in an A/B test together with an analyst.</p></div></li>
         </ol>
-        <p class="team"><b>Команда:</b> UX-исследователь, продуктовый дизайнер (я), разработчики, продакт-менеджер. На A/B-тест подключился аналитик.</p>
+        <p class="team"><b>Team:</b> UX researcher, product designer (me), engineers, product manager. An analyst joined for the A/B test.</p>
       </div>
     </section>
 
     <section class="block full-only" id="problem">
-      <h2>Проблема</h2>
+      <h2>Problem</h2>
       <div>
-        <p class="prose-lead">Выписку прикрепляли только ~42% тех, кто нажал «Загрузить выписку».</p>
-        <p>Всё началось с исследования флоу покупки авто онлайн: многие пользователи начинают заполнять кредитную анкету и не доходят до конца. Главная проблема была в выписке из банка — без неё люди не получали одобрения от банков.</p>
-        <p>Почему не прикрепляли: в анкете был пример выписки только из Kaspi. Казалось, что нужна выписка именно оттуда. На груминге бэкендеры сказали, что подходит выписка из любого банка, а Kaspi — просто самый популярный.</p>
-        <a class="wide-scroll" href="assets/cases/04-car-loan/cr-old.jpg" target="_blank" rel="noopener" aria-label="Открыть старый флоу анкеты целиком"><img src="assets/cases/04-car-loan/cr-old.jpg" alt="Старый флоу кредитной анкеты целиком" loading="lazy"></a>
-        <p class="wide-cap">Старый флоу анкеты целиком. Прокрутите вбок или нажмите, чтобы открыть.</p>
+        <p class="prose-lead">Only ~42% of people who tapped “Upload statement” actually attached one.</p>
+        <p>It started with research into the online car-buying flow: many users began the loan application and never finished. The core issue was the bank statement. Without it, banks didn’t approve people.</p>
+        <p>Why people didn’t attach it: the application only showed a sample statement from Kaspi, so it looked like a Kaspi statement was required. During grooming, the backend engineers told us any bank’s statement works; Kaspi is simply the most popular bank.</p>
+        <a class="wide-scroll" href="assets/cases/04-car-loan/cr-old.jpg" target="_blank" rel="noopener" aria-label="Open the full old application flow"><img src="assets/cases/04-car-loan/cr-old.jpg" alt="The full old loan application flow" loading="lazy"></a>
+        <p class="wide-cap">The full old application flow. Scroll sideways or tap to open.</p>
       </div>
     </section>
 
     <section class="block full-only" id="task">
-      <h2>Задача</h2>
+      <h2>Goal</h2>
       <div>
         <ul class="facts" style="margin-top:0">
-          <li>Больше людей, которые получили одобрение по кредиту.</li>
-          <li>Больше людей, которые проходят анкету до конца.</li>
+          <li>More people who get a loan approval.</li>
+          <li>More people who complete the application.</li>
         </ul>
-        <p style="margin-top:20px"><b>Ограничение:</b> банкам нужны данные для решения, поэтому поля нельзя было просто убрать.</p>
-        <p>Для каждой боли я описала метрики и план эксперимента, собрала всё в один скоуп изменений и показала команде на груминге. Работа шла в две итерации.</p>
+        <p style="margin-top:20px"><b>Constraint:</b> banks need the data to make a decision, so we couldn’t just remove fields.</p>
+        <p>For each pain point I defined metrics and an experiment plan, combined everything into one scope of changes and presented it at grooming. The work ran in two iterations.</p>
       </div>
     </section>
 
     <section class="block full-only" id="iter1">
-      <h2>Итерация 1</h2>
+      <h2>Iteration 1</h2>
       <div>
-        <div class="iter"><b>01</b><span>2024–2025 · старая дизайн-система</span></div>
-        <p class="prose-lead">Выписка, калькулятор и сама анкета.</p>
-        <p>UI оставался на старой дизайн-системе, поэтому визуально изменения небольшие. Основная работа была в содержании и логике анкеты.</p>
+        <div class="iter"><b>01</b><span>2024–2025 · old design system</span></div>
+        <p class="prose-lead">The statement, the calculator and the application itself.</p>
+        <p>The UI stayed on the old design system, so the visual changes are small. The real work was in the application’s content and logic.</p>
 
-        <h3 class="sub-h">Главное: инструкции к выпискам</h3>
+        <h3 class="sub-h">The big one: statement upload guides</h3>
         <dl class="hyp">
-          <div><dt>Гипотеза</dt><dd>Если обновить информацию о том, как загрузить выписку из банка, количество одобрений в BCC и Halyk вырастет.</dd></div>
-          <div><dt>Метрика</dt><dd>Количество одобрений кредита.</dd></div>
-          <div><dt>Эксперимент</dt><dd>Дополнительная информация про выписки из разных банков.</dd></div>
+          <div><dt>Hypothesis</dt><dd>If we update the guidance on how to upload a bank statement, approvals from BCC and Halyk will grow.</dd></div>
+          <div><dt>Metric</dt><dd>Number of loan approvals.</dd></div>
+          <div><dt>Experiment</dt><dd>Additional guidance on statements from different banks.</dd></div>
         </dl>
-        <p style="margin-top:20px">Инструкции для всех банков делать долго, поэтому я предложила добавить ещё два популярных банка: Halyk и BCC. И на шаге «Доходы» объяснила, зачем прикреплять выписку: «это повышает ваши шансы на одобрение кредитования».</p>
+        <p style="margin-top:20px">Writing guides for every bank would take too long, so I proposed adding two more popular banks: Halyk and BCC. On the “Income” step I also explained why the statement matters: “it improves your chances of loan approval.”</p>
         <div class="phones" style="--n:3">
-          <figure><img class="noframe" src="assets/cases/04-car-loan/hyp1-statements.png" alt="Шаг «Доходы»: блок «Как прикрепить выписку?» с инструкциями для Halyk, Kaspi и BCC" loading="lazy"><figcaption><b>Шаг «Доходы»</b>Инструкции для Halyk, Kaspi и BCC</figcaption></figure>
+          <figure><img class="noframe" src="assets/cases/04-car-loan/hyp1-statements.png" alt="“Income” step: a “How to attach a statement?” block with guides for Halyk, Kaspi and BCC" loading="lazy"><figcaption><b>“Income” step</b>Guides for Halyk, Kaspi and BCC</figcaption></figure>
         </div>
-        <p class="verdict">После запуска в августе 2025 выписку прикрепляют ~66% вместо ~42%</p>
-        <p class="note">Это сравнение до и после релиза, а не A/B-тест.</p>
+        <p class="verdict">After the August 2025 launch, ~66% attach a statement instead of ~42%</p>
+        <p class="note">This is a before/after comparison, not an A/B test.</p>
 
-        <h3 class="sub-h">Калькулятор</h3>
+        <h3 class="sub-h">Calculator</h3>
         <ul class="facts" style="margin-top:0">
-          <li><span><b>Прозрачная сниженная ставка.</b> Объяснили, от чего зависит ставка, и показали её в калькуляторе.</span></li>
-          <li><span><b>Новый калькулятор.</b> Добавили тип ставки (стандартная или сниженная) и схему погашения (аннуитет или равными долями).</span></li>
+          <li><span><b>A transparent reduced rate.</b> We explained what the rate depends on and showed it in the calculator.</span></li>
+          <li><span><b>A new calculator.</b> We added the rate type (standard or reduced) and the repayment schedule (annuity or equal principal payments).</span></li>
         </ul>
         <dl class="hyp">
-          <div><dt>Гипотеза</dt><dd>Если показать подробные условия кредита (ставку, переплату, платёж, комиссии), конверсия вырастет: сейчас люди видят только калькулятор и не идут дальше, опасаясь, что кредит окажется слишком дорогим.</dd></div>
-          <div><dt>Метрика</dt><dd>Доля тех, кто увидел калькулятор и отправил анкету.</dd></div>
-          <div><dt>Эксперимент</dt><dd>A/B-тест 50/50, 6 октября – 2 ноября 2025, около 44 тыс. человек в каждой группе: калькулятор с суммой переплаты против калькулятора без неё.</dd></div>
+          <div><dt>Hypothesis</dt><dd>If we show detailed loan terms (rate, total interest, monthly payment, fees), conversion will grow. Right now people only see the calculator and don’t go further, worried the loan will be too expensive.</dd></div>
+          <div><dt>Metric</dt><dd>Share of people who saw the calculator and submitted the application.</dd></div>
+          <div><dt>Experiment</dt><dd>50/50 A/B test, October 6 – November 2, 2025, about 44K people per group: a calculator showing total interest vs. one without it.</dd></div>
         </dl>
         <div class="table-wrap">
           <table class="data">
-            <thead><tr><th>Калькулятор</th><th>Увидели</th><th>Отправили анкету</th><th>Конверсия</th></tr></thead>
+            <thead><tr><th>Calculator</th><th>Saw it</th><th>Submitted</th><th>Conversion</th></tr></thead>
             <tbody>
-              <tr><td>С переплатой</td><td>44 135</td><td>1 278</td><td><b>2,90%</b></td></tr>
-              <tr><td>Без переплаты</td><td>44 167</td><td>1 205</td><td><b>2,73%</b></td></tr>
+              <tr><td>With total interest</td><td>44,135</td><td>1,278</td><td><b>2.90%</b></td></tr>
+              <tr><td>Without total interest</td><td>44,167</td><td>1,205</td><td><b>2.73%</b></td></tr>
             </tbody>
           </table>
         </div>
-        <p class="verdict no">Гипотеза не подтвердилась: разница небольшая, оставили калькулятор без переплаты</p>
+        <p class="verdict no">Hypothesis not confirmed: the difference was small, so we kept the calculator without total interest</p>
         <div class="swap">
-          <div class="swap-tabs" role="group" aria-label="Вариант калькулятора">
-            <button aria-pressed="true">С переплатой</button>
-            <button aria-pressed="false">Без переплаты</button>
+          <div class="swap-tabs" role="group" aria-label="Calculator variant">
+            <button aria-pressed="true">With interest</button>
+            <button aria-pressed="false">Without interest</button>
           </div>
           <div class="swap-stage dark">
-            <img src="assets/cases/04-car-loan/calc-with.png" alt="Калькулятор с суммой переплаты" loading="lazy">
-            <img src="assets/cases/04-car-loan/calc-without.png" alt="Калькулятор без суммы переплаты — его оставили" loading="lazy" data-off>
+            <img src="assets/cases/04-car-loan/calc-with.png" alt="Calculator showing total interest" loading="lazy">
+            <img src="assets/cases/04-car-loan/calc-without.png" alt="Calculator without total interest, the version we kept" loading="lazy" data-off>
           </div>
         </div>
 
-        <h3 class="sub-h">Сама анкета</h3>
+        <h3 class="sub-h">The application itself</h3>
         <ul class="facts" style="margin-top:0">
-          <li><span><b>Самозанятые.</b> Часть полей скрывается и заполняется автоматически.</span></li>
-          <li><span><b>Повторная заявка.</b> Если все банки отказали, предлагаем скорректировать сумму или срок и отправить заявку снова.</span></li>
-          <li><span><b>Заголовки и подсказки.</b> Прошлась по экранам и убрала то, на чём можно споткнуться: добавила заголовки, а где нужно — подсказки.</span></li>
+          <li><span><b>Self-employed users.</b> Some fields are hidden and filled in automatically.</span></li>
+          <li><span><b>Reapplying.</b> If every bank declines, we suggest adjusting the amount or term and sending the application again.</span></li>
+          <li><span><b>Headings and hints.</b> I went through every screen and removed whatever people could trip over: added headings and, where needed, hints.</span></li>
         </ul>
-        <p style="margin-top:20px">Пример — шаг «Семейное положение»:</p>
+        <p style="margin-top:20px">Example: the “Marital status” step.</p>
         <ul class="facts" style="margin-top:0">
-          <li><span><b>Заголовки-вопросы.</b> Над «Холост / Женат» появилось «Выберите семейное положение».</span></li>
-          <li><span><b>Понятные подписи.</b> «Семейная составляющая» стала «Укажите количество детей».</span></li>
-          <li><span><b>Таймер.</b> Секундомер заменили часами, таймер показывает часы: 01:37 → 01:31:37. Понятно, что времени — часы, а не секунды.</span></li>
-          <li><span><b>Прогресс.</b> Шкала шагов переехала наверх, под заголовок анкеты, а строка «Шаг 4 из 7» ушла.</span></li>
+          <li><span><b>Question headings.</b> “Single / Married” now sits under “Select your marital status.”</span></li>
+          <li><span><b>Clear labels.</b> The vague “Family component” became “Enter the number of children.”</span></li>
+          <li><span><b>Timer.</b> We replaced the stopwatch icon with a clock and the timer now shows hours: 01:37 → 01:31:37. It’s clear you have hours, not seconds.</span></li>
+          <li><span><b>Progress.</b> The step bar moved to the top, under the application title, and the “Step 4 of 7” line was removed.</span></li>
         </ul>
         <div class="swap">
-          <div class="swap-tabs" role="group" aria-label="Шаг «Семейное положение»">
-            <button aria-pressed="true">Было</button>
-            <button aria-pressed="false">Стало</button>
+          <div class="swap-tabs" role="group" aria-label="“Marital status” step">
+            <button aria-pressed="true">Before</button>
+            <button aria-pressed="false">After</button>
           </div>
           <div class="swap-stage">
-            <img src="assets/cases/04-car-loan/form-family-before.png" alt="Было: шаг «Семейное положение»" loading="lazy">
-            <img src="assets/cases/04-car-loan/form-family-after.png" alt="Стало: шаг «Семейное положение»" loading="lazy" data-off>
+            <img src="assets/cases/04-car-loan/form-family-before.png" alt="Before: the “Marital status” step" loading="lazy">
+            <img src="assets/cases/04-car-loan/form-family-after.png" alt="After: the “Marital status” step" loading="lazy" data-off>
           </div>
         </div>
 
-        <figure class="shot"><img src="assets/cases/04-car-loan/cr-slide-45.jpg" alt="Прозрачная логика сниженной ставки и новый калькулятор" loading="lazy"><figcaption><b>Груминг</b>Прозрачная логика сниженной ставки и новый калькулятор.</figcaption></figure>
-        <figure class="shot"><img src="assets/cases/04-car-loan/cr-slide-46.jpg" alt="Упрощённая анкета и повторная заявка на кредит" loading="lazy"><figcaption><b>Груминг</b>Упрощённая анкета и повторная заявка.</figcaption></figure>
+        <figure class="shot"><img src="assets/cases/04-car-loan/cr-slide-45.jpg" alt="Transparent reduced-rate logic and the new calculator" loading="lazy"><figcaption><b>Grooming</b>Transparent reduced-rate logic and the new calculator.</figcaption></figure>
+        <figure class="shot"><img src="assets/cases/04-car-loan/cr-slide-46.jpg" alt="Simplified application and loan reapplication" loading="lazy"><figcaption><b>Grooming</b>Simplified application and reapplication.</figcaption></figure>
 
-        <h3 class="sub-h">A/B-тест анкеты</h3>
+        <h3 class="sub-h">Application A/B test</h3>
         <div class="table-wrap">
           <table class="data">
-            <thead><tr><th>Группа</th><th>Клиентов</th><th>Дошли до конца</th><th>Конверсия</th></tr></thead>
+            <thead><tr><th>Group</th><th>Users</th><th>Completed</th><th>Conversion</th></tr></thead>
             <tbody>
-              <tr><td>Тест</td><td>605</td><td>537</td><td><b class="up">89%</b></td></tr>
-              <tr><td>Контроль</td><td>940</td><td>782</td><td><b>83%</b></td></tr>
+              <tr><td>Test</td><td>605</td><td>537</td><td><b class="up">89%</b></td></tr>
+              <tr><td>Control</td><td>940</td><td>782</td><td><b>83%</b></td></tr>
             </tbody>
           </table>
         </div>
-        <p>p&#8209;value 0,0025: результат статистически значим. Конверсию считали внутри самой анкеты, от первого шага до отправки.</p>
-        <p class="quote">Проблемы из ресёрча не теоретические — они реально влияют на поведение. Дизайн-система осталась прежней: эффект дали содержание, логика и тексты анкеты.</p>
+        <p>p&#8209;value 0.0025: the result is statistically significant. Conversion was measured within the application itself, from the first step to submission.</p>
+        <p class="quote">The problems from the research weren’t theoretical: they really shaped behavior. The design system didn’t change. The lift came from the application’s content, logic and copy.</p>
       </div>
     </section>
 
     <section class="block full-only" id="iter2">
-      <h2>Итерация 2</h2>
+      <h2>Iteration 2</h2>
       <div>
-        <div class="iter"><b>02</b><span>2026 · новый UI</span></div>
-        <p class="prose-lead">Собрала сокращённую анкету в 3 понятных шага.</p>
-        <p>Анкету показываем мы, а отправкой заявок в банки занимается партнёрская компания. По итогам своего исследования они сообщили, что часть полей можно убрать, и анкета сократилась с 21 до 15 полей. Полей всё равно много, поэтому моя задача была скомпоновать их так, чтобы анкету было легко пройти. Я сгруппировала поля по смыслу, и каждая группа стала шагом:</p>
+        <div class="iter"><b>02</b><span>2026 · new UI</span></div>
+        <p class="prose-lead">I built a shorter application in 3 clear steps.</p>
+        <p>We show the application, while a partner company sends it to the banks. Based on their own research, they told us some fields could go, and the application shrank from 21 to 15 fields. That’s still a lot, so my job was to arrange them so the application felt easy to get through. I grouped the fields by meaning, and each group became a step:</p>
         <ol class="steps" style="margin-top:20px">
-          <li><div><h3>Личные данные</h3><p>ФИО, количество детей, удостоверение личности.</p></div></li>
-          <li><div><h3>Доходы</h3><p>Доходы, выписка из банка и связанные с ними поля.</p></div></li>
-          <li><div><h3>Контактное лицо</h3></div></li>
+          <li><div><h3>Personal details</h3><p>Full name, number of children, ID card.</p></div></li>
+          <li><div><h3>Income</h3><p>Income, bank statement and related fields.</p></div></li>
+          <li><div><h3>Contact person</h3></div></li>
         </ol>
 
-        <h3 class="sub-h">Онбординг перед анкетой</h3>
-        <p>Раньше сразу после «Купить» человек попадал на подтверждение через МВД с отправкой СМС, и без контекста это выглядело странно. Я добавила онбординг: видно, в какие банки уйдёт заявка (предложения от 11 банков за 5 минут), и коротко объяснено, как всё работает — одна анкета сразу во все банки, договор полностью онлайн, нужны только ИИН и выписка. Подтверждение через МВД теперь идёт после онбординга.</p>
+        <h3 class="sub-h">Onboarding before the application</h3>
+        <p>Previously, right after tapping “Buy,” people landed on an identity check through the Ministry of Internal Affairs (MVD) with an SMS code, which felt odd without context. I added onboarding: it shows which banks the application goes to (offers from 11 banks in 5 minutes) and briefly explains how it works: one application to all banks at once, a fully online contract, and all you need is your IIN (national ID number) and a statement. The MVD check now comes after onboarding.</p>
         <div class="phones">
-          <figure><img src="assets/cases/04-car-loan/cr-start.jpg" alt="Онбординг «Автокредит онлайн»" loading="lazy"><figcaption><b>Онбординг</b>Автокредит онлайн</figcaption></figure>
-          <figure><img src="assets/cases/04-car-loan/cr-step1.jpg" alt="Шаг 1: личные данные" loading="lazy"><figcaption><b>Шаг 1</b>Личные данные</figcaption></figure>
-          <figure><img src="assets/cases/04-car-loan/cr-income.jpg" alt="Шаг 2: доходы" loading="lazy"><figcaption><b>Шаг 2</b>Доходы</figcaption></figure>
-          <figure><img src="assets/cases/04-car-loan/cr-step3.jpg" alt="Шаг 3: контактное лицо" loading="lazy"><figcaption><b>Шаг 3</b>Контактное лицо</figcaption></figure>
+          <figure><img src="assets/cases/04-car-loan/cr-start.jpg" alt="“Car loan online” onboarding" loading="lazy"><figcaption><b>Onboarding</b>Car loan online</figcaption></figure>
+          <figure><img src="assets/cases/04-car-loan/cr-step1.jpg" alt="Step 1: personal details" loading="lazy"><figcaption><b>Step 1</b>Personal details</figcaption></figure>
+          <figure><img src="assets/cases/04-car-loan/cr-income.jpg" alt="Step 2: income" loading="lazy"><figcaption><b>Step 2</b>Income</figcaption></figure>
+          <figure><img src="assets/cases/04-car-loan/cr-step3.jpg" alt="Step 3: contact person" loading="lazy"><figcaption><b>Step 3</b>Contact person</figcaption></figure>
         </div>
 
-        <h3 class="sub-h">Снова выписка</h3>
-        <p>Перед редизайном я провела коридорку на старой версии. Оказалось, многие не понимают, за какой срок загружать выписку: инструкцию почти не читают, а кто открывает, всё равно путается. Поэтому прямо в месте загрузки я написала, что нужна выписка за 6 месяцев.</p>
-        <p>Ещё одна находка: количество детей почти никто не вводит кнопками «плюс» и «минус», все печатают число. Я заменила компонент на каунтер с более заметным «плюсом».</p>
+        <h3 class="sub-h">The statement, again</h3>
+        <p>Before the redesign I ran a hallway test on the old version. Many people didn’t understand what period the statement should cover: almost nobody reads the guide, and those who open it still get confused. So I put “6-month statement” right where you upload it.</p>
+        <p>Another finding: almost nobody uses the plus and minus buttons to enter the number of children. Everyone types the number. I replaced the component with a counter that has a more visible plus.</p>
         <div class="phones" style="--n:3">
-          <figure><img src="assets/cases/04-car-loan/iter2-statement-6m.png" alt="Шаг «Доходы»: кнопка «Выписка за 6 месяцев» и список банков с инструкциями" loading="lazy"><figcaption><b>Шаг «Доходы»</b>«Выписка за 6 месяцев» прямо на кнопке</figcaption></figure>
+          <figure><img src="assets/cases/04-car-loan/iter2-statement-6m.png" alt="“Income” step: a “6-month statement” button and a list of banks with guides" loading="lazy"><figcaption><b>“Income” step</b>“6-month statement” right on the button</figcaption></figure>
         </div>
 
-        <h3 class="sub-h">Результат итерации 2</h3>
-        <p>Сравнили саму анкету, от подтверждения через МВД до отправки, за полтора месяца до релиза и полтора месяца после. Шаг МВД в обоих периодах уже был.</p>
+        <h3 class="sub-h">Iteration 2 results</h3>
+        <p>We compared the application itself, from the MVD check to submission, for six weeks before the release and six weeks after. The MVD step existed in both periods.</p>
         <div class="table-wrap">
           <table class="data">
-            <thead><tr><th></th><th>До: 20.09–04.11.2026</th><th>После: 05.11–18.12.2026</th></tr></thead>
+            <thead><tr><th></th><th>Before: Sep 20 – Nov 4, 2026</th><th>After: Nov 5 – Dec 18, 2026</th></tr></thead>
             <tbody>
-              <tr><td>Прошли МВД</td><td>6 050</td><td>4 662</td></tr>
-              <tr><td>Отправили анкету</td><td>3 963 <b>66%</b></td><td>3 304 <b class="up">71%</b></td></tr>
-              <tr><td>Медианное время от МВД до отправки</td><td><b>~8,9 мин</b></td><td><b class="up">~7,6 мин</b></td></tr>
+              <tr><td>Passed the MVD check</td><td>6,050</td><td>4,662</td></tr>
+              <tr><td>Submitted the application</td><td>3,963 <b>66%</b></td><td>3,304 <b class="up">71%</b></td></tr>
+              <tr><td>Median time from MVD check to submission</td><td><b>~8.9 min</b></td><td><b class="up">~7.6 min</b></td></tr>
             </tbody>
           </table>
         </div>
-        <p>Анкету стали заполнять примерно на 15% быстрее, и до конца доходит больше людей.</p>
-        <p class="note">Это сравнение до и после релиза, а не A/B-тест: на результат могли повлиять сезон и другие изменения.</p>
+        <p>People now fill in the application about 15% faster, and more of them finish it.</p>
+        <p class="note">This is a before/after comparison, not an A/B test: seasonality and other changes may have affected the result.</p>
       </div>
     </section>
 
     <section class="block full-only" id="decisions">
-      <h2>Ключевые решения</h2>
+      <h2>Key decisions</h2>
       <ol class="decisions">
-          <li><div><h3>Инструкции для трёх банков, а не для всех</h3><p><b>Почему:</b> Для всех банков делать долго. А пример выписки только из Kaspi создавал ощущение, что нужна выписка именно оттуда.</p></div></li>
-          <li><div><h3>«Выписка за 6 месяцев» прямо на кнопке загрузки</h3><p><b>Почему:</b> Инструкцию почти не читают, а кто открывает, всё равно путается в сроке. Поэтому срок написан прямо там, где загружают файл.</p></div></li>
-          <li><div><h3>Поля не убрали, а сгруппировали в 3 шага</h3><p><b>Почему:</b> Банкам нужны данные для решения, поэтому поля нельзя просто удалить. Группировка по смыслу делает длинную анкету проходимой.</p></div></li>
-          <li><div><h3>Онбординг перед подтверждением через МВД</h3><p><b>Почему:</b> Без контекста СМС с кодом сразу после «Купить» выглядит странно. Онбординг объясняет, куда уйдёт заявка и зачем нужны ИИН и выписка.</p></div></li>
-          <li><div><h3>Оставили калькулятор без переплаты</h3><p><b>Почему:</b> A/B-тест не показал заметной разницы в отправке анкеты, поэтому оставили вариант без переплаты.</p></div></li>
+          <li><div><h3>Guides for three banks, not all of them</h3><p><b>Why:</b> Covering every bank would take too long. And a sample statement from Kaspi alone made it look like only a Kaspi statement would do.</p></div></li>
+          <li><div><h3>“6-month statement” right on the upload button</h3><p><b>Why:</b> Almost nobody reads the guide, and those who do still get the period wrong. So the period is written exactly where you upload the file.</p></div></li>
+          <li><div><h3>Grouped the fields into 3 steps instead of cutting them</h3><p><b>Why:</b> Banks need the data to decide, so fields can’t simply be deleted. Grouping them by meaning makes a long application manageable.</p></div></li>
+          <li><div><h3>Onboarding before the MVD check</h3><p><b>Why:</b> Without context, an SMS code right after “Buy” feels odd. Onboarding explains where the application goes and why the IIN and statement are needed.</p></div></li>
+          <li><div><h3>Kept the calculator without total interest</h3><p><b>Why:</b> The A/B test showed no meaningful difference in submissions, so we kept the version without it.</p></div></li>
       </ol>
     </section>
 
     <section class="block" id="outcome">
-      <h2>Итог</h2>
+      <h2>Outcome</h2>
       <div>
         <ul class="facts" style="margin-top:0">
-          <li><span><b>~42% → ~66%</b> прикрепляют выписку после инструкций к выпискам (до и после релиза, август 2025)</span></li>
-          <li><span><b>83% → 89%</b> доходят до конца анкеты, A/B-тест итерации 1</span></li>
-          <li><span><b>66% → 71%</b> отправляют анкету после редизайна в 3 шага, и заполняют её быстрее: ~8,9 → ~7,6 мин</span></li>
-          <li><span><b>21 → 15</b> полей в анкете</span></li>
+          <li><span><b>~42% → ~66%</b> attach a statement after the upload guides (before/after the August 2025 release)</span></li>
+          <li><span><b>83% → 89%</b> complete the application, iteration 1 A/B test</span></li>
+          <li><span><b>66% → 71%</b> submit the application after the 3-step redesign, and they do it faster: ~8.9 → ~7.6 min</span></li>
+          <li><span><b>21 → 15</b> fields in the application</span></li>
         </ul>
       </div>
     </section>
 
     <section class="block full-only" id="next">
-      <h2>Что не сработало</h2>
+      <h2>What didn’t work</h2>
       <div>
         <ul class="facts" style="margin-top:0">
-          <li><span><b>Новый стоппер с лета 2026 — подтверждение через МВД.</b> Нужно ввести ИИН, отправить СМС с кодом и дождаться ответной СМС. Для многих это выглядит как мошенничество, и они бросают анкету. За последний месяц из тех, кто ввёл ИИН, код подтверждают 83%, а анкету отправляют 63%.</span></li>
-          <li><span><b>Выписка стала необязательной (лето 2026).</b> Люди перестали её прикреплять: доля упала до ~40–45%. Инструкции помогают, только когда шаг обязательный.</span></li>
+          <li><span><b>A new blocker since summer 2026: the MVD identity check.</b> Users enter their IIN, send an SMS code and wait for a reply SMS. To many it looks like a scam, and they abandon the application. Over the last month, 83% of those who entered their IIN confirmed the code, and 63% submitted the application.</span></li>
+          <li><span><b>The statement became optional (summer 2026).</b> People stopped attaching it, and the share dropped to ~40–45%. Guides only help when the step is required.</span></li>
         </ul>
       </div>
     </section>
 
     <a class="next-case" href="case-service-design.html">
-      <div><small>Следующий кейс</small><strong>Сервис-дизайн: колл-центр и онлайн-продажа авто</strong></div>
+      <div><small>Next case</small><strong>Service design: the call center and online car sales</strong></div>
       <span class="arrow">→</span>
     </a>
   </main>
 </div>
 
-<script src="js/main.js?v=20261221a"></script>
+<script src="js/main.js?v=20261221b"></script>
 </body>
 </html>

@@ -2,6 +2,10 @@
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const EN = document.documentElement.lang === "en";
+  const T = EN
+    ? { menu: "Menu", contact: "Contact", toc: "Contents", close: "Close" }
+    : { menu: "Меню", contact: "Контакты", toc: "Содержание", close: "Закрыть" };
 
   /* ---------- header border on scroll ---------- */
   const header = $(".site-header");
@@ -21,7 +25,7 @@
   }
 
   /* ---------- typograph: no hanging short words ---------- */
-  (() => {
+  if (!EN) (() => {
     const short = /(^|[\s\u00A0(«])([А-Яа-яЁёA-Za-z]{1,2}|\d+)\s+(?=\S)/g;
     const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
       acceptNode: (n) => n.parentElement.closest("script,style,canvas,svg,.pixel-word,.nav-pill,.toc") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT,
@@ -70,23 +74,30 @@
   if (headWrap && pill) {
     const burger = document.createElement("button");
     burger.className = "burger";
-    burger.setAttribute("aria-label", "Меню");
+    burger.setAttribute("aria-label", T.menu);
     burger.setAttribute("aria-expanded", "false");
     burger.innerHTML = "<span></span>";
     headWrap.appendChild(burger);
 
     const onHome = !!$("#work") && !!$(".hero");
     const items = $$("a", pill).filter((a) => !/cv-|\.pdf/.test(a.getAttribute("href")));
+    const pdf = $$("a", pill).find((a) => /\.pdf$/.test(a.getAttribute("href")));
+    const base = pdf ? pdf.getAttribute("href").replace(/cv-(en|ru)\.pdf$/, "") : "assets/";
+    const cvs = EN
+      ? [[base + "cv-en.pdf", "CV (EN)"], [base + "cv-ru.pdf", "Резюме (RU)"]]
+      : [[base + "cv-ru.pdf", "Резюме RU"], [base + "cv-en.pdf", "CV EN"]];
+    const contactHref = $("#contact") ? "#contact" : "index.html#contact";
     const menu = document.createElement("div");
     menu.className = "m-menu";
     menu.setAttribute("aria-hidden", "true");
     menu.innerHTML =
       "<nav>" +
       items.map((a) => `<a href="${a.getAttribute("href")}">${a.textContent}<small>→</small></a>`).join("") +
-      `<a href="${onHome ? "#contact" : "#contact"}">Контакты<small>→</small></a>` +
+      `<a href="${contactHref}">${T.contact}<small>→</small></a>` +
       "</nav>" +
-      '<div class="m-cv"><a class="btn" href="assets/cv-ru.pdf" target="_blank" rel="noopener">Резюме RU</a>' +
-      '<a class="btn btn-ghost" href="assets/cv-en.pdf" target="_blank" rel="noopener">CV EN</a></div>';
+      '<div class="m-cv">' +
+      cvs.map(([href, label], i) => `<a class="btn${i ? " btn-ghost" : ""}" href="${href}" target="_blank" rel="noopener">${label}</a>`).join("") +
+      "</div>";
     document.body.appendChild(menu);
 
     const setMenu = (open) => {
@@ -106,11 +117,11 @@
     const fab = document.createElement("button");
     fab.className = "toc-fab";
     fab.type = "button";
-    fab.innerHTML = '<span class="toc-fab-ico" aria-hidden="true"></span>Содержание';
+    fab.innerHTML = '<span class="toc-fab-ico" aria-hidden="true"></span>' + T.toc;
     const sheet = document.createElement("div");
     sheet.className = "toc-sheet";
     sheet.setAttribute("aria-hidden", "true");
-    sheet.innerHTML = '<div class="toc-sheet-panel"><div class="toc-sheet-head"><b>Содержание</b><button type="button" aria-label="Закрыть">×</button></div></div>';
+    sheet.innerHTML = `<div class="toc-sheet-panel"><div class="toc-sheet-head"><b>${T.toc}</b><button type="button" aria-label="${T.close}">×</button></div></div>`;
     const list = tocSrc.cloneNode(true);
     list.className = "toc-sheet-list";
     $(".toc-sheet-panel", sheet).appendChild(list);
