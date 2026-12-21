@@ -878,3 +878,11 @@ body.tldr .full-only { display: none !important; }
 
 /* hover: phones lift together, no tilting */
 @media (hover: hover) and (min-width: 761px) { .work-row:hover .stage > * { transform: translateY(-6px) !important; } }
+
+/* Safari-safe stage phones: size by width + fixed screen ratio, never by % height */
+.stage > .iphone, .stage > .iphone:has(> video) { height: auto; width: 25%; max-width: none; }
+.stage > .iphone > img, .stage > .iphone > video { width: 100%; height: auto; max-width: none; aspect-ratio: 9 / 19.5; object-fit: cover; object-position: top; }
+.stage > .iphone > video { object-position: center; }
+@media (max-width: 760px) {
+  .stage > .iphone, .stage > .iphone:has(> video) { width: 44%; }
+}
